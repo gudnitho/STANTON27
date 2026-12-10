@@ -577,6 +577,7 @@ ol.timeline li{grid-template-columns:70px 1fr;position:relative}
 .lnum{margin:2px 0 0;font-size:14px;font-variant-numeric:tabular-nums;color:var(--muted)}
 .lnum .copy{color:var(--ink);font-weight:600}
 .lnum.muted{font-size:13px}
+.ap-c{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:4px;font-size:14px}.ap-c a{font-weight:600}
 
 .rm-3dl .sl{position:absolute;left:0;top:0;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;font:700 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;color:#fff;background:rgba(13,34,54,.78);border-radius:999px;padding:4px 9px 4px 6px;box-shadow:0 2px 8px rgba(13,34,54,.25);transition:opacity .25s,transform .1s linear;opacity:.85}
 .rm-3dl .sl i{width:9px;height:9px;border-radius:50%;background:#2f7de1;box-shadow:0 0 0 1.5px #fff}
@@ -1538,7 +1539,7 @@ html.wl-open{overflow:hidden}
     <h2 class="sec-title">Matur &amp; Après</h2>
     <div class="ls-modes" role="tablist" aria-label="Veitingastaðir eða après ski">
       <button type="button" role="tab" data-p="eat" aria-selected="true"><span class="ls-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M9 13v8M17 21V3c-2 1.5-3 4-3 7v3h3"/></svg></span><b>Veitinga&shy;staðir</b><small>Hádegi í brekkunum</small></button>
-      <button type="button" role="tab" data-p="apres" aria-selected="false"><span class="ls-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l-1 6a5 5 0 0 1-10 0z"/><path d="M12 14v7M8 21h8"/></svg></span><b>Après Ski</b><small>MooserWirt, KK, Griabli</small></button>
+      <button type="button" role="tab" data-p="apres" aria-selected="false"><span class="ls-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l-1 6a5 5 0 0 1-10 0z"/><path d="M12 14v7M8 21h8"/></svg></span><b>Après Ski</b><small>MooserWirt, Arl One, KK</small></button>
     </div>
     <div class="ls-panel" data-p="eat">
     <p class="note" style="margin-top:-6px">Hádegisstaðir í brekkunum, flokkaðir eftir svæðum. Bókið borð fyrir hópinn með góðum fyrirvara, helst daginn áður.</p>
@@ -1548,36 +1549,68 @@ html.wl-open{overflow:hidden}
     </div>
     <div class="ls-panel" data-p="apres" hidden>
 
-    <p class="sub" style="margin-top:-6px">Skálinn er í um 5 mínútna göngufæri frá MooserWirt og Krazy Kanguruh, svo enginn þarf að skíða niður í myrkri eftir après. Tímarnir eru af vefjum staðanna og geta breyst.</p>
+    <p class="sub" style="margin-top:-6px">Skálinn er rétt hjá heimabrekkunni (50): MooserWirt er í um 5 mínútna göngufæri og Arl One enn nær, svo enginn þarf að skíða niður í myrkri eftir après. Tímarnir eru af vefjum staðanna og geta breyst.</p>
 
     <div class="box apres">
-      <div class="ap-h"><div><h3>MooserWirt</h3><span class="ap-where">Neðst á brekku 50 (Zammermoos – St. Anton), rétt hjá skálanum</span></div><span class="ap-tag">Fyrsta val</span></div>
+      <div class="ap-h"><div><h3>MooserWirt</h3><span class="ap-where">Við brekku 50 (Zammermoos – St. Anton), rétt hjá skálanum</span></div><span class="ap-tag">Fyrsta val</span></div>
       <div class="ap-times">
-        <div><span>Après-ski</span><b>Síðdegis</b></div>
-        <div><span>Lokar</span><b>Um kl. 20</b></div>
+        <div><span>Matur</span><b>Frá kl. 11</b></div>
+        <div><span>Après-ski</span><b>Frá kl. 15:30</b></div>
+        <div><span>Lokar</span><b>Kl. 20</b></div>
       </div>
       <ul>
         <li>Frægasta après-ski Arlberg síðan 1989. Staðurinn kallar sig „líklega verstu skíðahyttu á Arlberg“ en er troðfullur alla daga.</li>
-        <li>Plötusnúðar, dans uppi á borðum og stór sólpallur. Mætið snemma ef þið viljið pláss úti.</li>
+        <li>Plötusnúðar, dans uppi á borðum og stór sólpallur. Pantið borð fyrir hópinn með góðum fyrirvara.</li>
         <li><b>Heim:</b> skálinn er í um 5 mínútna göngufæri. Ekki skíða niður í þorpið eftir að skyggja tekur.</li>
       </ul>
-      <div class="lacts">
-        <a class="lbtn" href="https://www.mooserwirt.at" target="_blank" rel="noopener">Vefsíða</a>
-        <a class="lbtn" href="tel:+4354463588">Sími</a>
-      </div>
+        <div class="lacts">
+        <a class="lbtn" href="tel:+4354463588">Hringja</a>
+        <a class="lbtn ig" href="https://www.instagram.com/mooserwirt_official/" target="_blank" rel="noopener">Instagram</a>
+        <a class="lbtn" href="https://www.mooserwirt.at/de/kontakt/reservieren/" target="_blank" rel="noopener">Vefsíða</a>
+        <a class="lbtn wa" href="https://wa.me/?text=MooserWirt%20%E2%80%93%20Unterer%20Mooserweg%202%2C%20vi%C3%B0%20brekku%2050%20%C3%AD%20St.%20Anton%0AS%C3%ADmi%3A%20%2B43%205446%203588%0Ahttps%3A//www.google.com/maps/search/%3Fapi%3D1%26query%3DMooserWirt%2520St.%2520Anton%2520am%2520Arlberg" target="_blank" rel="noopener">Deila á WhatsApp</a>
+        </div>
+        <p class="lnum"><span class="copy">+43 5446 3588</span></p>
     </div>
 
     <div class="box apres">
-      <div class="ap-h"><div><h3>Krazy Kanguruh &amp; Taps</h3><span class="ap-where">Aðeins ofar á sömu brekku, á móti MooserWirt</span></div></div>
+      <div class="ap-h"><div><h3>Arl One</h3><span class="ap-where">Beint við brekku 50, um 200 m frá Dengert/Moos-bílastæðinu – næsti staður við skálann</span></div><span class="ap-tag">Nýtt</span></div>
       <div class="ap-times">
-        <div><span>Opið</span><b>10:00–20:00</b></div>
+        <div><span>Plötusnúðar og lifandi tónlist</span><b>Frá kl. 15:30</b></div>
+        <div><span>Veitingastaðir</span><b>Tveir á staðnum</b></div>
+      </div>
+      <ul>
+        <li>Nýjasti après-staðurinn í St. Anton, áður Heustadl. Klúbbastemning, lifandi tónlist, plötusnúðar og kokteilar.</li>
+        <li>Í sama húsi er hefðbundinn veitingastaður og fínni veitingastaðurinn ARLICIOUS fyrir kvöldið.</li>
+        <li>Brekka 50 liggur beint að staðnum og hann er líka í stuttu göngufæri frá skálanum.</li>
+      </ul>
+        <div class="lacts">
+        <a class="lbtn" href="tel:+43544630297">Hringja</a>
+        <a class="lbtn ig" href="https://www.instagram.com/arl__one/" target="_blank" rel="noopener">Instagram</a>
+        <a class="lbtn" href="https://www.arl-one.com/" target="_blank" rel="noopener">Vefsíða</a>
+        <a class="lbtn wa" href="https://wa.me/?text=Arl%20One%20%E2%80%93%20Vi%C3%B0%20brekku%2050%20%C3%AD%20St.%20Anton%2C%20r%C3%A9tt%20hj%C3%A1%20Dengert/Moos%0AS%C3%ADmi%3A%20%2B43%205446%2030297%0Ahttps%3A//www.google.com/maps/search/%3Fapi%3D1%26query%3DArl%2520One%2520St.%2520Anton%2520am%2520Arlberg" target="_blank" rel="noopener">Deila á WhatsApp</a>
+        </div>
+        <p class="lnum"><span class="copy">+43 5446 30297</span></p>
+      <p class="lnum muted">Borðapantanir: reservierung@arl-one.com</p>
+    </div>
+
+    <div class="box apres">
+      <div class="ap-h"><div><h3>Krazy Kanguruh &amp; Taps</h3><span class="ap-where">Ofar á heimabrekkunni (29/50), ofan við MooserWirt</span></div></div>
+      <div class="ap-times">
+        <div><span>Plötusnúður</span><b>Frá hádegi</b></div>
         <div><span>Sólpallur</span><b>Síðdegis</b></div>
       </div>
       <ul>
-        <li>„KK“ er upprunalega après-ski St. Anton. Mario Matt, fyrrverandi heims- og Ólympíumeistari í svigi, rekur staðinn. Rokk og house og pallur í sól langt fram eftir degi.</li>
-        <li><b>Taps</b> er í sama húsi, með meiri raftónlist.</li>
-        <li>Hádegismatur líka í boði: súpur, rif, borgarar og snitsel.</li>
+        <li>„KK“ er elsta après-ski St. Anton, frá 1965. Mario Matt, fyrrverandi heims- og Ólympíumeistari í svigi, rekur staðinn.</li>
+        <li>Gamla KK-húsið var rifið sumarið 2025. Ski Arlberg skráir staðinn enn, en kíkið á Instagram-síðuna hvernig hann er rekinn í vetur.</li>
+        <li><b>Taps</b> er í næsta húsi: plötusnúður alla daga og sagður ódýrasti bjórinn á fjallinu.</li>
       </ul>
+        <div class="lacts">
+        <a class="lbtn" href="tel:+4354462633">Hringja</a>
+        <a class="lbtn ig" href="https://www.instagram.com/krazykanguruh/" target="_blank" rel="noopener">Instagram</a>
+        <a class="lbtn" href="https://www.krazykanguruh.com/" target="_blank" rel="noopener">Vefsíða</a>
+        <a class="lbtn wa" href="https://wa.me/?text=Krazy%20Kanguruh%20%E2%80%93%20Vi%C3%B0%20brekku%2029/50%20%C3%AD%20St.%20Anton%0AS%C3%ADmi%3A%20%2B43%205446%202633%0Ahttps%3A//www.google.com/maps/search/%3Fapi%3D1%26query%3DKrazy%2520Kanguruh%2520St.%2520Anton%2520am%2520Arlberg" target="_blank" rel="noopener">Deila á WhatsApp</a>
+        </div>
+        <p class="lnum"><span class="copy">+43 5446 2633</span></p>
     </div>
 
     <div class="box apres">
@@ -1587,17 +1620,17 @@ html.wl-open{overflow:hidden}
         <div><span>Eftir kl. 20</span><b>Í þorpinu</b></div>
       </div>
       <ul>
-        <li><b>Griabli</b>, rétt fyrir neðan Krazy Kanguruh, á móti MooserWirt: notalegur skáli með lifandi tónlist nær alla daga, rokk, sól og blús.</li>
-        <li><b>Basecamp</b> er neðst í brekkunum við Gampenbahn. Þangað fer fólk þegar MooserWirt og KK loka.</li>
-        <li><b>Anton Bar</b> við Galzigbahn: rólegri drykkur í lok dags.</li>
+        <li><b>Griabli</b>, rétt fyrir neðan Krazy Kanguruh, ofan við MooserWirt: notalegur skáli með lifandi tónlist nær alla daga, rokk, sól og blús. Opið um kl. 10–22.<br><span class="ap-c"><a href="https://www.google.com/maps/search/?api=1&query=Restaurant%20Griabli%20St.%20Anton%20am%20Arlberg" target="_blank" rel="noopener">Kort</a></span></li>
+        <li><b>Basecamp</b> er neðst í brekkunum við dalsstöð Galzig- og Gampenbahn. Þangað fer fólk þegar MooserWirt lokar.<br><span class="ap-c"><a href="tel:+4354462220">☎ +43 5446 2220</a> · <a href="https://www.bergschloessl.at/apres-ski-bar-stanton/" target="_blank" rel="noopener">Vefsíða</a> · <a href="https://www.google.com/maps/search/?api=1&query=Basecamp%20St.%20Anton%20am%20Arlberg" target="_blank" rel="noopener">Kort</a></span></li>
+        <li><b>Anton Bar</b> við Galzigbahn: rólegri drykkur í lok dags.<br><span class="ap-c"><a href="https://www.google.com/maps/search/?api=1&query=Anton%20Bar%20St.%20Anton%20am%20Arlberg" target="_blank" rel="noopener">Kort</a></span></li>
       </ul>
     </div>
 
     <div class="box apres">
       <div class="ap-h"><div><h3>Lech-dagurinn</h3><span class="ap-where">Ef dagurinn endar í Lech (en munið heimferðina)</span></div></div>
       <ul>
-        <li><b>Rud-Alpe</b> við Schlegelkopf-brekkuna: 250 ára gamall skáli með lifandi tónlist síðdegis.</li>
-        <li><b>Schneggarei</b> neðst við aðallyftuna í Lech: nútímaleg hlaða, frægar pizzur.</li>
+        <li><b>Rud-Alpe</b> við Schlegelkopf-brekkuna: 250 ára gamall skáli með lifandi tónlist síðdegis, opið til kl. 18.<br><span class="ap-c"><a href="tel:+43558341825">☎ +43 5583 41825</a> · <a href="https://rud-alpe.at/" target="_blank" rel="noopener">Vefsíða</a> · <a href="https://www.google.com/maps/search/?api=1&query=Rud-Alpe%20Lech" target="_blank" rel="noopener">Kort</a></span></li>
+        <li><b>Schneggarei</b> neðst við Schlegelkopf-lyftuna í miðri Lech: nútímaleg hlaða, frægar pizzur úr viðarofni.<br><span class="ap-c"><a href="tel:+43558339888">☎ +43 5583 39888</a> · <a href="https://www.schneggarei.com/" target="_blank" rel="noopener">Vefsíða</a> · <a href="https://www.google.com/maps/search/?api=1&query=Skih%C3%BCtte%20Schneggarei%20Lech" target="_blank" rel="noopener">Kort</a></span></li>
         <li>Après í Lech gengur bara ef þið takið rútu eða leigubíl heim. Síðasta lyftan heim fer löngu fyrir après.</li>
       </ul>
     </div>
@@ -1606,8 +1639,9 @@ html.wl-open{overflow:hidden}
       <h3>Gott að vita</h3>
       <ul>
         <li>Enginn fer einn heim úr après. Ef einhver ætlar fyrr heim, látið hópinn vita. Leiðin heim er stutt en brött og getur verið hál í myrkri.</li>
-        <li>Drykkir eru dýrir í après, oft um 9 € fyrir stóran bjór.</li>
+        <li>Drykkir eru dýrir í après, hálfur lítri af bjór kostar oft 9–10 €.</li>
         <li>Skíðaskór og stigar fara illa saman eftir nokkra bjóra. Farið varlega á leiðinni heim.</li>
+        <li>Enginn staðanna gefur upp WhatsApp-númer. „Deila á WhatsApp“ sendir nafn, síma og kortahlekk staðarins í hópspjallið.</li>
       </ul>
     </div>
     </div>
@@ -1714,31 +1748,37 @@ function dMon(d,full){const m=+String(d.date||"").slice(5,7);return m?(full?MONF
 function dLab(d,full){return d.dn+". "+dMon(d,full)}
 function isoAdd(iso,n){const t=new Date(iso+"T12:00:00Z");t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)}
 const GMAP=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+const IG=h=>"https://www.instagram.com/"+h+"/";
+/* tel = sími, web = vefsíða, ig = Instagram, fb = Facebook, mapq = leitarorð fyrir kort (WhatsApp-deiling) */
 const LUNCH={
- ulmer:{name:"Ulmer Hütte",where:"Undir Schindlergrat við Valfagehr, 2280 m – á krossgötum leiðanna til Rauz og St. Anton",tip:"Gamall fjallaskáli frá 1903, upphaflega skáli alpafélags. Austurrískir réttir og sólpallur á besta stað dagsins.",web:GMAP("Ulmer Hütte St. Anton am Arlberg"),webLabel:"Kort"},
- kandahar:{name:"Kandahar-veitingastaðurinn",where:"Í Galzig-bergstöðinni, 2085 m",tip:"Sjálfsafgreiðsla og stór sólpallur, opið um kl. 8:15–16:15. Fljótlegasti kosturinn fyrir hópinn.",tel:"+43 5446 2352501",web:GMAP("Galzig Restaurant St. Anton"),webLabel:"Kort"},
- verwallstube:{name:"Verwallstube",where:"Í Galzig-bergstöðinni, 2085 m",tip:"Fínasti veitingastaður fjallsins með útsýni yfir Verwall. Opið um hádegið – borðapöntun nauðsynleg og dýrt.",tel:"+43 5446 2352510",web:"http://www.verwallstube.com/"},
- valluga_view:{name:"Valluga View",where:"Efst á Vallugabahn I, 2650 m",tip:"Veitingastaður á Vallugagrat með einu besta útsýni svæðisins. Stutt stopp á leiðinni.",web:GMAP("Valluga View Restaurant St. Anton"),webLabel:"Kort"},
- hospiz:{name:"Hospiz Alm",where:"Í St. Christoph, 1800 m – neðst í brekku 64 frá Galzig",tip:"Þekktasti fjallaveitingastaður Arlberg: týrólskur matur og risastór vínkjallari. Rennibrautin niður að salernunum er heimsfræg. Dýr – pantið borð.",web:GMAP("Hospiz Alm St. Christoph"),webLabel:"Kort"},
- kapall:{name:"Kapall-veitingastaðurinn",where:"Efst á Kapallbahn, 2330 m",tip:"Sólpallur með útsýni yfir Stanzertal. Kjörinn stans á Kapall-deginum.",web:GMAP("Kapall Restaurant St. Anton"),webLabel:"Kort"},
- gampen:{name:"Gampen",where:"Á Gampen, 1850 m – efst á Gampenbahn og Nassereinbahn",tip:"Stór veitingastaður og sólpallur á krossgötum Gampen og Kapall.",tel:"+43 5446 2352532",web:GMAP("Gampen Restaurant St. Anton"),webLabel:"Kort"},
- himmeleck:{name:"Himmeleck",where:"Við bergstöðvar Gampen- og Nassereinbahn",tip:"Notalegur staður með týrólskum heimilismat, opið um kl. 9–15.",web:GMAP("Himmeleck St. Anton"),webLabel:"Kort"},
- sennhutte:{name:"Sennhütte",where:"Á brekkunni frá Gampen niður í St. Anton",tip:"Sólpallur og hefðbundinn matur, vinsæll bæði í hádeginu og í après.",web:GMAP("Sennhütte St. Anton am Arlberg"),webLabel:"Kort"},
- rendl:{name:"Rendl-veitingastaðurinn",where:"Efst á Rendlbahn, 2030 m",tip:"Stór sólpallur og sjálfsafgreiðsla á Rendl. Hentar hópnum vel.",web:GMAP("Bergrestaurant Rendl St. Anton"),webLabel:"Kort"},
- post_stuben:{name:"Hotel Post Stuben",where:"Í miðju Stuben, neðst í Albona-brekkunum",tip:"Besti matsölustaðurinn í Stuben: vel útilátnir austurrískir réttir í gömlu póstgistihúsi.",web:GMAP("Hotel Post Stuben am Arlberg"),webLabel:"Kort"},
- seekopf:{name:"Seekopf",where:"Efst á Seekopf- og Zürserseebahn, 2210 m",tip:"Þjónað til borðs: heimilislegur austurrískur matur og sólpallur við Zürsersee.",tel:"+43 5583 2283230",web:"https://www.ski-zuers.at/restaurant"},
- trittkopf_bbq:{name:"Trittkopf BBQ Station",where:"Í gömlu Trittkopf-bergstöðinni, 2423 m",tip:"Gæðakjöt, sjávarfang og borgarar með stórkostlegu útsýni.",web:GMAP("Trittkopf BBQ Station Zürs"),webLabel:"Kort"},
- trittalpe:{name:"Tritt Alpe",where:"Við Hexenboden-brekkuna í Zürs",tip:"Stílhreinn staður á Weißer Ring-leiðinni, opið um kl. 9–16.",tel:"+43 660 2339293",web:GMAP("Tritt Alpe Zürs"),webLabel:"Kort"},
- balmalp:{name:"Balmalp",where:"Efst á Zugerbergbahn, 2091 m",tip:"Útsýni allan hringinn og asísk-ítalskur matseðill, beint á Weißer Ring-leiðinni.",web:GMAP("Balmalp Lech"),webLabel:"Kort"},
- kriegeralpe:{name:"Kriegeralpe",where:"Á brekkunni frá Kriegerhorn niður til Oberlech",tip:"Hefðbundinn skáli í Walser-stíl beint á brekkunni, góð vín. Opið frá kl. 11.",tel:"+43 664 4422697",web:"https://www.kriegeralpe.at"},
- rudalpe:{name:"Rud-Alpe",where:"Á Schlegelkopf-brekkunni ofan við Lech, 1560 m",tip:"250 ára gömul hlaða, stór sólpallur með útsýni yfir Lech og Omeshorn, og lifandi tónlist síðdegis.",web:GMAP("Rud-Alpe Lech"),webLabel:"Kort"},
- wolf:{name:"Der Wolf",where:"Í Lech-skíðasvæðinu, undir Kriegerhorn",tip:"Nútímalegur timburskáli í Vorarlberg-stíl með grænmetisrétti jafnt sem kjöt.",web:GMAP("Der Wolf Lech am Arlberg"),webLabel:"Kort"},
- rufikopf:{name:"Rüfikopf",where:"Efst á Rüfikopfbahn, 2350 m",tip:"Veitingastaður á toppnum með útsýni yfir Lech og Zürs – á leiðinni heim.",web:GMAP("Rüfikopf Restaurant Lech"),webLabel:"Kort"},
- korbersee:{name:"Berggasthof Körbersee",where:"Við Körbersee-vatnið, Schröcken-megin",tip:"Körbersee var valinn fallegasti staður Austurríkis 2017. Notalegur veitingastaður við vatnið.",web:GMAP("Berggasthof Körbersee"),webLabel:"Kort"},
- steffisalp:{name:"Steffisalp",where:"Við Steffisalp-Express ofan við Warth",tip:"Sólríkur skáli á Warth-hliðinni.",web:GMAP("Steffisalp Warth"),webLabel:"Kort"},
- auenfelder:{name:"Auenfelder Hütte",where:"Á Auenfeld, við tenginguna milli Lech og Warth",tip:"Notalegur skáli beint á tengileiðinni – hentar á leiðinni yfir.",web:GMAP("Auenfelder Hütte"),webLabel:"Kort"},
- hochalp:{name:"Hochalp",where:"Á Salober-svæðinu í Warth",tip:"Hefðbundinn skáli í Warth-Schröcken.",web:GMAP("Hochalp Warth"),webLabel:"Kort"}
+ ulmer:{name:"Ulmer Hütte",where:"Undir Schindlergrat við Valfagehr, 2280 m – á krossgötum leiðanna til Rauz og St. Anton",tip:"Gamall fjallaskáli frá 1903, upphaflega skáli alpafélags. Austurrískir réttir og sólpallur á besta stað dagsins. Opið um kl. 8–16:30.",tel:"+43 5446 30200",web:"https://www.ulmerhuette.at",mapq:"Ulmer Hütte St. Anton am Arlberg"},
+ kandahar:{name:"Galzig-veitingastaðurinn",where:"Í Galzig-bergstöðinni, 2085 m",tip:"Sjálfsafgreiðsla og stór sólpallur, opið um kl. 8:45–16:15. Fljótlegasti kosturinn fyrir hópinn.",tel:"+43 5446 2352 501",web:"https://www.skiarlberg.at/en/st-anton/culinary-experiences/galzig-restaurant_r_292",mapq:"Galzig Restaurant St. Anton"},
+ verwallstube:{name:"Verwallstube",where:"Í Galzig-bergstöðinni, 2085 m",tip:"Fínasti veitingastaður fjallsins með útsýni yfir Verwall, opið um kl. 11:30–16:15. Borðapöntun nauðsynleg og dýrt.",tel:"+43 5446 2352 510",web:"https://www.verwallstube.at/de/winter/tischreservierung/",webLabel:"Panta borð",mapq:"Verwallstube Galzig St. Anton"},
+ valluga_view:{name:"Valluga View",where:"Efst á Vallugabahn I, 2650 m",tip:"Veitingastaður á Vallugagrat með einu besta útsýni svæðisins, opið um kl. 9–15:30. Stutt stopp á leiðinni.",tel:"+43 5446 2352 520",web:"https://www.skiarlberg.at/en/st-anton/culinary-experiences/valluga-view_r_293",mapq:"Valluga View St. Anton"},
+ hospiz:{name:"Hospiz Alm",where:"Í St. Christoph, 1800 m – við brekku 64 frá Galzig",tip:"Þekktasti fjallaveitingastaður Arlberg: týrólskur matur og risastór vínkjallari. Rennibrautin niður að salernunum er heimsfræg. Dýr – pantið borð.",tel:"+43 5446 3625",web:"https://www.arlberghospiz-alm.at/",ig:IG("hospiz_alm"),mapq:"Hospiz Alm St. Christoph"},
+ kapall:{name:"Kapall-veitingastaðurinn",where:"Rétt neðan við Kapallbahn-bergstöðina, 2330 m",tip:"Sólpallur með útsýni yfir Stanzertal, opið um kl. 9–15:30. Kjörinn stans á Kapall-deginum.",tel:"+43 5446 2352 532",web:"https://www.skiarlberg.at/en/st-anton/culinary-experiences/kapall-restaurant_r_296",mapq:"Kapall Restaurant St. Anton"},
+ gampen:{name:"Gampen",where:"Á Gampen, 1850 m – við Gampen-, Nasserein- og Kapallbahn",tip:"Stór veitingastaður og sólpallur á krossgötum Gampen og Kapall, opið um kl. 9–16.",tel:"+43 5446 2352 532",web:"https://www.skiarlberg.at/en/st-anton/culinary-experiences/gampen-restaurant_r_295",mapq:"Gampen Restaurant St. Anton"},
+ himmeleck:{name:"Himmeleck",where:"Á Gampen, stutt frá Gampen- og Nassereinbahn",tip:"Notalegur staður með týrólskum heimilismat og þjónustu til borðs, opið um kl. 11:30–16.",tel:"+43 5446 2352 538",web:"https://www.skiarlberg.at/en/st-anton/culinary-experiences/himmeleck_r_1955",mapq:"Himmeleck St. Anton"},
+ sennhutte:{name:"Sennhütte",where:"Við brekku 50 niður í St. Anton",tip:"Sólpallur, hefðbundinn matur og lifandi tónlist. Vinsæl bæði í hádeginu og í après, opin fram undir kl. 18.",tel:"+43 5446 2048",web:"https://www.sennsationell.at/",mapq:"Sennhütte St. Anton am Arlberg"},
+ rendl:{name:"Rendl-veitingastaðurinn",where:"Efst á Rendlbahn, 2030 m",tip:"Stór sólpallur og sjálfsafgreiðsla á Rendl, opið um kl. 8:45–15:45. Rendl Beach Bar er við hliðina.",tel:"+43 5446 2352 550",web:"https://www.skiarlberg.at/en/st-anton/culinary-experiences/rendl-restaurant_r_297",mapq:"Bergrestaurant Rendl St. Anton"},
+ post_stuben:{name:"Après Post Hotel Stuben",where:"Í miðju Stuben, neðst í Albona-brekkunum",tip:"Gamla póstgistihúsið í Stuben: vel útilátnir austurrískir réttir og notalegt après.",ig:IG("aprespost_stuben"),web:GMAP("Hotel Post Stuben am Arlberg"),webLabel:"Kort",mapq:"Hotel Post Stuben am Arlberg"},
+ seekopf:{name:"Seekopf",where:"Efst á Seekopf- og Zürserseebahn, 2210 m",tip:"Heimilislegur austurrískur matur og sólpallur við Zürsersee, opið um kl. 9–16. Ekki tekið við borðapöntunum að vetri.",tel:"+43 5583 2283 235",web:"https://www.ski-zuers.at/de/seekopfrestaurant/",ig:IG("bergrestaurant_seekopf"),fb:"https://www.facebook.com/people/Bergrestaurant-Seekopf/61561488635664/",mapq:"Bergrestaurant Seekopf Zürs"},
+ trittkopf_bbq:{name:"Trittkopf BBQ Station",where:"Í gömlu Trittkopf-bergstöðinni, 2423 m",tip:"Gæðakjöt, sjávarfang og borgarar með stórkostlegu útsýni. Heitur matur kl. 11–15, engar borðapantanir.",tel:"+43 5583 2283 332",web:"https://www.ski-zuers.at/de/trittkopf-bbq-station/",ig:IG("trittkopfbbqstation"),fb:"https://www.facebook.com/people/Trittkopf-BBQ-Station/61565961875228/",mapq:"Trittkopf BBQ Station Zürs"},
+ trittalpe:{name:"Tritt-Alpe",where:"Við Trittalp-brekkuna í Zürs",tip:"Stílhreinn staður á Weißer Ring-leiðinni.",tel:"+43 5583 39970",web:"https://tritt-alpe.at/",ig:IG("trittalpe"),mapq:"Tritt-Alpe Zürs"},
+ balmalp:{name:"Balmalp",where:"Efst á Zugerbergbahn, 2091 m",tip:"Útsýni allan hringinn, beint á Weißer Ring-leiðinni. Opið um kl. 9–16:30.",tel:"+43 5583 3312",web:"https://balmalp.at/",mapq:"Balmalp Lech"},
+ kriegeralpe:{name:"Kriegeralpe",where:"Á brekkunni frá Kriegerhorn niður til Oberlech",tip:"Hefðbundinn skáli í Walser-stíl beint á brekkunni, góð vín. Opið daglega um kl. 10–17.",tel:"+43 5583 2291",web:"https://www.kriegeralpe.com/",ig:IG("kriegeralpe"),fb:"https://www.facebook.com/kriegeralpe/",mapq:"Kriegeralpe Lech"},
+ rudalpe:{name:"Rud-Alpe",where:"Á Schlegelkopf-brekkunni ofan við Lech, 1560 m",tip:"250 ára gömul hlaða, stór sólpallur með útsýni yfir Lech og Omeshorn, og lifandi tónlist síðdegis. Opið um kl. 10–18.",tel:"+43 5583 41825",web:"https://rud-alpe.at/",mapq:"Rud-Alpe Lech"},
+ wolf:{name:"Der Wolf",where:"Í Lech-skíðasvæðinu, undir Kriegerhorn",tip:"Nútímalegur timburskáli í Vorarlberg-stíl með grænmetisrétti jafnt sem kjöt. Gefur ekki upp síma – bókið í tölvupósti (welcome@derwolf.ski).",web:"https://www.derwolf.ski/shelter",ig:IG("derwolf.ski"),mapq:"Der Wolf Lech am Arlberg"},
+ rufikopf:{name:"Rüfikopf",where:"Efst á Rüfikopfbahn, 2350 m",tip:"Veitingastaður á toppnum með útsýni yfir Lech og Zürs – á leiðinni heim. Opið um kl. 9–15:45.",tel:"+43 5583 2336 278",web:"https://ruefikopf.at/",mapq:"Panoramarestaurant Rüfikopf Lech"},
+ korbersee:{name:"Berghotel Körbersee",where:"Við Körbersee-vatnið, Schröcken-megin",tip:"Körbersee var valinn fallegasti staður Austurríkis 2017. Notalegur veitingastaður við vatnið, opið um kl. 11:30–19:30.",tel:"+43 5519 265",web:GMAP("Berghotel Körbersee"),webLabel:"Kort",mapq:"Berghotel Körbersee"},
+ steffisalp:{name:"Steffisalp",where:"Við dalsstöð Steffisalp-Express í Warth",tip:"Veitingastaður og sólhlífabar á Warth-hliðinni.",tel:"+43 5583 3699",web:GMAP("Steffisalp Warth"),webLabel:"Kort",mapq:"Steffisalp Warth"},
+ auenfelder:{name:"Auenfelder Hütte",where:"Á Auenfeld, við tenginguna milli Lech og Warth",tip:"Notalegur skáli beint á tengileiðinni – hentar á leiðinni yfir. Opið um kl. 9–16.",tel:"+43 664 114 1621",ig:IG("auenfelderhuette"),web:GMAP("Auenfelder Hütte"),webLabel:"Kort",mapq:"Auenfelder Hütte Schröcken"},
+ hochalp:{name:"Hochalphütte",where:"Við Hochalpbahn-bergstöðina í Warth",tip:"Skáli Jägeralpe-hótelsins milli Hochalp- og Karhorn-lyftnanna. Opið um kl. 9–17.",tel:"+43 5583 4250",web:GMAP("Hochalphütte Warth"),webLabel:"Kort",mapq:"Hochalphütte Warth"}
 };
+/* WhatsApp: enginn staðanna gefur upp WhatsApp-númer, svo hnappurinn deilir staðnum í hópspjall */
+function waShare(name,where,tel,q){return "https://wa.me/?text="+encodeURIComponent(name+(where?" – "+where:"")+(tel?"\nSími: "+tel:"")+"\n"+GMAP(q||name+" Arlberg"))}
+function contactBtns(l){const telRaw=l.tel?l.tel.replace(/\s/g,""):"";
+ return `<div class="lacts">${l.tel?`<a class="lbtn" href="tel:${esc(telRaw)}">Hringja</a>`:""}${l.ig?`<a class="lbtn ig" href="${esc(l.ig)}" target="_blank" rel="noopener">Instagram</a>`:""}${l.web?`<a class="lbtn" href="${esc(l.web)}" target="_blank" rel="noopener">${esc(l.webLabel||"Vefsíða")}</a>`:""}${l.fb?`<a class="lbtn" href="${esc(l.fb)}" target="_blank" rel="noopener">Facebook</a>`:""}<a class="lbtn wa" href="${esc(waShare(l.name,l.where,l.tel,l.mapq))}" target="_blank" rel="noopener">Deila á WhatsApp</a></div>${l.tel?`<p class="lnum"><span class="copy">${esc(l.tel)}</span></p>`:""}`}
 
 /* ===== Veðursvör: flipar fyrir hvert svæði, myndrænt + texti ===== */
 setTimeout(function(){
@@ -2046,8 +2086,7 @@ setTimeout(function(){
   {id:"ws",name:"Warth-Schröcken",sub:"Salober, Warth og Körbersee",c:"var(--accent)",k:["steffisalp","korbersee","auenfelder","hochalp"]}];
  function card(k){const l=LUNCH[k];if(!l)return"";const telRaw=l.tel?l.tel.replace(/\s/g,""):"";
   return `<article class="lcard"><h4>${esc(l.name)}</h4><p class="lunch-w">${esc(l.where)}</p><p class="ltip">${esc(l.tip)}</p>
-   <div class="lacts">${l.tel?`<a class="lbtn" href="tel:${esc(telRaw)}">Hringja</a>`:""}${l.web?`<a class="lbtn" href="${esc(l.web)}" target="_blank" rel="noopener">${esc(l.webLabel||"Vefsíða")}</a>`:""}${l.ig?`<a class="lbtn ig" href="${esc(l.ig)}" target="_blank" rel="noopener">Instagram</a>`:""}${l.fb?`<a class="lbtn" href="${esc(l.fb)}" target="_blank" rel="noopener">Facebook</a>`:""}</div>
-   ${l.tel?`<p class="lnum"><span class="copy">${esc(l.tel)}</span></p>`:""}</article>`}
+   ${contactBtns(l)}</article>`}
  const list=document.getElementById("eatList"),chips=document.getElementById("eatChips");if(!list)return;
  list.innerHTML=G.map(g=>`<section class="eat-g" id="eat-${g.id}"><div class="eat-gh"><i style="background:${g.c}"></i><h3>${esc(g.name)}</h3><span>${g.k.filter(k=>LUNCH[k]).length} staðir</span></div><p class="eat-gs">${esc(g.sub)}</p><div class="lgrid">${g.k.map(card).join("")}</div></section>`).join("");
  chips.innerHTML=G.map(g=>`<button type="button" data-eat="${g.id}"><i style="background:${g.c}"></i>${esc(g.name)}</button>`).join("");
