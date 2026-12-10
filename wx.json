@@ -1,0 +1,62 @@
+{
+ "updated": null,
+ "season": "",
+ "note": "",
+ "resorts": [
+  {
+   "id": "sa",
+   "name": "St. Anton",
+   "snow_next_cm": null,
+   "snow_days": 3,
+   "avalanche": null,
+   "freezing_m": null,
+   "levels": [
+    {
+     "name": "St. Anton 1.304 m"
+    },
+    {
+     "name": "Valluga 2.811 m"
+    }
+   ],
+   "forecast": []
+  },
+  {
+   "id": "lz",
+   "name": "Lech Zürs",
+   "snow_next_cm": null,
+   "snow_days": 3,
+   "avalanche": null,
+   "freezing_m": null,
+   "levels": [
+    {
+     "name": "Lech 1.450 m"
+    },
+    {
+     "name": "Rüfikopf 2.350 m"
+    }
+   ],
+   "forecast": []
+  },
+  {
+   "id": "ws",
+   "name": "Warth-Schröcken",
+   "snow_next_cm": null,
+   "snow_days": 3,
+   "avalanche": null,
+   "freezing_m": null,
+   "levels": [
+    {
+     "name": "Warth 1.494 m"
+    },
+    {
+     "name": "Saloberkopf 2.043 m"
+    }
+   ],
+   "forecast": []
+  }
+ ],
+ "status": null,
+ "suggest": null,
+ "hist": [],
+ "sources": []
+}
