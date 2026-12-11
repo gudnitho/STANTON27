@@ -32,6 +32,6 @@ Ef gagnalind bregst er eldri gildum haldið. Ef `ai.json` er eldra en 30 klst. r
 ## Breytingar
 - Þátttakendur, símanúmer og gælunöfn: `FAMILIES`, `PHONE` og `NICK` í `index.html`.
 - Hlekkir sem koma síðar (Slopes, Spotify, Google Photos): `LINKS` efst í skriftunni í `index.html`.
-- Eftir breytingar á `index.html` eða kortum: hækka útgáfunúmerið `C` í `sw.js` (t.d. `stanton27-v2`) svo símarnir sæki nýju útgáfuna.
+- Eftir breytingar á `index.html` eða kortum: hækka útgáfunúmerið `C` í `sw.js` (t.d. `stanton27-v3`) svo símarnir sæki nýju útgáfuna.
 
-Kortin (`kort-*.jpg`) eru skýringarkort teiknuð fyrir appið, ekki í mælikvarða.
+Kortin (`kort-*.jpg`) byggja á opinbera brekkukortinu frá Ski Arlberg (2026/27, © Ski Arlberg). Lyftur og brekkur leiðakortanna eru raktar eftir máluðu línunum á kortinu (`RPATH` í `index.html`, hnit = punktar á kortinu / 3).
