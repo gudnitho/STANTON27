@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-13T20:36:00+01:00",
+ "updated": "2026-12-13T23:29:00+01:00",
  "season": "Ski Arlberg: 59 af 85 lyftum opnar og 76 af 199 brekkum og leiðum. Snjódýpt í St. Anton: 60 cm í þorpinu og 160 cm uppi.",
- "note": "Um 28 cm af nýjum snjó spáð á toppana næstu 3 daga. Snjóflóðahætta 3/5.",
+ "note": "Um 23 cm af nýjum snjó spáð á toppana næstu 3 daga. Snjóflóðahætta 3/5.",
  "resorts": [
   {
    "id": "sa",
    "name": "St. Anton",
-   "snow_next_cm": 28,
+   "snow_next_cm": 23,
    "snow_days": 3,
    "avalanche": 3,
-   "freezing_m": 1600,
+   "freezing_m": 1500,
    "levels": [
     {
      "name": "St. Anton 1.304 m",
@@ -18,7 +18,7 @@
      "icon_am": "skyjad",
      "icon_pm": "rigning",
      "sky": "",
-     "wind": "22 km/klst SV",
+     "wind": "18 km/klst SV",
      "fresh_cm": 0,
      "depth_cm": 60
     },
@@ -29,8 +29,8 @@
      "icon_am": "snjokoma",
      "icon_pm": "snjokoma",
      "sky": "",
-     "wind": "32 km/klst V",
-     "fresh_cm": 7,
+     "wind": "30 km/klst V",
+     "fresh_cm": 11,
      "depth_cm": 160
     }
    ],
@@ -39,10 +39,10 @@
      "date": "2026-12-13",
      "day": "Sun",
      "icon": "snjokoma",
-     "snow_cm": 16,
+     "snow_cm": 11,
      "t_min": -4,
      "t_max": 3,
-     "wind": 41
+     "wind": 38
     },
     {
      "date": "2026-12-14",
@@ -50,16 +50,16 @@
      "icon": "snjokoma",
      "snow_cm": 9,
      "t_min": 0,
-     "t_max": 2,
-     "wind": 34
+     "t_max": 3,
+     "wind": 31
     },
     {
      "date": "2026-12-15",
      "day": "Þri",
      "icon": "rigning",
      "snow_cm": 3,
-     "t_min": 2,
-     "t_max": 9,
+     "t_min": 3,
+     "t_max": 8,
      "wind": 14
     },
     {
@@ -67,27 +67,27 @@
      "day": "Mið",
      "icon": "skyjad",
      "snow_cm": 0,
-     "t_min": 6,
-     "t_max": 11,
-     "wind": 7
+     "t_min": 5,
+     "t_max": 12,
+     "wind": 8
     },
     {
      "date": "2026-12-17",
      "day": "Fim",
      "icon": "skyjad",
      "snow_cm": 0,
-     "t_min": 4,
-     "t_max": 6,
-     "wind": 9
+     "t_min": 3,
+     "t_max": 7,
+     "wind": 10
     },
     {
      "date": "2026-12-18",
      "day": "Fös",
      "icon": "skyjad",
      "snow_cm": 0,
-     "t_min": 5,
+     "t_min": 4,
      "t_max": 7,
-     "wind": 15
+     "wind": 12
     }
    ],
    "fresh_report_cm": 0
@@ -95,10 +95,10 @@
   {
    "id": "lz",
    "name": "Lech Zürs",
-   "snow_next_cm": 24,
+   "snow_next_cm": 19,
    "snow_days": 3,
    "avalanche": 3,
-   "freezing_m": 1600,
+   "freezing_m": 1550,
    "levels": [
     {
      "name": "Lech 1.450 m",
@@ -107,7 +107,7 @@
      "icon_am": "snjokoma",
      "icon_pm": "rigning",
      "sky": "",
-     "wind": "13 km/klst V",
+     "wind": "5 km/klst V",
      "fresh_cm": 0,
      "depth_cm": 60
     },
@@ -118,8 +118,8 @@
      "icon_am": "snjokoma",
      "icon_pm": "snjokoma",
      "sky": "",
-     "wind": "34 km/klst V",
-     "fresh_cm": 6,
+     "wind": "23 km/klst V",
+     "fresh_cm": 9,
      "depth_cm": 150
     }
    ],
@@ -128,19 +128,19 @@
      "date": "2026-12-13",
      "day": "Sun",
      "icon": "snjokoma",
-     "snow_cm": 12,
+     "snow_cm": 9,
      "t_min": -5,
      "t_max": 2,
-     "wind": 37
+     "wind": 38
     },
     {
      "date": "2026-12-14",
      "day": "Mán",
      "icon": "snjokoma",
-     "snow_cm": 9,
+     "snow_cm": 7,
      "t_min": -1,
      "t_max": 1,
-     "wind": 30
+     "wind": 25
     },
     {
      "date": "2026-12-15",
@@ -156,9 +156,9 @@
      "day": "Mið",
      "icon": "skyjad",
      "snow_cm": 0,
-     "t_min": 4,
+     "t_min": 2,
      "t_max": 8,
-     "wind": 7
+     "wind": 8
     },
     {
      "date": "2026-12-17",
@@ -167,16 +167,16 @@
      "snow_cm": 0,
      "t_min": 1,
      "t_max": 5,
-     "wind": 9
+     "wind": 10
     },
     {
      "date": "2026-12-18",
      "day": "Fös",
      "icon": "skyjad",
      "snow_cm": 0,
-     "t_min": 4,
-     "t_max": 7,
-     "wind": 15
+     "t_min": 2,
+     "t_max": 6,
+     "wind": 12
     }
    ],
    "fresh_report_cm": 0
@@ -184,10 +184,10 @@
   {
    "id": "ws",
    "name": "Warth-Schröcken",
-   "snow_next_cm": 27,
+   "snow_next_cm": 21,
    "snow_days": 3,
    "avalanche": 3,
-   "freezing_m": 1550,
+   "freezing_m": 1500,
    "levels": [
     {
      "name": "Warth 1.494 m",
@@ -196,8 +196,8 @@
      "icon_am": "skyjad",
      "icon_pm": "snjokoma",
      "sky": "",
-     "wind": "11 km/klst V",
-     "fresh_cm": 6,
+     "wind": "13 km/klst V",
+     "fresh_cm": 9,
      "depth_cm": 85
     },
     {
@@ -207,8 +207,8 @@
      "icon_am": "snjokoma",
      "icon_pm": "snjokoma",
      "sky": "",
-     "wind": "30 km/klst V",
-     "fresh_cm": 8,
+     "wind": "18 km/klst V",
+     "fresh_cm": 11,
      "depth_cm": 110
     }
    ],
@@ -217,7 +217,7 @@
      "date": "2026-12-13",
      "day": "Sun",
      "icon": "snjokoma",
-     "snow_cm": 14,
+     "snow_cm": 11,
      "t_min": -10,
      "t_max": 1,
      "wind": 33
@@ -226,17 +226,17 @@
      "date": "2026-12-14",
      "day": "Mán",
      "icon": "snjokoma",
-     "snow_cm": 10,
+     "snow_cm": 9,
      "t_min": -1,
      "t_max": 0,
-     "wind": 26
+     "wind": 23
     },
     {
      "date": "2026-12-15",
      "day": "Þri",
      "icon": "snjokoma",
      "snow_cm": 2,
-     "t_min": -1,
+     "t_min": 0,
      "t_max": 6,
      "wind": 10
     },
@@ -245,9 +245,9 @@
      "day": "Mið",
      "icon": "skyjad",
      "snow_cm": 0,
-     "t_min": 4,
-     "t_max": 9,
-     "wind": 9
+     "t_min": 3,
+     "t_max": 10,
+     "wind": 8
     },
     {
      "date": "2026-12-17",
@@ -255,7 +255,7 @@
      "icon": "skyjad",
      "snow_cm": 0,
      "t_min": 1,
-     "t_max": 4,
+     "t_max": 5,
      "wind": 10
     },
     {
@@ -263,16 +263,16 @@
      "day": "Fös",
      "icon": "skyjad",
      "snow_cm": 0,
-     "t_min": 3,
-     "t_max": 7,
-     "wind": 13
+     "t_min": 2,
+     "t_max": 6,
+     "wind": 11
     }
    ],
    "fresh_report_cm": 0
   }
  ],
  "status": {
-  "updated": "2026-12-13T20:36:00+01:00",
+  "updated": "2026-12-13T23:29:00+01:00",
   "lifts": {
    "galzigbahn": "open",
    "vallugabahni": "closed",
