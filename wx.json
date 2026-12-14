@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-14T15:16:00+01:00",
- "season": "Ski Arlberg: 61 af 85 lyftum opnar og 83 af 199 brekkum og leiðum. Snjódýpt í St. Anton: 60 cm í þorpinu og 160 cm uppi.",
- "note": "Um 7 cm af nýjum snjó spáð á toppana næstu 3 daga. Snjóflóðahætta 3/5.",
+ "updated": "2026-12-14T17:57:00+01:00",
+ "season": "Ski Arlberg: 61 af 85 lyftum opnar og 85 af 199 brekkum og leiðum. Snjódýpt í St. Anton: 60 cm í þorpinu og 160 cm uppi.",
+ "note": "Um 6 cm af nýjum snjó spáð á toppana næstu 3 daga. Snjóflóðahætta 3/5.",
  "resorts": [
   {
    "id": "sa",
    "name": "St. Anton",
-   "snow_next_cm": 7,
+   "snow_next_cm": 6,
    "snow_days": 3,
    "avalanche": 3,
    "freezing_m": 1550,
@@ -14,11 +14,11 @@
     {
      "name": "St. Anton 1.304 m",
      "temp_am": 1,
-     "temp_pm": 1,
+     "temp_pm": 2,
      "icon_am": "rigning",
      "icon_pm": "rigning",
      "sky": "",
-     "wind": "17 km/klst SV",
+     "wind": "15 km/klst SV",
      "fresh_cm": 0,
      "depth_cm": 60
     },
@@ -29,8 +29,8 @@
      "icon_am": "snjokoma",
      "icon_pm": "snjokoma",
      "sky": "",
-     "wind": "27 km/klst V",
-     "fresh_cm": 11,
+     "wind": "22 km/klst V",
+     "fresh_cm": 9,
      "depth_cm": 160
     }
    ],
@@ -39,7 +39,7 @@
      "date": "2026-12-14",
      "day": "Mán",
      "icon": "snjokoma",
-     "snow_cm": 7,
+     "snow_cm": 6,
      "t_min": 1,
      "t_max": 3,
      "wind": 31
@@ -98,7 +98,7 @@
    "snow_next_cm": 5,
    "snow_days": 3,
    "avalanche": 3,
-   "freezing_m": 1600,
+   "freezing_m": 1550,
    "levels": [
     {
      "name": "Lech 1.450 m",
@@ -107,7 +107,7 @@
      "icon_am": "snjokoma",
      "icon_pm": "rigning",
      "sky": "",
-     "wind": "5 km/klst SV",
+     "wind": "4 km/klst SA",
      "fresh_cm": 2,
      "depth_cm": 65
     },
@@ -118,8 +118,8 @@
      "icon_am": "snjokoma",
      "icon_pm": "snjokoma",
      "sky": "",
-     "wind": "17 km/klst V",
-     "fresh_cm": 8,
+     "wind": "12 km/klst V",
+     "fresh_cm": 7,
      "depth_cm": 165
     }
    ],
@@ -187,7 +187,7 @@
    "snow_next_cm": 7,
    "snow_days": 3,
    "avalanche": 3,
-   "freezing_m": 1500,
+   "freezing_m": 1450,
    "levels": [
     {
      "name": "Warth 1.494 m",
@@ -196,19 +196,19 @@
      "icon_am": "snjokoma",
      "icon_pm": "snjokoma",
      "sky": "",
-     "wind": "9 km/klst V",
-     "fresh_cm": 10,
+     "wind": "7 km/klst SV",
+     "fresh_cm": 8,
      "depth_cm": 95
     },
     {
      "name": "Saloberkopf 2.043 m",
      "temp_am": -4,
-     "temp_pm": -4,
+     "temp_pm": -3,
      "icon_am": "snjokoma",
      "icon_pm": "snjokoma",
      "sky": "",
-     "wind": "18 km/klst V",
-     "fresh_cm": 11,
+     "wind": "15 km/klst V",
+     "fresh_cm": 10,
      "depth_cm": 115
     }
    ],
@@ -272,7 +272,7 @@
   }
  ],
  "status": {
-  "updated": "2026-12-14T15:16:00+01:00",
+  "updated": "2026-12-14T17:57:00+01:00",
   "lifts": {
    "galzigbahn": "open",
    "vallugabahni": "closed",
@@ -409,7 +409,7 @@
    "64": "open",
    "65": "open",
    "66": "closed",
-   "67": "closed",
+   "67": "open",
    "75": "closed",
    "76": "open",
    "77": "closed",
@@ -426,7 +426,7 @@
    "100": "closed",
    "101": "closed",
    "102": "open",
-   "103": "closed",
+   "103": "open",
    "104": "closed",
    "105": "closed",
    "106": "closed",
@@ -626,7 +626,7 @@
   "counts": {
    "lifts_open": 61,
    "lifts_total": 85,
-   "runs_open": 83,
+   "runs_open": 85,
    "runs_total": 199
   }
  },
