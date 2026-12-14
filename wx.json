@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T17:57:00+01:00",
+ "updated": "2026-12-14T20:45:00+01:00",
  "season": "Ski Arlberg: 61 af 85 lyftum opnar og 85 af 199 brekkum og leiðum. Snjódýpt í St. Anton: 60 cm í þorpinu og 160 cm uppi.",
  "note": "Um 6 cm af nýjum snjó spáð á toppana næstu 3 daga. Snjóflóðahætta 3/5.",
  "resorts": [
@@ -9,7 +9,7 @@
    "snow_next_cm": 6,
    "snow_days": 3,
    "avalanche": 3,
-   "freezing_m": 1550,
+   "freezing_m": 1750,
    "levels": [
     {
      "name": "St. Anton 1.304 m",
@@ -18,7 +18,7 @@
      "icon_am": "rigning",
      "icon_pm": "rigning",
      "sky": "",
-     "wind": "15 km/klst SV",
+     "wind": "13 km/klst SV",
      "fresh_cm": 0,
      "depth_cm": 60
     },
@@ -29,8 +29,8 @@
      "icon_am": "snjokoma",
      "icon_pm": "snjokoma",
      "sky": "",
-     "wind": "22 km/klst V",
-     "fresh_cm": 9,
+     "wind": "19 km/klst V",
+     "fresh_cm": 7,
      "depth_cm": 160
     }
    ],
@@ -51,7 +51,7 @@
      "snow_cm": 0,
      "t_min": 3,
      "t_max": 8,
-     "wind": 16
+     "wind": 15
     },
     {
      "date": "2026-12-16",
@@ -59,16 +59,16 @@
      "icon": "skyjad",
      "snow_cm": 0,
      "t_min": 5,
-     "t_max": 12,
-     "wind": 10
+     "t_max": 9,
+     "wind": 11
     },
     {
      "date": "2026-12-17",
      "day": "Fim",
      "icon": "skyjad",
      "snow_cm": 0,
-     "t_min": 4,
-     "t_max": 8,
+     "t_min": 3,
+     "t_max": 7,
      "wind": 10
     },
     {
@@ -76,7 +76,7 @@
      "day": "Fös",
      "icon": "skyjad",
      "snow_cm": 0,
-     "t_min": 4,
+     "t_min": 5,
      "t_max": 7,
      "wind": 11
     },
@@ -85,7 +85,7 @@
      "day": "Lau",
      "icon": "skyjad",
      "snow_cm": 0,
-     "t_min": 3,
+     "t_min": 4,
      "t_max": 7,
      "wind": 13
     }
@@ -98,7 +98,7 @@
    "snow_next_cm": 5,
    "snow_days": 3,
    "avalanche": 3,
-   "freezing_m": 1550,
+   "freezing_m": 1800,
    "levels": [
     {
      "name": "Lech 1.450 m",
@@ -107,7 +107,7 @@
      "icon_am": "snjokoma",
      "icon_pm": "rigning",
      "sky": "",
-     "wind": "4 km/klst SA",
+     "wind": "9 km/klst SA",
      "fresh_cm": 2,
      "depth_cm": 65
     },
@@ -118,8 +118,8 @@
      "icon_am": "snjokoma",
      "icon_pm": "snjokoma",
      "sky": "",
-     "wind": "12 km/klst V",
-     "fresh_cm": 7,
+     "wind": "10 km/klst SV",
+     "fresh_cm": 6,
      "depth_cm": 165
     }
    ],
@@ -139,16 +139,16 @@
      "icon": "rigning",
      "snow_cm": 0,
      "t_min": 1,
-     "t_max": 7,
+     "t_max": 8,
      "wind": 8
     },
     {
      "date": "2026-12-16",
      "day": "Mið",
-     "icon": "skyjad",
+     "icon": "lettskyjad",
      "snow_cm": 0,
      "t_min": 4,
-     "t_max": 9,
+     "t_max": 8,
      "wind": 9
     },
     {
@@ -156,8 +156,8 @@
      "day": "Fim",
      "icon": "skyjad",
      "snow_cm": 0,
-     "t_min": 1,
-     "t_max": 5,
+     "t_min": 0,
+     "t_max": 4,
      "wind": 10
     },
     {
@@ -165,8 +165,8 @@
      "day": "Fös",
      "icon": "skyjad",
      "snow_cm": 0,
-     "t_min": 3,
-     "t_max": 6,
+     "t_min": 4,
+     "t_max": 7,
      "wind": 11
     },
     {
@@ -174,7 +174,7 @@
      "day": "Lau",
      "icon": "skyjad",
      "snow_cm": 0,
-     "t_min": 1,
+     "t_min": 2,
      "t_max": 6,
      "wind": 13
     }
@@ -187,7 +187,7 @@
    "snow_next_cm": 7,
    "snow_days": 3,
    "avalanche": 3,
-   "freezing_m": 1450,
+   "freezing_m": 1700,
    "levels": [
     {
      "name": "Warth 1.494 m",
@@ -196,8 +196,8 @@
      "icon_am": "snjokoma",
      "icon_pm": "snjokoma",
      "sky": "",
-     "wind": "7 km/klst SV",
-     "fresh_cm": 8,
+     "wind": "5 km/klst V",
+     "fresh_cm": 7,
      "depth_cm": 95
     },
     {
@@ -208,7 +208,7 @@
      "icon_pm": "snjokoma",
      "sky": "",
      "wind": "15 km/klst V",
-     "fresh_cm": 10,
+     "fresh_cm": 8,
      "depth_cm": 115
     }
    ],
@@ -234,10 +234,10 @@
     {
      "date": "2026-12-16",
      "day": "Mið",
-     "icon": "skyjad",
+     "icon": "lettskyjad",
      "snow_cm": 0,
      "t_min": 0,
-     "t_max": 10,
+     "t_max": 6,
      "wind": 8
     },
     {
@@ -245,8 +245,8 @@
      "day": "Fim",
      "icon": "skyjad",
      "snow_cm": 0,
-     "t_min": 1,
-     "t_max": 4,
+     "t_min": 0,
+     "t_max": 5,
      "wind": 11
     },
     {
@@ -255,8 +255,8 @@
      "icon": "skyjad",
      "snow_cm": 0,
      "t_min": 3,
-     "t_max": 7,
-     "wind": 12
+     "t_max": 6,
+     "wind": 11
     },
     {
      "date": "2026-12-19",
@@ -265,14 +265,14 @@
      "snow_cm": 0,
      "t_min": 1,
      "t_max": 6,
-     "wind": 11
+     "wind": 14
     }
    ],
    "fresh_report_cm": 20
   }
  ],
  "status": {
-  "updated": "2026-12-14T17:57:00+01:00",
+  "updated": "2026-12-14T20:45:00+01:00",
   "lifts": {
    "galzigbahn": "open",
    "vallugabahni": "closed",
