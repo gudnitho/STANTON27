@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T20:49:00+01:00",
+ "updated": "2026-12-15T23:38:00+01:00",
  "season": "Ski Arlberg: 67 af 85 lyftum opnar og 97 af 199 brekkum og leiðum. Snjódýpt í St. Anton: 60 cm í þorpinu og 160 cm uppi.",
  "note": "Snjóflóðahætta 3/5.",
  "resorts": [
@@ -29,7 +29,7 @@
      "icon_am": "lettskyjad",
      "icon_pm": "sol",
      "sky": "",
-     "wind": "4 km/klst SA",
+     "wind": "7 km/klst SV",
      "fresh_cm": 0,
      "depth_cm": 160
     }
@@ -49,7 +49,7 @@
      "day": "Mið",
      "icon": "lettskyjad",
      "snow_cm": 0,
-     "t_min": 3,
+     "t_min": 2,
      "t_max": 9,
      "wind": 11
     },
@@ -59,17 +59,17 @@
      "icon": "skyjad",
      "snow_cm": 0,
      "t_min": 2,
-     "t_max": 6,
-     "wind": 14
+     "t_max": 5,
+     "wind": 13
     },
     {
      "date": "2026-12-18",
      "day": "Fös",
-     "icon": "rigning",
+     "icon": "skyjad",
      "snow_cm": 0,
      "t_min": 3,
-     "t_max": 7,
-     "wind": 16
+     "t_max": 8,
+     "wind": 12
     },
     {
      "date": "2026-12-19",
@@ -78,16 +78,16 @@
      "snow_cm": 0,
      "t_min": 3,
      "t_max": 7,
-     "wind": 12
+     "wind": 18
     },
     {
      "date": "2026-12-20",
      "day": "Sun",
-     "icon": "rigning",
-     "snow_cm": 1,
+     "icon": "skyjad",
+     "snow_cm": 0,
      "t_min": 2,
-     "t_max": 5,
-     "wind": 15
+     "t_max": 9,
+     "wind": 16
     }
    ],
    "fresh_report_cm": 0
@@ -107,7 +107,7 @@
      "icon_am": "lettskyjad",
      "icon_pm": "sol",
      "sky": "",
-     "wind": "10 km/klst SA",
+     "wind": "9 km/klst SA",
      "fresh_cm": 0,
      "depth_cm": 60
     },
@@ -118,7 +118,7 @@
      "icon_am": "lettskyjad",
      "icon_pm": "sol",
      "sky": "",
-     "wind": "10 km/klst SA",
+     "wind": "10 km/klst S",
      "fresh_cm": 0,
      "depth_cm": 160
     }
@@ -140,14 +140,14 @@
      "snow_cm": 0,
      "t_min": 2,
      "t_max": 7,
-     "wind": 9
+     "wind": 10
     },
     {
      "date": "2026-12-17",
      "day": "Fim",
      "icon": "skyjad",
      "snow_cm": 0,
-     "t_min": 2,
+     "t_min": 1,
      "t_max": 5,
      "wind": 11
     },
@@ -157,8 +157,8 @@
      "icon": "skyjad",
      "snow_cm": 0,
      "t_min": 2,
-     "t_max": 6,
-     "wind": 16
+     "t_max": 7,
+     "wind": 12
     },
     {
      "date": "2026-12-19",
@@ -166,17 +166,17 @@
      "icon": "skyjad",
      "snow_cm": 0,
      "t_min": 1,
-     "t_max": 6,
-     "wind": 12
+     "t_max": 7,
+     "wind": 18
     },
     {
      "date": "2026-12-20",
      "day": "Sun",
      "icon": "thoka",
-     "snow_cm": 1,
+     "snow_cm": 0,
      "t_min": 0,
-     "t_max": 5,
-     "wind": 15
+     "t_max": 8,
+     "wind": 16
     }
    ],
    "fresh_report_cm": 0
@@ -196,7 +196,7 @@
      "icon_am": "lettskyjad",
      "icon_pm": "sol",
      "sky": "",
-     "wind": "1 km/klst S",
+     "wind": "3 km/klst NV",
      "fresh_cm": 0,
      "depth_cm": 100
     },
@@ -207,7 +207,7 @@
      "icon_am": "lettskyjad",
      "icon_pm": "sol",
      "sky": "",
-     "wind": "4 km/klst SV",
+     "wind": "7 km/klst SV",
      "fresh_cm": 0,
      "depth_cm": 115
     }
@@ -218,7 +218,7 @@
      "day": "Þri",
      "icon": "snjokoma",
      "snow_cm": 0,
-     "t_min": 0,
+     "t_min": -2,
      "t_max": 6,
      "wind": 12
     },
@@ -227,7 +227,7 @@
      "day": "Mið",
      "icon": "lettskyjad",
      "snow_cm": 0,
-     "t_min": -1,
+     "t_min": -2,
      "t_max": 6,
      "wind": 8
     },
@@ -236,9 +236,9 @@
      "day": "Fim",
      "icon": "skyjad",
      "snow_cm": 0,
-     "t_min": -2,
-     "t_max": 4,
-     "wind": 11
+     "t_min": -3,
+     "t_max": 3,
+     "wind": 12
     },
     {
      "date": "2026-12-18",
@@ -247,7 +247,7 @@
      "snow_cm": 0,
      "t_min": 1,
      "t_max": 7,
-     "wind": 17
+     "wind": 14
     },
     {
      "date": "2026-12-19",
@@ -255,16 +255,16 @@
      "icon": "skyjad",
      "snow_cm": 0,
      "t_min": 0,
-     "t_max": 6,
-     "wind": 12
+     "t_max": 7,
+     "wind": 25
     },
     {
      "date": "2026-12-20",
      "day": "Sun",
      "icon": "thoka",
-     "snow_cm": 1,
+     "snow_cm": 0,
      "t_min": 0,
-     "t_max": 5,
+     "t_max": 9,
      "wind": 15
     }
    ],
@@ -272,7 +272,7 @@
   }
  ],
  "status": {
-  "updated": "2026-12-15T20:49:00+01:00",
+  "updated": "2026-12-15T23:38:00+01:00",
   "lifts": {
    "galzigbahn": "open",
    "vallugabahni": "closed",
