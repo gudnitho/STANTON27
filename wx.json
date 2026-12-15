@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T17:55:00+01:00",
+ "updated": "2026-12-15T20:49:00+01:00",
  "season": "Ski Arlberg: 67 af 85 lyftum opnar og 97 af 199 brekkum og leiðum. Snjódýpt í St. Anton: 60 cm í þorpinu og 160 cm uppi.",
  "note": "Snjóflóðahætta 3/5.",
  "resorts": [
@@ -9,7 +9,7 @@
    "snow_next_cm": 0,
    "snow_days": 3,
    "avalanche": 3,
-   "freezing_m": 3300,
+   "freezing_m": 3500,
    "levels": [
     {
      "name": "St. Anton 1.304 m",
@@ -18,7 +18,7 @@
      "icon_am": "lettskyjad",
      "icon_pm": "sol",
      "sky": "",
-     "wind": "1 km/klst V",
+     "wind": "2 km/klst N",
      "fresh_cm": 0,
      "depth_cm": 60
     },
@@ -29,7 +29,7 @@
      "icon_am": "lettskyjad",
      "icon_pm": "sol",
      "sky": "",
-     "wind": "2 km/klst SA",
+     "wind": "4 km/klst SA",
      "fresh_cm": 0,
      "depth_cm": 160
     }
@@ -49,9 +49,9 @@
      "day": "Mið",
      "icon": "lettskyjad",
      "snow_cm": 0,
-     "t_min": 4,
+     "t_min": 3,
      "t_max": 9,
-     "wind": 10
+     "wind": 11
     },
     {
      "date": "2026-12-17",
@@ -59,8 +59,8 @@
      "icon": "skyjad",
      "snow_cm": 0,
      "t_min": 2,
-     "t_max": 7,
-     "wind": 13
+     "t_max": 6,
+     "wind": 14
     },
     {
      "date": "2026-12-18",
@@ -98,7 +98,7 @@
    "snow_next_cm": 0,
    "snow_days": 3,
    "avalanche": 3,
-   "freezing_m": 3300,
+   "freezing_m": 3500,
    "levels": [
     {
      "name": "Lech 1.450 m",
@@ -107,7 +107,7 @@
      "icon_am": "lettskyjad",
      "icon_pm": "sol",
      "sky": "",
-     "wind": "8 km/klst S",
+     "wind": "10 km/klst SA",
      "fresh_cm": 0,
      "depth_cm": 60
     },
@@ -118,7 +118,7 @@
      "icon_am": "lettskyjad",
      "icon_pm": "sol",
      "sky": "",
-     "wind": "8 km/klst SA",
+     "wind": "10 km/klst SA",
      "fresh_cm": 0,
      "depth_cm": 160
     }
@@ -149,7 +149,7 @@
      "snow_cm": 0,
      "t_min": 2,
      "t_max": 5,
-     "wind": 10
+     "wind": 11
     },
     {
      "date": "2026-12-18",
@@ -187,7 +187,7 @@
    "snow_next_cm": 0,
    "snow_days": 3,
    "avalanche": 3,
-   "freezing_m": 3300,
+   "freezing_m": 3500,
    "levels": [
     {
      "name": "Warth 1.494 m",
@@ -196,7 +196,7 @@
      "icon_am": "lettskyjad",
      "icon_pm": "sol",
      "sky": "",
-     "wind": "2 km/klst S",
+     "wind": "1 km/klst S",
      "fresh_cm": 0,
      "depth_cm": 100
     },
@@ -207,7 +207,7 @@
      "icon_am": "lettskyjad",
      "icon_pm": "sol",
      "sky": "",
-     "wind": "4 km/klst V",
+     "wind": "4 km/klst SV",
      "fresh_cm": 0,
      "depth_cm": 115
     }
@@ -225,10 +225,10 @@
     {
      "date": "2026-12-16",
      "day": "Mið",
-     "icon": "skyjad",
+     "icon": "lettskyjad",
      "snow_cm": 0,
      "t_min": -1,
-     "t_max": 5,
+     "t_max": 6,
      "wind": 8
     },
     {
@@ -236,7 +236,7 @@
      "day": "Fim",
      "icon": "skyjad",
      "snow_cm": 0,
-     "t_min": -3,
+     "t_min": -2,
      "t_max": 4,
      "wind": 11
     },
@@ -272,7 +272,7 @@
   }
  ],
  "status": {
-  "updated": "2026-12-15T17:55:00+01:00",
+  "updated": "2026-12-15T20:49:00+01:00",
   "lifts": {
    "galzigbahn": "open",
    "vallugabahni": "closed",
