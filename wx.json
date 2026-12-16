@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-16T11:08:00+01:00",
- "season": "Ski Arlberg: 73 af 85 lyftum opnar og 117 af 199 brekkum og leiðum. Snjódýpt í St. Anton: 60 cm í þorpinu og 160 cm uppi.",
+ "updated": "2026-12-16T14:20:00+01:00",
+ "season": "Ski Arlberg: 73 af 85 lyftum opnar og 121 af 199 brekkum og leiðum. Snjódýpt í St. Anton: 60 cm í þorpinu og 160 cm uppi.",
  "note": "Snjóflóðahætta 3/5.",
  "resorts": [
   {
@@ -9,16 +9,16 @@
    "snow_next_cm": 0,
    "snow_days": 3,
    "avalanche": 3,
-   "freezing_m": 3250,
+   "freezing_m": 3150,
    "levels": [
     {
      "name": "St. Anton 1.304 m",
      "temp_am": 3,
-     "temp_pm": 9,
+     "temp_pm": 8,
      "icon_am": "sol",
      "icon_pm": "lettskyjad",
      "sky": "",
-     "wind": "1 km/klst NV",
+     "wind": "1 km/klst NA",
      "fresh_cm": 0,
      "depth_cm": 60
     },
@@ -29,7 +29,7 @@
      "icon_am": "sol",
      "icon_pm": "lettskyjad",
      "sky": "",
-     "wind": "8 km/klst SV",
+     "wind": "9 km/klst SV",
      "fresh_cm": 0,
      "depth_cm": 160
     }
@@ -38,7 +38,7 @@
     {
      "date": "2026-12-16",
      "day": "Mið",
-     "icon": "lettskyjad",
+     "icon": "skyjad",
      "snow_cm": 0,
      "t_min": 2,
      "t_max": 9,
@@ -51,7 +51,7 @@
      "snow_cm": 0,
      "t_min": 1,
      "t_max": 6,
-     "wind": 14
+     "wind": 16
     },
     {
      "date": "2026-12-18",
@@ -60,7 +60,7 @@
      "snow_cm": 0,
      "t_min": 1,
      "t_max": 7,
-     "wind": 16
+     "wind": 24
     },
     {
      "date": "2026-12-19",
@@ -98,14 +98,14 @@
    "snow_next_cm": 0,
    "snow_days": 3,
    "avalanche": 3,
-   "freezing_m": 3250,
+   "freezing_m": 3150,
    "levels": [
     {
      "name": "Lech 1.450 m",
      "temp_am": 3,
      "temp_pm": 7,
      "icon_am": "sol",
-     "icon_pm": "sol",
+     "icon_pm": "lettskyjad",
      "sky": "",
      "wind": "6 km/klst SA",
      "fresh_cm": 0,
@@ -116,9 +116,9 @@
      "temp_am": 1,
      "temp_pm": 4,
      "icon_am": "sol",
-     "icon_pm": "sol",
+     "icon_pm": "lettskyjad",
      "sky": "",
-     "wind": "9 km/klst S",
+     "wind": "8 km/klst S",
      "fresh_cm": 0,
      "depth_cm": 150
     }
@@ -127,7 +127,7 @@
     {
      "date": "2026-12-16",
      "day": "Mið",
-     "icon": "lettskyjad",
+     "icon": "skyjad",
      "snow_cm": 0,
      "t_min": 2,
      "t_max": 8,
@@ -140,7 +140,7 @@
      "snow_cm": 0,
      "t_min": 2,
      "t_max": 5,
-     "wind": 12
+     "wind": 14
     },
     {
      "date": "2026-12-18",
@@ -149,7 +149,7 @@
      "snow_cm": 0,
      "t_min": 1,
      "t_max": 6,
-     "wind": 12
+     "wind": 31
     },
     {
      "date": "2026-12-19",
@@ -187,16 +187,16 @@
    "snow_next_cm": 0,
    "snow_days": 3,
    "avalanche": 3,
-   "freezing_m": 3250,
+   "freezing_m": 3150,
    "levels": [
     {
      "name": "Warth 1.494 m",
      "temp_am": 0,
-     "temp_pm": 6,
+     "temp_pm": 5,
      "icon_am": "sol",
-     "icon_pm": "sol",
+     "icon_pm": "lettskyjad",
      "sky": "",
-     "wind": "4 km/klst N",
+     "wind": "3 km/klst N",
      "fresh_cm": 0,
      "depth_cm": 90
     },
@@ -205,9 +205,9 @@
      "temp_am": 4,
      "temp_pm": 6,
      "icon_am": "sol",
-     "icon_pm": "sol",
+     "icon_pm": "lettskyjad",
      "sky": "",
-     "wind": "6 km/klst SV",
+     "wind": "5 km/klst SV",
      "fresh_cm": 0,
      "depth_cm": 105
     }
@@ -216,10 +216,10 @@
     {
      "date": "2026-12-16",
      "day": "Mið",
-     "icon": "lettskyjad",
+     "icon": "skyjad",
      "snow_cm": 0,
      "t_min": -2,
-     "t_max": 6,
+     "t_max": 5,
      "wind": 8
     },
     {
@@ -229,7 +229,7 @@
      "snow_cm": 0,
      "t_min": -2,
      "t_max": 3,
-     "wind": 12
+     "wind": 15
     },
     {
      "date": "2026-12-18",
@@ -238,7 +238,7 @@
      "snow_cm": 0,
      "t_min": -2,
      "t_max": 6,
-     "wind": 12
+     "wind": 20
     },
     {
      "date": "2026-12-19",
@@ -272,7 +272,7 @@
   }
  ],
  "status": {
-  "updated": "2026-12-16T11:08:00+01:00",
+  "updated": "2026-12-16T14:20:00+01:00",
   "lifts": {
    "galzigbahn": "open",
    "vallugabahni": "closed",
@@ -417,7 +417,7 @@
    "79": "closed",
    "80": "open",
    "85": "open",
-   "86": "closed",
+   "86": "open",
    "87": "closed",
    "88": "closed",
    "90": "closed",
@@ -505,7 +505,7 @@
    "239": "open",
    "240": "open",
    "241": "closed",
-   "242": "closed",
+   "242": "open",
    "243": "open",
    "251": "open",
    "252": "open",
@@ -542,11 +542,11 @@
    "292": "open",
    "293": "open",
    "294": "open",
-   "301": "closed",
+   "301": "open",
    "302": "open",
    "303": "open",
    "304": "closed",
-   "305": "closed",
+   "305": "open",
    "307": "closed",
    "308": "closed",
    "309": "closed",
@@ -632,7 +632,7 @@
   "counts": {
    "lifts_open": 73,
    "lifts_total": 85,
-   "runs_open": 117,
+   "runs_open": 121,
    "runs_total": 199
   }
  },
