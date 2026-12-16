@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-16T14:20:00+01:00",
- "season": "Ski Arlberg: 73 af 85 lyftum opnar og 121 af 199 brekkum og leiðum. Snjódýpt í St. Anton: 60 cm í þorpinu og 160 cm uppi.",
+ "updated": "2026-12-16T16:56:00+01:00",
+ "season": "Ski Arlberg: 73 af 85 lyftum opnar og 120 af 199 brekkum og leiðum. Snjódýpt í St. Anton: 60 cm í þorpinu og 160 cm uppi.",
  "note": "Snjóflóðahætta 3/5.",
  "resorts": [
   {
@@ -18,7 +18,7 @@
      "icon_am": "sol",
      "icon_pm": "lettskyjad",
      "sky": "",
-     "wind": "1 km/klst NA",
+     "wind": "2 km/klst NV",
      "fresh_cm": 0,
      "depth_cm": 60
     },
@@ -29,7 +29,7 @@
      "icon_am": "sol",
      "icon_pm": "lettskyjad",
      "sky": "",
-     "wind": "9 km/klst SV",
+     "wind": "8 km/klst SV",
      "fresh_cm": 0,
      "depth_cm": 160
     }
@@ -68,22 +68,22 @@
      "icon": "skyjad",
      "snow_cm": 0,
      "t_min": 1,
-     "t_max": 5,
-     "wind": 12
+     "t_max": 6,
+     "wind": 13
     },
     {
      "date": "2026-12-20",
      "day": "Sun",
      "icon": "rigning",
-     "snow_cm": 2,
-     "t_min": 3,
-     "t_max": 9,
-     "wind": 18
+     "snow_cm": 5,
+     "t_min": 2,
+     "t_max": 6,
+     "wind": 12
     },
     {
      "date": "2026-12-21",
      "day": "Mán",
-     "icon": "rigning",
+     "icon": "snjokoma",
      "snow_cm": 5,
      "t_min": 1,
      "t_max": 3,
@@ -118,7 +118,7 @@
      "icon_am": "sol",
      "icon_pm": "lettskyjad",
      "sky": "",
-     "wind": "8 km/klst S",
+     "wind": "7 km/klst S",
      "fresh_cm": 0,
      "depth_cm": 150
     }
@@ -147,27 +147,27 @@
      "day": "Fös",
      "icon": "snjokoma",
      "snow_cm": 0,
-     "t_min": 1,
+     "t_min": 0,
      "t_max": 6,
      "wind": 31
     },
     {
      "date": "2026-12-19",
      "day": "Lau",
-     "icon": "skyjad",
+     "icon": "snjokoma",
      "snow_cm": 0,
-     "t_min": -3,
-     "t_max": 5,
-     "wind": 12
+     "t_min": -2,
+     "t_max": 6,
+     "wind": 13
     },
     {
      "date": "2026-12-20",
      "day": "Sun",
      "icon": "rigning",
-     "snow_cm": 1,
-     "t_min": 1,
-     "t_max": 8,
-     "wind": 18
+     "snow_cm": 5,
+     "t_min": 0,
+     "t_max": 6,
+     "wind": 12
     },
     {
      "date": "2026-12-21",
@@ -192,7 +192,7 @@
     {
      "name": "Warth 1.494 m",
      "temp_am": 0,
-     "temp_pm": 5,
+     "temp_pm": 6,
      "icon_am": "sol",
      "icon_pm": "lettskyjad",
      "sky": "",
@@ -207,7 +207,7 @@
      "icon_am": "sol",
      "icon_pm": "lettskyjad",
      "sky": "",
-     "wind": "5 km/klst SV",
+     "wind": "6 km/klst SV",
      "fresh_cm": 0,
      "depth_cm": 105
     }
@@ -216,10 +216,10 @@
     {
      "date": "2026-12-16",
      "day": "Mið",
-     "icon": "skyjad",
+     "icon": "lettskyjad",
      "snow_cm": 0,
      "t_min": -2,
-     "t_max": 5,
+     "t_max": 6,
      "wind": 8
     },
     {
@@ -227,7 +227,7 @@
      "day": "Fim",
      "icon": "skyjad",
      "snow_cm": 0,
-     "t_min": -2,
+     "t_min": -3,
      "t_max": 3,
      "wind": 15
     },
@@ -243,10 +243,10 @@
     {
      "date": "2026-12-19",
      "day": "Lau",
-     "icon": "snjokoma",
+     "icon": "skyjad",
      "snow_cm": 0,
-     "t_min": -3,
-     "t_max": 4,
+     "t_min": -2,
+     "t_max": 6,
      "wind": 13
     },
     {
@@ -255,8 +255,8 @@
      "icon": "rigning",
      "snow_cm": 0,
      "t_min": 0,
-     "t_max": 9,
-     "wind": 16
+     "t_max": 5,
+     "wind": 13
     },
     {
      "date": "2026-12-21",
@@ -264,7 +264,7 @@
      "icon": "snjokoma",
      "snow_cm": 7,
      "t_min": -1,
-     "t_max": 1,
+     "t_max": 0,
      "wind": 7
     }
    ],
@@ -272,7 +272,7 @@
   }
  ],
  "status": {
-  "updated": "2026-12-16T14:20:00+01:00",
+  "updated": "2026-12-16T16:56:00+01:00",
   "lifts": {
    "galzigbahn": "open",
    "vallugabahni": "closed",
@@ -426,7 +426,7 @@
    "100": "open",
    "101": "closed",
    "102": "open",
-   "103": "open",
+   "103": "closed",
    "104": "closed",
    "105": "closed",
    "106": "closed",
@@ -632,7 +632,7 @@
   "counts": {
    "lifts_open": 73,
    "lifts_total": 85,
-   "runs_open": 121,
+   "runs_open": 120,
    "runs_total": 199
   }
  },
