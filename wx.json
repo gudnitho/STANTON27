@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-16T04:59:00+01:00",
- "season": "Ski Arlberg: 67 af 85 lyftum opnar og 97 af 199 brekkum og leiðum. Snjódýpt í St. Anton: 60 cm í þorpinu og 160 cm uppi.",
+ "updated": "2026-12-16T08:23:00+01:00",
+ "season": "Ski Arlberg: 72 af 85 lyftum opnar og 109 af 199 brekkum og leiðum. Snjódýpt í St. Anton: 60 cm í þorpinu og 160 cm uppi.",
  "note": "Snjóflóðahætta 3/5.",
  "resorts": [
   {
@@ -9,16 +9,16 @@
    "snow_next_cm": 0,
    "snow_days": 3,
    "avalanche": 3,
-   "freezing_m": 3350,
+   "freezing_m": 3200,
    "levels": [
     {
      "name": "St. Anton 1.304 m",
-     "temp_am": 5,
+     "temp_am": 3,
      "temp_pm": 9,
      "icon_am": "sol",
      "icon_pm": "lettskyjad",
      "sky": "",
-     "wind": "5 km/klst V",
+     "wind": "8 km/klst V",
      "fresh_cm": 0,
      "depth_cm": 60
     },
@@ -29,7 +29,7 @@
      "icon_am": "sol",
      "icon_pm": "lettskyjad",
      "sky": "",
-     "wind": "10 km/klst V",
+     "wind": "11 km/klst V",
      "fresh_cm": 0,
      "depth_cm": 160
     }
@@ -38,11 +38,11 @@
     {
      "date": "2026-12-16",
      "day": "Mið",
-     "icon": "lettskyjad",
+     "icon": "skyjad",
      "snow_cm": 0,
      "t_min": 2,
      "t_max": 9,
-     "wind": 10
+     "wind": 11
     },
     {
      "date": "2026-12-17",
@@ -58,9 +58,9 @@
      "day": "Fös",
      "icon": "skyjad",
      "snow_cm": 0,
-     "t_min": 3,
+     "t_min": 1,
      "t_max": 7,
-     "wind": 11
+     "wind": 16
     },
     {
      "date": "2026-12-19",
@@ -98,7 +98,7 @@
    "snow_next_cm": 0,
    "snow_days": 3,
    "avalanche": 3,
-   "freezing_m": 3350,
+   "freezing_m": 3200,
    "levels": [
     {
      "name": "Lech 1.450 m",
@@ -109,7 +109,7 @@
      "sky": "",
      "wind": "8 km/klst SA",
      "fresh_cm": 0,
-     "depth_cm": 60
+     "depth_cm": 55
     },
     {
      "name": "Rüfikopf 2.350 m",
@@ -118,9 +118,9 @@
      "icon_am": "sol",
      "icon_pm": "lettskyjad",
      "sky": "",
-     "wind": "9 km/klst S",
+     "wind": "8 km/klst S",
      "fresh_cm": 0,
-     "depth_cm": 160
+     "depth_cm": 150
     }
    ],
    "forecast": [
@@ -130,7 +130,7 @@
      "icon": "skyjad",
      "snow_cm": 0,
      "t_min": 2,
-     "t_max": 8,
+     "t_max": 7,
      "wind": 10
     },
     {
@@ -138,9 +138,9 @@
      "day": "Fim",
      "icon": "skyjad",
      "snow_cm": 0,
-     "t_min": 1,
+     "t_min": 2,
      "t_max": 5,
-     "wind": 13
+     "wind": 12
     },
     {
      "date": "2026-12-18",
@@ -149,7 +149,7 @@
      "snow_cm": 0,
      "t_min": 2,
      "t_max": 6,
-     "wind": 11
+     "wind": 12
     },
     {
      "date": "2026-12-19",
@@ -187,7 +187,7 @@
    "snow_next_cm": 0,
    "snow_days": 3,
    "avalanche": 3,
-   "freezing_m": 3350,
+   "freezing_m": 3150,
    "levels": [
     {
      "name": "Warth 1.494 m",
@@ -196,20 +196,20 @@
      "icon_am": "sol",
      "icon_pm": "lettskyjad",
      "sky": "",
-     "wind": "5 km/klst V",
+     "wind": "6 km/klst V",
      "fresh_cm": 0,
-     "depth_cm": 100
+     "depth_cm": 90
     },
     {
      "name": "Saloberkopf 2.043 m",
      "temp_am": 4,
-     "temp_pm": 6,
+     "temp_pm": 5,
      "icon_am": "sol",
      "icon_pm": "lettskyjad",
      "sky": "",
      "wind": "7 km/klst V",
      "fresh_cm": 0,
-     "depth_cm": 115
+     "depth_cm": 105
     }
    ],
    "forecast": [
@@ -228,15 +228,15 @@
      "icon": "skyjad",
      "snow_cm": 0,
      "t_min": -3,
-     "t_max": 2,
-     "wind": 13
+     "t_max": 3,
+     "wind": 12
     },
     {
      "date": "2026-12-18",
      "day": "Fös",
      "icon": "skyjad",
      "snow_cm": 0,
-     "t_min": 1,
+     "t_min": -2,
      "t_max": 6,
      "wind": 12
     },
@@ -268,11 +268,11 @@
      "wind": 7
     }
    ],
-   "fresh_report_cm": 5
+   "fresh_report_cm": 0
   }
  ],
  "status": {
-  "updated": "2026-12-16T04:59:00+01:00",
+  "updated": "2026-12-16T08:23:00+01:00",
   "lifts": {
    "galzigbahn": "open",
    "vallugabahni": "closed",
@@ -287,12 +287,12 @@
    "muldenlift": "open",
    "nassereinlift": "open",
    "schongrabenlift": "open",
-   "rendlbahn": "closed",
-   "gampbergbahn": "closed",
-   "riffelbahni": "closed",
+   "rendlbahn": "open",
+   "gampbergbahn": "open",
+   "riffelbahni": "open",
    "riffelbahnii": "closed",
-   "maassbahn": "closed",
-   "salzbodenlift": "closed",
+   "maassbahn": "open",
+   "salzbodenlift": "open",
    "valfagehrbahn": "open",
    "albonagratbahn": "closed",
    "angerlift": "closed",
@@ -361,21 +361,21 @@
    "dorfbahnwarth": "open"
   },
   "runs": {
-   "1": "closed",
+   "1": "open",
    "2": "closed",
-   "3": "closed",
+   "3": "open",
    "4": "closed",
-   "5": "closed",
-   "6": "closed",
-   "7": "closed",
+   "5": "open",
+   "6": "open",
+   "7": "open",
    "8": "closed",
-   "9": "closed",
-   "10": "closed",
-   "11": "closed",
+   "9": "open",
+   "10": "open",
+   "11": "open",
    "12": "closed",
-   "13": "closed",
-   "14": "closed",
-   "15": "closed",
+   "13": "open",
+   "14": "open",
+   "15": "open",
    "16": "closed",
    "25": "open",
    "26": "open",
@@ -507,7 +507,7 @@
    "241": "closed",
    "242": "closed",
    "243": "open",
-   "251": "closed",
+   "251": "open",
    "252": "open",
    "253": "closed",
    "254": "open",
@@ -566,6 +566,12 @@
    "muldenlift": "08:35-16:35",
    "nassereinlift": "08:30-16:30",
    "schongrabenlift": "09:00-16:10",
+   "rendlbahn": "08:45-16:15",
+   "gampbergbahn": "09:00-16:00",
+   "riffelbahni": "09:00-16:00",
+   "riffelbahnii": "09:00-16:00",
+   "maassbahn": "09:00-16:10",
+   "salzbodenlift": "09:00-16:10",
    "valfagehrbahn": "08:30-16:20",
    "albonagratbahn": "08:50-16:00",
    "angerlift": "09:00-12:45",
@@ -624,9 +630,9 @@
    "korbliftle": "09:00-16:30"
   },
   "counts": {
-   "lifts_open": 67,
+   "lifts_open": 72,
    "lifts_total": 85,
-   "runs_open": 97,
+   "runs_open": 109,
    "runs_total": 199
   }
  },
