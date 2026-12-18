@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-18T14:15:00+01:00",
- "season": "Ski Arlberg: 70 af 85 lyftum opnar og 123 af 199 brekkum og leiðum. Snjódýpt í St. Anton: 40 cm í þorpinu og 160 cm uppi.",
+ "updated": "2026-12-18T16:54:00+01:00",
+ "season": "Ski Arlberg: 71 af 85 lyftum opnar og 128 af 199 brekkum og leiðum. Snjódýpt í St. Anton: 40 cm í þorpinu og 160 cm uppi.",
  "note": "Um 2 cm af nýjum snjó spáð á toppana næstu 3 daga. Snjóflóðahætta 3/5.",
  "resorts": [
   {
@@ -18,18 +18,18 @@
      "icon_am": "skyjad",
      "icon_pm": "lettskyjad",
      "sky": "",
-     "wind": "8 km/klst S",
+     "wind": "1 km/klst V",
      "fresh_cm": 0,
      "depth_cm": 40
     },
     {
      "name": "Valluga 2.811 m",
      "temp_am": -4,
-     "temp_pm": -4,
+     "temp_pm": -3,
      "icon_am": "skyjad",
-     "icon_pm": "lettskyjad",
+     "icon_pm": "sol",
      "sky": "",
-     "wind": "29 km/klst S",
+     "wind": "22 km/klst SV",
      "fresh_cm": 0,
      "depth_cm": 160
     }
@@ -42,7 +42,7 @@
      "snow_cm": 0,
      "t_min": 2,
      "t_max": 8,
-     "wind": 30
+     "wind": 28
     },
     {
      "date": "2026-12-19",
@@ -98,12 +98,12 @@
    "snow_next_cm": 3,
    "snow_days": 3,
    "avalanche": 3,
-   "freezing_m": 2300,
+   "freezing_m": 2350,
    "levels": [
     {
      "name": "Lech 1.450 m",
      "temp_am": 5,
-     "temp_pm": 6,
+     "temp_pm": 7,
      "icon_am": "skyjad",
      "icon_pm": "sol",
      "sky": "",
@@ -118,7 +118,7 @@
      "icon_am": "skyjad",
      "icon_pm": "sol",
      "sky": "",
-     "wind": "33 km/klst S",
+     "wind": "33 km/klst SV",
      "fresh_cm": 0,
      "depth_cm": 150
     }
@@ -131,7 +131,7 @@
      "snow_cm": 0,
      "t_min": 3,
      "t_max": 7,
-     "wind": 36
+     "wind": 33
     },
     {
      "date": "2026-12-19",
@@ -140,7 +140,7 @@
      "snow_cm": 0,
      "t_min": 1,
      "t_max": 6,
-     "wind": 26
+     "wind": 27
     },
     {
      "date": "2026-12-20",
@@ -187,7 +187,7 @@
    "snow_next_cm": 5,
    "snow_days": 3,
    "avalanche": 2,
-   "freezing_m": 2300,
+   "freezing_m": 2350,
    "levels": [
     {
      "name": "Warth 1.494 m",
@@ -207,7 +207,7 @@
      "icon_am": "skyjad",
      "icon_pm": "sol",
      "sky": "",
-     "wind": "26 km/klst S",
+     "wind": "29 km/klst S",
      "fresh_cm": 0,
      "depth_cm": 100
     }
@@ -220,7 +220,7 @@
      "snow_cm": 0,
      "t_min": 0,
      "t_max": 7,
-     "wind": 31
+     "wind": 29
     },
     {
      "date": "2026-12-19",
@@ -272,7 +272,7 @@
   }
  ],
  "status": {
-  "updated": "2026-12-18T14:15:00+01:00",
+  "updated": "2026-12-18T16:54:00+01:00",
   "lifts": {
    "galzigbahn": "open",
    "vallugabahni": "closed",
@@ -289,7 +289,7 @@
    "schongrabenlift": "open",
    "rendlbahn": "open",
    "gampbergbahn": "closed",
-   "riffelbahni": "closed",
+   "riffelbahni": "open",
    "riffelbahnii": "closed",
    "maassbahn": "open",
    "salzbodenlift": "open",
@@ -373,9 +373,9 @@
    "10": "open",
    "11": "open",
    "12": "closed",
-   "13": "closed",
-   "14": "closed",
-   "15": "closed",
+   "13": "open",
+   "14": "open",
+   "15": "open",
    "16": "closed",
    "25": "open",
    "26": "open",
@@ -426,7 +426,7 @@
    "100": "open",
    "101": "closed",
    "102": "open",
-   "103": "closed",
+   "103": "open",
    "104": "closed",
    "105": "closed",
    "106": "closed",
@@ -548,7 +548,7 @@
    "304": "closed",
    "305": "open",
    "307": "open",
-   "308": "closed",
+   "308": "open",
    "309": "open",
    "310": "open"
   },
@@ -630,9 +630,9 @@
    "korbliftle": "09:00-16:30"
   },
   "counts": {
-   "lifts_open": 70,
+   "lifts_open": 71,
    "lifts_total": 85,
-   "runs_open": 123,
+   "runs_open": 128,
    "runs_total": 199
   }
  },
