@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-18T11:02:00+01:00",
- "season": "Ski Arlberg: 76 af 85 lyftum opnar og 131 af 199 brekkum og leiðum. Snjódýpt í St. Anton: 40 cm í þorpinu og 160 cm uppi.",
- "note": "Um 4 cm af nýjum snjó spáð á toppana næstu 3 daga. Snjóflóðahætta 3/5.",
+ "updated": "2026-12-18T14:15:00+01:00",
+ "season": "Ski Arlberg: 70 af 85 lyftum opnar og 123 af 199 brekkum og leiðum. Snjódýpt í St. Anton: 40 cm í þorpinu og 160 cm uppi.",
+ "note": "Um 2 cm af nýjum snjó spáð á toppana næstu 3 daga. Snjóflóðahætta 3/5.",
  "resorts": [
   {
    "id": "sa",
    "name": "St. Anton",
-   "snow_next_cm": 4,
+   "snow_next_cm": 2,
    "snow_days": 3,
    "avalanche": 3,
-   "freezing_m": 2200,
+   "freezing_m": 2300,
    "levels": [
     {
      "name": "St. Anton 1.304 m",
@@ -18,7 +18,7 @@
      "icon_am": "skyjad",
      "icon_pm": "lettskyjad",
      "sky": "",
-     "wind": "10 km/klst N",
+     "wind": "8 km/klst S",
      "fresh_cm": 0,
      "depth_cm": 40
     },
@@ -29,7 +29,7 @@
      "icon_am": "skyjad",
      "icon_pm": "lettskyjad",
      "sky": "",
-     "wind": "22 km/klst SA",
+     "wind": "29 km/klst S",
      "fresh_cm": 0,
      "depth_cm": 160
     }
@@ -42,7 +42,7 @@
      "snow_cm": 0,
      "t_min": 2,
      "t_max": 8,
-     "wind": 31
+     "wind": 30
     },
     {
      "date": "2026-12-19",
@@ -50,17 +50,17 @@
      "icon": "skyjad",
      "snow_cm": 0,
      "t_min": 0,
-     "t_max": 8,
-     "wind": 27
+     "t_max": 7,
+     "wind": 25
     },
     {
      "date": "2026-12-20",
      "day": "Sun",
      "icon": "snjokoma",
-     "snow_cm": 4,
-     "t_min": 1,
+     "snow_cm": 2,
+     "t_min": 2,
      "t_max": 7,
-     "wind": 17
+     "wind": 21
     },
     {
      "date": "2026-12-21",
@@ -95,7 +95,7 @@
   {
    "id": "lz",
    "name": "Lech Zürs",
-   "snow_next_cm": 5,
+   "snow_next_cm": 3,
    "snow_days": 3,
    "avalanche": 3,
    "freezing_m": 2300,
@@ -105,9 +105,9 @@
      "temp_am": 5,
      "temp_pm": 6,
      "icon_am": "skyjad",
-     "icon_pm": "lettskyjad",
+     "icon_pm": "sol",
      "sky": "",
-     "wind": "13 km/klst SA",
+     "wind": "19 km/klst S",
      "fresh_cm": 0,
      "depth_cm": 55
     },
@@ -116,9 +116,9 @@
      "temp_am": -1,
      "temp_pm": 0,
      "icon_am": "skyjad",
-     "icon_pm": "lettskyjad",
+     "icon_pm": "sol",
      "sky": "",
-     "wind": "27 km/klst S",
+     "wind": "33 km/klst S",
      "fresh_cm": 0,
      "depth_cm": 150
     }
@@ -130,26 +130,26 @@
      "icon": "skyjad",
      "snow_cm": 0,
      "t_min": 3,
-     "t_max": 6,
-     "wind": 32
+     "t_max": 7,
+     "wind": 36
     },
     {
      "date": "2026-12-19",
      "day": "Lau",
-     "icon": "skyjad",
+     "icon": "rigning",
      "snow_cm": 0,
      "t_min": 1,
      "t_max": 6,
-     "wind": 27
+     "wind": 26
     },
     {
      "date": "2026-12-20",
      "day": "Sun",
      "icon": "snjokoma",
-     "snow_cm": 5,
+     "snow_cm": 3,
      "t_min": 0,
      "t_max": 5,
-     "wind": 11
+     "wind": 15
     },
     {
      "date": "2026-12-21",
@@ -187,16 +187,16 @@
    "snow_next_cm": 5,
    "snow_days": 3,
    "avalanche": 2,
-   "freezing_m": 2250,
+   "freezing_m": 2300,
    "levels": [
     {
      "name": "Warth 1.494 m",
      "temp_am": 3,
-     "temp_pm": 6,
+     "temp_pm": 7,
      "icon_am": "skyjad",
      "icon_pm": "lettskyjad",
      "sky": "",
-     "wind": "4 km/klst N",
+     "wind": "7 km/klst SV",
      "fresh_cm": 0,
      "depth_cm": 80
     },
@@ -205,9 +205,9 @@
      "temp_am": 1,
      "temp_pm": 2,
      "icon_am": "skyjad",
-     "icon_pm": "lettskyjad",
+     "icon_pm": "sol",
      "sky": "",
-     "wind": "12 km/klst S",
+     "wind": "26 km/klst S",
      "fresh_cm": 0,
      "depth_cm": 100
     }
@@ -219,17 +219,17 @@
      "icon": "skyjad",
      "snow_cm": 0,
      "t_min": 0,
-     "t_max": 6,
-     "wind": 33
+     "t_max": 7,
+     "wind": 31
     },
     {
      "date": "2026-12-19",
      "day": "Lau",
-     "icon": "rigning",
+     "icon": "skyjad",
      "snow_cm": 0,
      "t_min": -2,
      "t_max": 6,
-     "wind": 26
+     "wind": 25
     },
     {
      "date": "2026-12-20",
@@ -238,7 +238,7 @@
      "snow_cm": 5,
      "t_min": 0,
      "t_max": 5,
-     "wind": 10
+     "wind": 17
     },
     {
      "date": "2026-12-21",
@@ -272,10 +272,10 @@
   }
  ],
  "status": {
-  "updated": "2026-12-18T11:02:00+01:00",
+  "updated": "2026-12-18T14:15:00+01:00",
   "lifts": {
    "galzigbahn": "open",
-   "vallugabahni": "open",
+   "vallugabahni": "closed",
    "arlenmahderbahn": "open",
    "tanzbodenbahn": "open",
    "zammermoosbahn": "open",
@@ -288,7 +288,7 @@
    "nassereinlift": "open",
    "schongrabenlift": "open",
    "rendlbahn": "open",
-   "gampbergbahn": "open",
+   "gampbergbahn": "closed",
    "riffelbahni": "closed",
    "riffelbahnii": "closed",
    "maassbahn": "open",
@@ -298,10 +298,10 @@
    "angerlift": "closed",
    "rauzlift": "open",
    "walchlift": "closed",
-   "vallugabahnii": "open",
+   "vallugabahnii": "closed",
    "osthangbahn": "open",
    "stchristophbahn": "open",
-   "vallugalift": "open",
+   "vallugalift": "closed",
    "kapallbahn": "open",
    "nassereinkinderparkubungslift": "closed",
    "albonabahnii": "closed",
@@ -309,7 +309,7 @@
    "ubungsliftgampenii": "open",
    "maienseeliftiii": "open",
    "maienseeliftii": "open",
-   "schindlergratbahn": "open",
+   "schindlergratbahn": "closed",
    "albonabahni": "open",
    "bergbahnlechoberlech": "open",
    "rufikopfbahni": "open",
@@ -333,7 +333,7 @@
    "superbabylift": "open",
    "ubungsliftfluhen": "open",
    "ubungsliftoberlech": "open",
-   "steinmahderbahn": "open",
+   "steinmahderbahn": "closed",
    "muggengratbahn": "open",
    "weibermahdbahn": "open",
    "auenfeldjet": "open",
@@ -363,17 +363,17 @@
   "runs": {
    "1": "open",
    "2": "closed",
-   "3": "open",
+   "3": "closed",
    "4": "closed",
-   "5": "open",
-   "6": "open",
-   "7": "open",
-   "8": "open",
+   "5": "closed",
+   "6": "closed",
+   "7": "closed",
+   "8": "closed",
    "9": "open",
    "10": "open",
    "11": "open",
    "12": "closed",
-   "13": "open",
+   "13": "closed",
    "14": "closed",
    "15": "closed",
    "16": "closed",
@@ -387,7 +387,7 @@
    "32": "closed",
    "33": "open",
    "34": "closed",
-   "40": "closed",
+   "40": "open",
    "41": "closed",
    "42": "closed",
    "43": "open",
@@ -396,7 +396,7 @@
    "51": "open",
    "52": "open",
    "53": "open",
-   "54": "open",
+   "54": "closed",
    "55": "open",
    "56": "open",
    "57": "open",
@@ -416,13 +416,13 @@
    "78": "open",
    "79": "open",
    "80": "open",
-   "85": "open",
+   "85": "closed",
    "86": "open",
    "87": "open",
    "88": "open",
    "90": "closed",
    "91": "closed",
-   "92": "open",
+   "92": "closed",
    "100": "open",
    "101": "closed",
    "102": "open",
@@ -630,9 +630,9 @@
    "korbliftle": "09:00-16:30"
   },
   "counts": {
-   "lifts_open": 76,
+   "lifts_open": 70,
    "lifts_total": 85,
-   "runs_open": 131,
+   "runs_open": 123,
    "runs_total": 199
   }
  },
