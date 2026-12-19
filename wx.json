@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-19T14:05:00+01:00",
+ "updated": "2026-12-19T16:49:00+01:00",
  "season": "Ski Arlberg: 78 af 85 lyftum opnar og 135 af 199 brekkum og leiðum. Snjódýpt í St. Anton: 40 cm í þorpinu og 160 cm uppi.",
- "note": "Um 8 cm af nýjum snjó spáð á toppana næstu 3 daga. Snjóflóðahætta 2/5.",
+ "note": "Um 7 cm af nýjum snjó spáð á toppana næstu 3 daga. Snjóflóðahætta 2/5.",
  "resorts": [
   {
    "id": "sa",
    "name": "St. Anton",
-   "snow_next_cm": 8,
+   "snow_next_cm": 7,
    "snow_days": 3,
    "avalanche": 2,
    "freezing_m": 2300,
@@ -18,7 +18,7 @@
      "icon_am": "lettskyjad",
      "icon_pm": "lettskyjad",
      "sky": "",
-     "wind": "2 km/klst NA",
+     "wind": "2 km/klst SV",
      "fresh_cm": 0,
      "depth_cm": 40
     },
@@ -29,7 +29,7 @@
      "icon_am": "skyjad",
      "icon_pm": "lettskyjad",
      "sky": "",
-     "wind": "19 km/klst SV",
+     "wind": "24 km/klst S",
      "fresh_cm": 0,
      "depth_cm": 160
     }
@@ -41,26 +41,26 @@
      "icon": "rigning",
      "snow_cm": 0,
      "t_min": 1,
-     "t_max": 7,
-     "wind": 27
+     "t_max": 6,
+     "wind": 25
     },
     {
      "date": "2026-12-20",
      "day": "Sun",
      "icon": "rigning",
-     "snow_cm": 2,
-     "t_min": -1,
+     "snow_cm": 1,
+     "t_min": 1,
      "t_max": 7,
-     "wind": 31
+     "wind": 32
     },
     {
      "date": "2026-12-21",
      "day": "Mán",
      "icon": "snjokoma",
-     "snow_cm": 7,
+     "snow_cm": 6,
      "t_min": -2,
      "t_max": 1,
-     "wind": 12
+     "wind": 11
     },
     {
      "date": "2026-12-22",
@@ -95,7 +95,7 @@
   {
    "id": "lz",
    "name": "Lech Zürs",
-   "snow_next_cm": 9,
+   "snow_next_cm": 8,
    "snow_days": 3,
    "avalanche": 2,
    "freezing_m": 2250,
@@ -107,7 +107,7 @@
      "icon_am": "lettskyjad",
      "icon_pm": "lettskyjad",
      "sky": "",
-     "wind": "11 km/klst S",
+     "wind": "14 km/klst S",
      "fresh_cm": 0,
      "depth_cm": 55
     },
@@ -118,7 +118,7 @@
      "icon_am": "lettskyjad",
      "icon_pm": "lettskyjad",
      "sky": "",
-     "wind": "21 km/klst SV",
+     "wind": "27 km/klst S",
      "fresh_cm": 0,
      "depth_cm": 145
     }
@@ -131,16 +131,16 @@
      "snow_cm": 0,
      "t_min": 1,
      "t_max": 6,
-     "wind": 38
+     "wind": 37
     },
     {
      "date": "2026-12-20",
      "day": "Sun",
      "icon": "rigning",
-     "snow_cm": 3,
-     "t_min": -1,
-     "t_max": 5,
-     "wind": 30
+     "snow_cm": 2,
+     "t_min": -3,
+     "t_max": 6,
+     "wind": 34
     },
     {
      "date": "2026-12-21",
@@ -149,7 +149,7 @@
      "snow_cm": 6,
      "t_min": -3,
      "t_max": 0,
-     "wind": 9
+     "wind": 8
     },
     {
      "date": "2026-12-22",
@@ -184,7 +184,7 @@
   {
    "id": "ws",
    "name": "Warth-Schröcken",
-   "snow_next_cm": 15,
+   "snow_next_cm": 13,
    "snow_days": 3,
    "avalanche": 2,
    "freezing_m": 2300,
@@ -196,7 +196,7 @@
      "icon_am": "lettskyjad",
      "icon_pm": "lettskyjad",
      "sky": "",
-     "wind": "8 km/klst SV",
+     "wind": "7 km/klst SV",
      "fresh_cm": 0,
      "depth_cm": 80
     },
@@ -207,7 +207,7 @@
      "icon_am": "lettskyjad",
      "icon_pm": "lettskyjad",
      "sky": "",
-     "wind": "23 km/klst S",
+     "wind": "28 km/klst S",
      "fresh_cm": 0,
      "depth_cm": 100
     }
@@ -220,25 +220,25 @@
      "snow_cm": 0,
      "t_min": -3,
      "t_max": 6,
-     "wind": 41
+     "wind": 40
     },
     {
      "date": "2026-12-20",
      "day": "Sun",
      "icon": "snjokoma",
-     "snow_cm": 8,
+     "snow_cm": 7,
      "t_min": -2,
-     "t_max": 4,
-     "wind": 23
+     "t_max": 5,
+     "wind": 27
     },
     {
      "date": "2026-12-21",
      "day": "Mán",
      "icon": "snjokoma",
-     "snow_cm": 7,
-     "t_min": -2,
+     "snow_cm": 6,
+     "t_min": -3,
      "t_max": 0,
-     "wind": 9
+     "wind": 8
     },
     {
      "date": "2026-12-22",
@@ -272,7 +272,7 @@
   }
  ],
  "status": {
-  "updated": "2026-12-19T14:05:00+01:00",
+  "updated": "2026-12-19T16:49:00+01:00",
   "lifts": {
    "galzigbahn": "open",
    "vallugabahni": "closed",
