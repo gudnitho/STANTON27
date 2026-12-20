@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-20T14:11:00+01:00",
+ "updated": "2026-12-20T16:53:00+01:00",
  "season": "Ski Arlberg: 82 af 85 lyftum opnar og 140 af 199 brekkum og leiðum. Snjódýpt í St. Anton: 40 cm í þorpinu og 160 cm uppi.",
- "note": "Um 9 cm af nýjum snjó spáð á toppana næstu 3 daga. Snjóflóðahætta 2/5.",
+ "note": "Um 7 cm af nýjum snjó spáð á toppana næstu 3 daga. Snjóflóðahætta 2/5.",
  "resorts": [
   {
    "id": "sa",
    "name": "St. Anton",
-   "snow_next_cm": 9,
+   "snow_next_cm": 7,
    "snow_days": 3,
    "avalanche": 2,
-   "freezing_m": 1950,
+   "freezing_m": 1650,
    "levels": [
     {
      "name": "St. Anton 1.304 m",
@@ -18,19 +18,19 @@
      "icon_am": "rigning",
      "icon_pm": "rigning",
      "sky": "",
-     "wind": "2 km/klst V",
+     "wind": "7 km/klst NV",
      "fresh_cm": 0,
      "depth_cm": 40
     },
     {
      "name": "Valluga 2.811 m",
      "temp_am": -5,
-     "temp_pm": -6,
+     "temp_pm": -7,
      "icon_am": "snjokoma",
      "icon_pm": "snjokoma",
      "sky": "",
-     "wind": "9 km/klst V",
-     "fresh_cm": 2,
+     "wind": "5 km/klst N",
+     "fresh_cm": 4,
      "depth_cm": 160
     }
    ],
@@ -39,8 +39,8 @@
      "date": "2026-12-20",
      "day": "Sun",
      "icon": "snjokoma",
-     "snow_cm": 5,
-     "t_min": -1,
+     "snow_cm": 4,
+     "t_min": -2,
      "t_max": 6,
      "wind": 28
     },
@@ -51,7 +51,7 @@
      "snow_cm": 3,
      "t_min": -4,
      "t_max": 1,
-     "wind": 8
+     "wind": 9
     },
     {
      "date": "2026-12-22",
@@ -95,10 +95,10 @@
   {
    "id": "lz",
    "name": "Lech Zürs",
-   "snow_next_cm": 11,
+   "snow_next_cm": 12,
    "snow_days": 3,
    "avalanche": 2,
-   "freezing_m": 1550,
+   "freezing_m": 1500,
    "levels": [
     {
      "name": "Lech 1.450 m",
@@ -107,8 +107,8 @@
      "icon_am": "rigning",
      "icon_pm": "rigning",
      "sky": "",
-     "wind": "8 km/klst N",
-     "fresh_cm": 0,
+     "wind": "5 km/klst NA",
+     "fresh_cm": 1,
      "depth_cm": 55
     },
     {
@@ -118,8 +118,8 @@
      "icon_am": "snjokoma",
      "icon_pm": "snjokoma",
      "sky": "",
-     "wind": "11 km/klst NV",
-     "fresh_cm": 3,
+     "wind": "7 km/klst N",
+     "fresh_cm": 6,
      "depth_cm": 140
     }
    ],
@@ -128,7 +128,7 @@
      "date": "2026-12-20",
      "day": "Sun",
      "icon": "snjokoma",
-     "snow_cm": 7,
+     "snow_cm": 8,
      "t_min": -3,
      "t_max": 5,
      "wind": 26
@@ -140,7 +140,7 @@
      "snow_cm": 3,
      "t_min": -5,
      "t_max": -1,
-     "wind": 6
+     "wind": 5
     },
     {
      "date": "2026-12-22",
@@ -187,7 +187,7 @@
    "snow_next_cm": 13,
    "snow_days": 3,
    "avalanche": 2,
-   "freezing_m": 1550,
+   "freezing_m": 1500,
    "levels": [
     {
      "name": "Warth 1.494 m",
@@ -196,8 +196,8 @@
      "icon_am": "snjokoma",
      "icon_pm": "snjokoma",
      "sky": "",
-     "wind": "10 km/klst N",
-     "fresh_cm": 2,
+     "wind": "5 km/klst N",
+     "fresh_cm": 4,
      "depth_cm": 80
     },
     {
@@ -207,8 +207,8 @@
      "icon_am": "snjokoma",
      "icon_pm": "snjokoma",
      "sky": "",
-     "wind": "8 km/klst N",
-     "fresh_cm": 4,
+     "wind": "4 km/klst NA",
+     "fresh_cm": 7,
      "depth_cm": 100
     }
    ],
@@ -227,7 +227,7 @@
      "day": "Mán",
      "icon": "snjokoma",
      "snow_cm": 4,
-     "t_min": -5,
+     "t_min": -4,
      "t_max": 0,
      "wind": 5
     },
@@ -238,7 +238,7 @@
      "snow_cm": 0,
      "t_min": -8,
      "t_max": 1,
-     "wind": 9
+     "wind": 7
     },
     {
      "date": "2026-12-23",
@@ -272,7 +272,7 @@
   }
  ],
  "status": {
-  "updated": "2026-12-20T14:11:00+01:00",
+  "updated": "2026-12-20T16:53:00+01:00",
   "lifts": {
    "galzigbahn": "open",
    "vallugabahni": "open",
