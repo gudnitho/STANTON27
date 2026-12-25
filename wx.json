@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T19:48:00+01:00",
+ "updated": "2026-12-25T19:54:00+01:00",
  "season": "Ski Arlberg: 71 af 85 lyftum opnar og 112 af 199 brekkum og leiðum. Snjódýpt í St. Anton: 50 cm í þorpinu og 185 cm uppi.",
  "note": "Um 23 cm af nýjum snjó spáð á toppana næstu 3 daga. Snjóflóðahætta 4/5.",
  "resorts": [
@@ -9,7 +9,7 @@
    "snow_next_cm": 23,
    "snow_days": 3,
    "avalanche": 4,
-   "freezing_m": 2250,
+   "freezing_m": 2200,
    "levels": [
     {
      "name": "St. Anton 1.304 m",
@@ -18,7 +18,7 @@
      "icon_am": "rigning",
      "icon_pm": "rigning",
      "sky": "",
-     "wind": "6 km/klst SV",
+     "wind": "7 km/klst S",
      "fresh_cm": 0,
      "depth_cm": 50
     },
@@ -29,7 +29,7 @@
      "icon_am": "snjokoma",
      "icon_pm": "snjokoma",
      "sky": "",
-     "wind": "20 km/klst N",
+     "wind": "18 km/klst N",
      "fresh_cm": 20,
      "depth_cm": 185
     }
@@ -107,7 +107,7 @@
      "icon_am": "rigning",
      "icon_pm": "rigning",
      "sky": "",
-     "wind": "4 km/klst SV",
+     "wind": "4 km/klst S",
      "fresh_cm": 0,
      "depth_cm": 65
     },
@@ -118,7 +118,7 @@
      "icon_am": "snjokoma",
      "icon_pm": "snjokoma",
      "sky": "",
-     "wind": "11 km/klst N",
+     "wind": "10 km/klst N",
      "fresh_cm": 16,
      "depth_cm": 165
     }
@@ -140,7 +140,7 @@
      "snow_cm": 0,
      "t_min": 2,
      "t_max": 7,
-     "wind": 10
+     "wind": 9
     },
     {
      "date": "2026-12-27",
@@ -272,7 +272,7 @@
   }
  ],
  "status": {
-  "updated": "2026-12-25T19:48:00+01:00",
+  "updated": "2026-12-25T19:54:00+01:00",
   "lifts": {
    "galzigbahn": "open",
    "vallugabahni": "closed",
