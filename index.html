@@ -546,7 +546,7 @@ ol.timeline li{grid-template-columns:70px 1fr;position:relative}
 .rm-3d{position:absolute;inset:0;background:linear-gradient(180deg,#7fb6ea 0%,#cfe3f5 55%,#e8f2fb 100%);overflow:hidden;touch-action:none}
 .rm-3d canvas{display:block;width:100%;height:100%;cursor:grab}
 .rm-3d canvas:active{cursor:grabbing}
-.rm-3d.loading::after{content:"Hleð 3D…";position:absolute;inset:0;display:grid;place-items:center;font:800 18px/1 var(--poster);color:#0d2236;letter-spacing:.06em;text-transform:uppercase}
+.rm-3d.loading::after{content:"Sæki fjöllin…";position:absolute;inset:0;display:grid;place-items:center;font:800 18px/1 var(--poster);color:#0d2236;letter-spacing:.06em;text-transform:uppercase}
 .rm-3dl{position:absolute;inset:0;pointer-events:none}
 .rm-3dl span{position:absolute;left:0;top:0;white-space:nowrap;font:800 12px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#0d2236;background:rgba(255,255,255,.85);border-radius:6px;padding:3px 6px;box-shadow:0 2px 6px rgba(13,34,54,.18);text-align:center}
 .rm-3dl small{display:block;font-weight:600;font-size:10px;color:#4a6580}
@@ -1066,8 +1066,60 @@ html.rm-fs-on,html.rm-fs-on body{overflow:hidden}
 .rm-fs .rm-fsbtn,.rm-fs .rm-3dhint{display:none}
 .rm-fs .rm-hud{left:max(10px,env(safe-area-inset-left,0px));top:max(10px,env(safe-area-inset-top,0px))}
 .rm-fs .rm-mode{right:max(10px,env(safe-area-inset-right,0px));top:max(10px,env(safe-area-inset-top,0px))}
-.rm-fs-bar{position:absolute;right:max(10px,env(safe-area-inset-right,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));display:flex;gap:8px;z-index:5}
-.rm-fs-bar button{width:44px;height:44px;border:0;border-radius:12px;background:rgba(13,34,54,.85);color:#fff;font:800 18px/1 var(--display);cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 14px -4px rgba(0,0,0,.5)}
+/* Kort · 3D · Skíðamaður */
+.rm-3d{touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.rm-fs .rm-3d{touch-action:none}
+.rm-3d canvas{position:absolute;left:0;top:0;width:auto;height:auto}
+.rm-3d canvas.rm-poster{width:100%;height:100%}
+.rm-3d canvas.rm-ov{pointer-events:none}
+.rm-3d.loading .rm-zoom{display:none}
+.rm-3dhint[hidden]{display:none}
+.rm-3dhint{right:50px;bottom:12px;z-index:2;animation:rmhint 5s ease .2s both}
+.rm-stage.ski .rm-zoom,.rm-stage.ski .rm-hud{display:none}
+.rm-var .rm-cred{display:none}
+.rm:not(.rm-var) .lg-old{display:none}
+.rm:not(.rm-var) .rm-legend .lg-l{background:#ffcd28;box-shadow:0 0 0 2px #101826,0 0 0 3px rgba(255,255,255,.55)}
+.rm:not(.rm-var) .rm-legend .lg-h{background:#b3286a}
+.rm-stage.nar .rm-mode{left:8px;right:8px;top:8px}
+.rm-stage.nar .rm-mode button{flex:1;padding:8px 4px}
+.rm-stage.nar .rm-hud{left:8px;top:50px;max-width:calc(100% - 70px)}
+.rm-cred{flex-basis:100%;opacity:.65;font-size:11px}
+/* spilaraslá: alltaf í Skíðamanni, og í öllum sýnum á öllum skjánum */
+.rm-bar{display:none;position:absolute;left:0;right:0;bottom:0;z-index:4;padding:26px 10px 8px;background:linear-gradient(180deg,rgba(7,18,30,0),rgba(7,18,30,.72) 45%,rgba(7,18,30,.88));color:#fff;user-select:none;-webkit-user-select:none;pointer-events:none}
+.rm-bar>*{pointer-events:auto}
+.rm-stage.ski .rm-bar,.rm-fs .rm-bar{display:block}
+.rm-skim .rm-ctrl,.rm-skim .rm-ok,.rm-skim .rm-spd{display:none}
+.rb-top{display:flex;align-items:center;gap:9px}
+.rb-t{font:700 13px/1 var(--display);letter-spacing:.03em;min-width:34px;font-variant-numeric:tabular-nums}
+.rb-t2{opacity:.75;text-align:right}
+.rb-trk{position:relative;flex:1;height:34px;touch-action:none;cursor:pointer;outline-offset:2px}
+.rb-trk i{position:absolute;display:block}
+.rb-bg,.rb-fg{left:0;right:0;top:14px;height:6px;border-radius:3px}
+.rb-bg{opacity:.5}
+.rb-fg{box-shadow:0 0 0 1px rgba(255,255,255,.85)}
+.rb-dot{left:0;top:7px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#ff5a36;box-shadow:0 0 0 3px #fff,0 2px 8px rgba(0,0,0,.5)}
+.rb-tip{position:absolute;bottom:36px;transform:translateX(-50%);white-space:nowrap;font:700 13px/1 system-ui,sans-serif;background:#ff5a36;color:#fff;border-radius:8px;padding:7px 10px}
+.rb-tip[hidden]{display:none}
+.rb-row{display:flex;gap:6px;align-items:center;margin-top:2px}
+.rb-row button{height:38px;min-width:38px;padding:0 9px;border:0;border-radius:11px;background:rgba(255,255,255,.16);color:#fff;font:700 13px/1 var(--display);letter-spacing:.03em;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+.rb-row .rb-play{background:#ff5a36;font-size:15px;min-width:44px}
+.rb-row .rb-spd{margin-left:auto;background:#fff;color:#0d2236;min-width:76px}
+.rm-stage.ski .rb-row{padding-right:42px}
+.rm-stage.nar .rb-row{gap:5px}.rm-stage.nar .rb-row button{padding:0 6px;font-size:12.5px;letter-spacing:0;flex:none}.rm-stage.nar .rb-row .rb-play{min-width:40px}.rm-stage.nar .rb-row .rb-spd{min-width:66px}
+.rm-fs .rm-stage .rb-row{padding-right:0}
+.rm-stage.ski .rm-3dhint{bottom:104px;right:10px}
+.rm-stage.ski .rm-fsbtn{z-index:5;bottom:10px;background:rgba(255,255,255,.16)}
+/* allur skjárinn: takkarnir efst, spilarasláin neðst */
+.rm-fs .rm-bar{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));padding-bottom:max(10px,env(safe-area-inset-bottom,0px))}
+.rm-fs .rm-zoom{left:max(10px,env(safe-area-inset-left,0px));bottom:108px}
+.rm-fs .rm-stage .rm-mode{left:auto;right:calc(max(10px,env(safe-area-inset-right,0px)) + 92px);top:max(8px,env(safe-area-inset-top,0px))}
+.rm-fs .rm-stage .rm-mode button{flex:none;padding:10px 12px}
+.rm-fs .rm-stage .rm-hud{left:max(10px,env(safe-area-inset-left,0px));top:max(8px,env(safe-area-inset-top,0px));max-width:calc(100% - 370px)}
+.rm-fs.norot .rm-stage .rm-mode button{padding:10px 8px}
+@media (orientation:portrait){.rm-fs.norot .rm-stage .rm-mode{left:8px;right:100px}.rm-fs.norot .rm-stage .rm-mode button{flex:1;padding:10px 4px}.rm-fs.norot .rm-stage .rm-hud{top:54px;max-width:calc(100% - 20px)}}
+.rm-fs-bar{position:absolute;right:max(10px,env(safe-area-inset-right,0px));top:max(8px,env(safe-area-inset-top,0px));display:flex;gap:6px;z-index:5}
+.rm-fs-bar .rm-fs-play{display:none!important}
+.rm-fs-bar button{width:40px;height:38px;border:0;border-radius:12px;background:rgba(13,34,54,.85);color:#fff;font:800 18px/1 var(--display);cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 14px -4px rgba(0,0,0,.5)}
 .rm-fs-bar .rm-fs-x{background:#ff5a36}
 .rm-fs:not(.rot):not(.norot) .rm-fs-rot{display:none}
 @media (orientation:landscape){.rm-fs-rot{display:none!important}}
@@ -1274,8 +1326,8 @@ html.wl-open{overflow:hidden}
     </div>
     <figure class="box homemap" style="padding:10px">
       <h3 style="margin:2px 4px 8px">Yfirlitskort: helstu leiðirnar heim í skálann</h3>
-      <a href="#" class="mapOpen" aria-label="Opna kortið í fullri upplausn"><img src="kort-heim.jpg" alt="Opinbert brekkukort Ski Arlberg með leiðunum heim í skálann merktum: frá Zürs um Trittkopfbahn I, Flexenbahn, Valfagehrbahn, Ulmerhütte og Steissbachtal; frá Lech um Rüfikopf og Schüttboden; frá Kapall og Gampen; frá Galzig; frá Rendl" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px"></a>
-      <figcaption class="note" style="margin:8px 4px 0"><b style="color:#ff5a14">1–5 heim frá Zürs</b>: Trittkopfbahn I → Flexenbahn niður að Alpe Rauz → Valfagehrbahn → Ulmerhütte (78), Steissbachtal (55) og Zammermoos (50) að skálanum. <b style="color:#8c3cdc">A–D frá Lech</b>: Rüfikopfbahn → Monzabonsee (180) → Schüttbodenlift → Schüttboden – Zürs (185). <b style="color:#0073cc">K</b> frá Kapall og Gampen: Fasch (43) og Stock (26). <b style="color:#00999f">G</b> frá Galzig: Seichböden (53) og Steissbachtal. <b style="color:#008c5a">R</b> frá Rendl. Lyftur eru strikaðar, brekkur heilar með ör. Ýttu á kortið til að opna það í fullri upplausn og þysja.</figcaption>
+      <a href="#" class="mapOpen" aria-label="Opna kortið í fullri upplausn"><img src="kort-heim-2.jpg" alt="Opinbert brekkukort Ski Arlberg með leiðunum heim í skálann merktum: frá Zürs um Trittkopfbahn I, Flexenbahn, Valfagehrbahn, Ulmerhütte og Steissbachtal; frá Lech um Rüfikopf, Schüttboden og Trittalpbahn; frá Kapall og Gampen; frá Galzig um Tanzbödenbahn; frá Rendl" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px"></a>
+      <figcaption class="note" style="margin:8px 4px 0"><b style="color:#ff5a14">1–5 heim frá Zürs</b>: Trittkopfbahn I → Flexenbahn niður að Alpe Rauz → Valfagehrbahn → Ulmerhütte (78), Steissbachtal (55) og Zammermoos (50) að skálanum. <b style="color:#8c3cdc">A–F frá Lech</b>: Rüfikopfbahn → Monzabonsee (180) → Schüttbodenlift → 185 að Trittalpbahn → Familienabfahrt (123) til Zürs. <b style="color:#0073cc">K</b> frá Kapall og Gampen: Fasch (43) og Stock (26). <b style="color:#00999f">G</b> frá Galzig: Seichböden (53) → Tanzbödenbahn → Schwarze Wand (59) og Steissbachtal. <b style="color:#008c5a">R</b> frá Rendl. Lyftur eru strikaðar, brekkur heilar með ör. Ýttu á kortið til að opna það í fullri upplausn og þysja.</figcaption>
       <div class="lacts" style="margin:10px 4px 2px">
         <button type="button" class="lbtn" id="dlMap" style="background:var(--accent);color:#fff;border:0;cursor:pointer">⬇ Vista kortið í símann (HD)</button>
         <button type="button" class="lbtn mapOpen" style="border:0;cursor:pointer">Opna í fullri upplausn</button>
@@ -1664,7 +1716,7 @@ html.wl-open{overflow:hidden}
 <template id="coWarn">
 <details class="box warn cowarn" open>
 <summary><h3>Hvenær á EKKI að fara yfir í Lech, Zürs eða Warth?</h3></summary>
-      <p style="margin:0 0 6px">Leiðin heim byggir á keðju af lyftum: <b>Trittkopfbahn I</b> frá Zürs → <b>Flexenbahn</b> niður að Alpe Rauz → <b>Valfagehrbahn</b> → Steissbachtal heim. Frá Lech bætist <b>Rüfikopfbahn</b> við, og frá Warth <b>Auenfeldjet</b>. Ef einn hlekkur lokar síðdegis eruð þið föst hinum megin. Þá tekur við akstur yfir Flexen- og Arlbergskarð, sem getur lokast vegna snjóflóðahættu.</p>
+      <p style="margin:0 0 6px">Leiðin heim byggir á keðju af lyftum: <b>Trittkopfbahn I</b> frá Zürs → <b>Flexenbahn</b> niður að Alpe Rauz → <b>Valfagehrbahn</b> → Steissbachtal heim. Frá Lech bætast <b>Rüfikopfbahn</b>, <b>Schüttbodenlift</b> og <b>Trittalpbahn</b> við, og frá Warth <b>Auenfeldjet</b> og <b>Weibermahdbahn</b>. Ef einn hlekkur lokar síðdegis eruð þið föst hinum megin. Þá tekur við akstur yfir Flexen- og Arlbergskarð, sem getur lokast vegna snjóflóðahættu.</p>
       <p style="margin:0 0 4px"><b>Sleppið ferðinni (eða skiptið um dag) ef:</b></p>
       <ul style="margin-top:0">
         <li><b>Spáð er hvössum vindi eða vaxandi hviðum á toppum</b> eftir hádegi. Flexenbahn, Trittkopf og Valfagehr eru berskjaldaðar og geta lokað fyrirvaralítið.</li>
@@ -1774,7 +1826,7 @@ const LUNCH={
  korbersee:{name:"Berghotel Körbersee",where:"Við Körbersee-vatnið, Schröcken-megin",tip:"Körbersee var valinn fallegasti staður Austurríkis 2017. Notalegur veitingastaður við vatnið, opið um kl. 11:30–19:30.",tel:"+43 5519 265",web:GMAP("Berghotel Körbersee"),webLabel:"Kort",mapq:"Berghotel Körbersee"},
  steffisalp:{name:"Steffisalp",where:"Við dalsstöð Steffisalp-Express í Warth",tip:"Veitingastaður og sólhlífabar á Warth-hliðinni.",tel:"+43 5583 3699",web:GMAP("Steffisalp Warth"),webLabel:"Kort",mapq:"Steffisalp Warth"},
  auenfelder:{name:"Auenfelder Hütte",where:"Á Auenfeld, við tenginguna milli Lech og Warth",tip:"Notalegur skáli beint á tengileiðinni – hentar á leiðinni yfir. Opið um kl. 9–16.",tel:"+43 664 114 1621",ig:IG("auenfelderhuette"),web:GMAP("Auenfelder Hütte"),webLabel:"Kort",mapq:"Auenfelder Hütte Schröcken"},
- hochalp:{name:"Hochalphütte",where:"Við Hochalpbahn-bergstöðina í Warth",tip:"Skáli Jägeralpe-hótelsins milli Hochalp- og Karhorn-lyftnanna. Opið um kl. 9–17.",tel:"+43 5583 4250",web:GMAP("Hochalphütte Warth"),webLabel:"Kort",mapq:"Hochalphütte Warth"}
+ hochalp:{name:"Hochalphütte",where:"Við brekku 294, rétt ofan við neðri stöð Hochalpbahn í Warth",tip:"Skáli Jägeralpe-hótelsins milli Hochalp- og Karhorn-lyftnanna. Opið um kl. 9–17.",tel:"+43 5583 4250",web:GMAP("Hochalphütte Warth"),webLabel:"Kort",mapq:"Hochalphütte Warth"}
 };
 /* WhatsApp: enginn staðanna gefur upp WhatsApp-númer, svo hnappurinn deilir staðnum í hópspjall */
 function waShare(name,where,tel,q){return "https://wa.me/?text="+encodeURIComponent(name+(where?" – "+where:"")+(tel?"\nSími: "+tel:"")+"\n"+GMAP(q||name+" Arlberg"))}
@@ -1929,16 +1981,16 @@ setTimeout(function(){var sec=document.getElementById("tab-veitingar");if(!sec)r
 setTimeout(function(){
  if(typeof RN==="undefined"||!RN||typeof S!=="function")return;
  RCOL.u=RCOL.u||"#8a9bb0";
- var EXTRA=[S("lift","STA","GAM","Gampenbahn"),S("run","GAM","STA","Grün – St. Anton (29) niður í þorpið","r",3,1),S("run","GAL","ZAM","Kandahar-Galzig (52) niður að Zammermoos","k",3,1),S("lift","ZAM","GAL","Zammermoosbahn"),
-  S("run","GAL","STC","St. Christoph (64) niður til St. Christoph","b",2.5,1),S("lift","STC","GAL","St. Christophbahn"),S("lift","GAL","VGR","Vallugabahn I"),S("run","VGR","VLV","Vallugagrat (92) að Vallugalyftunni","r",1.5,1),S("lift","VLV","SCH","Vallugalift"),
-  S("run","GAL","ARV","Arlenmähder (76) að Arlenmähderbahn","b",2.5,1),S("lift","ARV","ULM","Arlenmähderbahn upp að Ulmer Hütte"),
-  S("lift","GAM","KAP","Kapallbahn"),S("run","KAP","GAM","Kandahar – Kapall (42) niður á Gampen","k",2.5,1),S("run","GAM","NAS","Nasserein (33) niður til Nasserein","r",3,1),
-  S("lift","STA","RND","Rendlbahn"),S("run","RND","R1V","Salzböden (11) niður að Riffelbahn I","b",1.5,1),S("lift","R1V","R1T","Riffelbahn I"),S("run","R1T","RND","Wasserloch (13) niður á Rendl","b",1.5,1),S("lift","RND","GAB","Gampbergbahn"),S("run","GAB","RND","Gampberg (6) niður á Rendl","r",2.5,1),
+ var EXTRA=[S("lift","STA","GAM","Gampenbahn"),S("run","GAM","STA","Grün – St. Anton (29) niður í þorpið","r",3,1),S("run","GAL","ZAM","Kandahar-Galzig (52) niður að Zammermoos","k",1.9,1),S("lift","ZAM","GTP","Zammermoosbahn"),SEG.gal53,SEG.tanz,SEG.schwarz,SEG.gal50,S("run","GTP","GAL","Af Galzig-toppnum (64) að Vallugabahn","b",0.7,1),
+  S("run","GAL","STC","St. Christoph (64) niður til St. Christoph","b",2.5,1),S("lift","STC","GTP","St. Christophbahn"),S("lift","GAL","VGR","Vallugabahn I"),S("run","VGR","VLV","Vallugagrat (92) að Vallugalyftunni","r",1.5,1),S("lift","VLV","SCH","Vallugalift"),
+  S("run","GTP","ARV","Schwarze Wand (59) og Arlenmähder (76) að Arlenmähderbahn","b",2.5,1),S("lift","ARV","ULM","Arlenmähderbahn upp að Ulmer Hütte"),
+  S("lift","GAM","KAP","Kapallbahn"),S("run","KAP","GAM","Kandahar – Kapall (42) niður á Gampen","k",2.5,1),S("run","GAM","NAS","Stallmähder (31) og Nasserein (33) niður til Nasserein","r",3,1),
+  S("lift","STA","RND","Rendlbahn"),S("run","RND","R1V","Salzböden (11) niður að Riffelbahn I","b",1.5,1),S("lift","R1V","R1T","Riffelbahn I"),S("run","R1T","RND","Riffel (14) og Wasserloch (13) niður á Rendl","b",1.5,1),S("lift","RND","GAB","Gampbergbahn"),S("run","GAB","RND","Gampberg (6) niður á Rendl","r",2.5,1),
   S("lift","RAU","ALB","Albonabahn II"),S("run","ALB","STU","Albona (106) og Mittelstation – Passage (104) niður til Stuben","r",5,1),SEG.flexUp,S("lift","TRM","TRK","Trittkopfbahn II"),S("run","TRK","ZUR","Balmen oben (134) og Balmen unten (140) niður til Zürs","r",4,1),
-  S("run","TRM","ZUR","Zwischenabfahrt (137) niður til Zürs","r",2.5,1),S("lift","ZUR","HEX","Hexenbodenbahn"),S("run","HEX","ZUR","Hexenboden Standard (120) niður til Zürs","r",2.5,1),S("lift","ZUR","ZSE","Seekopfbahn"),S("run","ZSE","ZUR","Seekopf Standard (157) niður til Zürs","b",2.5,1),
+  S("run","TRM","ZUR","Zwischenabfahrt (137) niður til Zürs","r",2.5,1),S("lift","ZUR","HEX","Hexenbodenbahn"),S("run","HEX","ZUR","Hexenboden Direkte (125) niður til Zürs","r",2.5,1),S("lift","ZUR","ZSE","Seekopfbahn"),S("run","ZSE","ZUR","Seekopf Standard (157) niður til Zürs","b",2.5,1),
   S("lift","ZSE","MUG","Muggengratbahn"),S("run","MUG","ZUR","Muggengrat – Täli (144) niður til Zürs","r",4,1),S("lift","ZSE","MAD","Madlochbahn"),S("run","MAD","ZUG","Madloch – Zug (170) niður til Zug","s",5,1),
-  S("lift","LCH","OBL","Bergbahn Oberlech"),S("lift","OBL","PBT","Petersbodenbahn"),S("lift","PBT","KRH","Kriegerhornbahn"),S("run","KRH","OBL","Kriegeralpe – Petersboden – Oberlech (200) niður til Oberlech","b",3,1),S("run","RUF","LCH","Langer Zug (215) niður til Lech","k",4,1),S("run","PBT","WEI","Weibermahd (243) niður að Auenfeldjet","b",2.5,1)];
- var GROUPS=[["St. Anton",["CHA","STA","GAL","VGR","SCH","ZAM","GAM","KAP","NAS","RND","R1T","GAB"]],["St. Christoph og Stuben",["STC","ULM","RAU","STU","ALM","ALB"]],["Zürs og Lech",["ZUR","TRM","TRK","HEX","ZSE","MAD","MUG","LCH","OBL","KRH","ZUG","BAL","RUF"]],["Warth-Schröcken",["WEI","AUF","SAL","WAR"]]];
+  S("lift","LCH","OBL","Bergbahn Oberlech"),S("lift","OBL","PBT","Petersbodenbahn"),S("lift","PBT","KRH","Kriegerhornbahn"),S("run","KRH","OBL","Kriegeralpe – Petersboden – Oberlech (200) niður til Oberlech","b",3,1),S("run","RUF","SFB","Steinmännle (181) og 215 að Schafalp-lyftunni","k",1.5,1),S("lift","SFB","SFT","Schafalplift"),S("run","SFT","LCH","Langer Zug (215) niður til Lech","k",2.5,1),S("run","PBT","WEI","Weibermahd (243) niður að Auenfeldjet","b",2.5,1)];
+ var GROUPS=[["St. Anton",["CHA","STA","GAL","GTP","VGR","SCH","ZAM","GAM","KAP","NAS","RND","R1T","GAB"]],["St. Christoph og Stuben",["STC","ULM","RAU","STU","ALM","ALB"]],["Zürs og Lech",["ZUR","TRM","TRK","HEX","TRA","ZSE","MAD","MUG","LCH","OBL","KRH","ZUG","BAL","RUF"]],["Warth-Schröcken",["WEI","AUF","SAL","WAR"]]];
  var edges=null;
  function build(){if(edges)return edges;edges={};var seen={};
   var all=[];try{Object.values(PLANS).forEach(function(p){all=all.concat(p.segs)})}catch(e){}
@@ -2106,40 +2158,41 @@ const AREAS={
    ["12:15","Hádegismatur","Ulmer Hütte – sjá tillögur hér fyrir neðan."],
    ["13:30","Ulmerhütte (78) og Steissbachtal (55)","Bláar: löng og breið dalbrekka niður að Zammermoos."],
    ["14:30","Zammermoosbahn","Upp á Galzig. Kandahar-Galzig (52, svört) fyrir þá sem treysta sér."],
-   ["15:45","Heim","Seichböden (53), Steissbachtal og Zammermoos – St. Anton (50) niður að MooserWirt og skálanum."]],
+   ["15:45","Heim","Schwarze Wand (59), Steissbachtal (55) og Zammermoos – St. Anton (50) niður að MooserWirt og skálanum."]],
   runs:[["r","92 Vallugagrat","Rauð af Vallugagrat (2650 m) með útsýni yfir Alpana"],["r","85 Valfagehrjoch","Rauð frá Schindlergrat niður að Ulmer Hütte"],["b","78 Ulmerhütte","Blá frá Ulmer Hütte yfir í Steissbachtal"],["b","55 Steissbachtal","Löng og breið blá dalbrekka"],["k","52 Kandahar-Galzig","Fræg svört brekka af Galzig"],["s","86 Schindlerkar","Skíðaleið frá Schindlergrat – ótroðin, aðeins fyrir sterkustu"],["b","64 St. Christoph","Blá frá Galzig til St. Christoph"]],
   lunches:["ulmer","kandahar","verwallstube","valluga_view","hospiz"],
-  tips:["Vallugabahn II upp á sjálfan Valluga-toppinn (2811 m) er lítill kláfur: skíði eru aðeins leyfð í fylgd fjallaleiðsögumanns. Hægt er að fara upp án skíða til að njóta útsýnisins.","Í sól er Valluga besti útsýnisstaðurinn. Í þoku og roki er betra að velja Gampen, Kapall eða Rendl.","Kandahar-Galzig (52) getur verið hörð og ísuð síðdegis. Bláu brekkurnar 53, 55 og 50 eru alltaf öruggari leiðin heim."]},
+  tips:["Vallugabahn II upp á sjálfan Valluga-toppinn (2811 m) er lítill kláfur: skíði eru aðeins leyfð í fylgd fjallaleiðsögumanns. Hægt er að fara upp án skíða til að njóta útsýnisins.","Í sól er Valluga besti útsýnisstaðurinn. Í þoku og roki er betra að velja Gampen, Kapall eða Rendl.","Kandahar-Galzig (52) getur verið hörð og ísuð síðdegis. Bláa leiðin heim af Galzig er 59, 55 og 50. Ef þið eruð við Galzigbahn (2085 m) er fyrst farið um 53 og upp með Tanzbödenbahn."]},
  kapall:{id:"kapall",zone:"VT",chip:"Gampen & Kapall",title:"St. Anton – Gampen, Kapall og Nasserein",
   sub:"Kapall í 2330 m, heimsbikarbrekkan Kandahar – Kapall og après á MooserWirt beint á eftir.",
   items:[
    ["09:00","Gampenbahn + Kapallbahn","Beint upp á Kapall (2330 m) og Fasch (43, blá) til að hita upp."],
    ["10:00","Kandahar – Kapall (42)","Svarta heimsbikarbrekkan frá Kapall niður á Gampen."],
-   ["10:45","Nasserein (33)","Rauð alla leið niður til Nasserein og Nassereinbahn aftur upp."],
+   ["10:45","Nasserein (33)","Blá 31 og svo rauð 33 niður til Nasserein og Nassereinbahn aftur upp."],
    ["12:15","Hádegismatur","Á Gampen eða Kapall – sjá tillögur hér fyrir neðan."],
-   ["13:30","Kapallbahn","Fleiri ferðir á Kapall – eða Osthang (skíðaleið 51) fyrir þá sem vilja."],
+   ["13:30","Kapallbahn","Fleiri ferðir á Kapall – eða Gstans (44, rauð) fyrir þá sem vilja."],
    ["15:30","Heim","Stock (26) yfir að Zammermoos og 50 niður að MooserWirt og skálanum."]],
-  runs:[["k","42 Kandahar – Kapall","Heimsbikarbrekka, löng og brött"],["b","43 Fasch","Blá frá Kapall"],["r","44 Gstans","Rauð af Kapall"],["r","33 Nasserein","Rauð niður til Nasserein"],["r","29 Grün – St. Anton","Rauð niður í þorpið framhjá Sennhütte"],["x","40 Mattun","Erfið skíðaleið – aðeins fyrir mjög sterka"]],
+  runs:[["k","42 Kandahar – Kapall","Heimsbikarbrekka, löng og brött"],["b","43 Fasch","Blá frá Kapall"],["r","44 Gstans","Rauð af Kapall"],["r","33 Nasserein","Rauð niður til Nasserein"],["r","29 Grün – St. Anton","Rauð frá Gampen niður að brekku 50, rétt við MooserWirt"],["x","40 Mattun","Erfið skíðaleið – aðeins fyrir mjög sterka"]],
   lunches:["kapall","gampen","himmeleck","sennhutte"],
   tips:["Kapall og Gampen eru lægri og skjólbetri en Valluga – góður dagur ef hvasst er uppi.","Kapall er best fyrir hádegi, áður en brekkurnar verða útskíðaðar.","Après: MooserWirt og Krazy Kanguruh eru á leiðinni heim."]},
  rendl:{id:"rendl",zone:"VT",chip:"Rendl",title:"Rendl – Riffel og Gampberg",
-  sub:"Svæðið sunnan við þorpið: Riffelscharte (2645 m), breiðar brekkur og færra fólk. Endað á Gampen.",
+  sub:"Svæðið sunnan við þorpið: Riffelscharte (2645 m), breiðar brekkur og færra fólk. Endað á Galzig.",
   items:[
    ["09:00","Rendlbahn","Kláfurinn upp á Rendl (2030 m) frá suðurhluta þorpsins."],
    ["09:30","Salzböden (11) + Riffelbahn I","Blá niður að Riffelbahn I og upp undir Riffelscharte."],
-   ["10:00","Riffelkar (15)","Blá og breið – tvær ferðir með Riffelbahn I, svo Wasserloch (13) aftur að Rendl."],
+   ["10:00","Riffelkar (15)","Blá og breið – tvær ferðir með Riffelbahn I, svo Riffel (14) og Wasserloch (13) aftur að Rendl."],
    ["11:00","Gampbergbahn","Gampberg (6, rauð) – tvær ferðir."],
    ["12:15","Hádegismatur","Á Rendl – sjá tillögur hér fyrir neðan."],
    ["13:30","Rendl – Talabfahrt (1)","Rauð niður skóginn að Rendlbahn."],
    ["14:00","Galzigbahn","Gengið yfir þorpið (um 5–10 mín) og upp á Galzig."],
-   ["15:30","Heim","Seichböden (53), Steissbachtal og Zammermoos – St. Anton (50) niður að skálanum."]],
+   ["15:00","Seichböden (53) + Tanzbödenbahn","Blá niður að Tanzbödenbahn og upp á Galzig-toppinn (2182 m)."],
+   ["15:30","Heim","Schwarze Wand (59), Steissbachtal (55) og Zammermoos – St. Anton (50) niður að skálanum."]],
   runs:[["b","15 Riffelkar","Blá og breið undir Riffelscharte"],["r","6 Gampberg","Rauð af Gampberg"],["k","5 Gampberg Direkte","Svört beint niður"],["r","1 Rendl – Talabfahrt","Rauð dalbrekka gegnum skóginn – góð í þoku"],["r","12 Stanton Speed","Brekka með hraðamælingu"],["x","16 Riffelscharte","Erfið skíðaleið af Riffelscharte (Riffelbahn II)"]],
   lunches:["rendl","gampen"],
   tips:["Rendl er ekki tengt hinum svæðunum með brekku – farið niður dalbrekkuna eða með kláfnum.","Skógurinn neðst á Rendl og í dalbrekkunni gefur besta skyggnið í þoku."]},
  stuben:{id:"stuben",zone:"VT",chip:"Stuben & Albona",title:"Stuben – Albona, Rauz og Ulmer Hütte",
   sub:"Rólegra svæði vestan við Arlbergskarð: Albona (2321 m), oft besti snjórinn og lítið þorp með gömlum húsum.",
   items:[
-   ["09:00","Galzigbahn + Schindlergratbahn","Upp á Schindlergrat (2642 m)."],
+   ["09:00","Galzigbahn + Schindlergratbahn","Af Galzig um 53 og Tanzbödenbahn, svo 59 og 76 að Schindlergratbahn og upp á Schindlergrat (2642 m)."],
    ["09:45","Valfagehrjoch (85) og Valfagehr (100)","Rauð niður að Ulmer Hütte og blá áfram að Alpe Rauz."],
    ["10:15","Albonabahn II","Upp á Albona (2321 m)."],
    ["10:30","Albona (106) og Passage (104)","Rauðar niður til Stuben – oft besti snjórinn á svæðinu."],
@@ -2153,23 +2206,23 @@ const AREAS={
  zurs:{id:"zurs",zone:"ME",chip:"Zürs",title:"Zürs – yfir með Flexenbahn",
   sub:"Trittkopf, Hexenboden og Zürsersee. Flexenbahn hefur tengt St. Anton og Zürs síðan 2016.",
   items:[
-   ["09:00","Galzigbahn + Schindlergratbahn","Upp á Schindlergrat."],
+   ["09:00","Galzigbahn + Schindlergratbahn","Af Galzig um 53 og Tanzbödenbahn, svo 59 og 76 að Schindlergratbahn."],
    ["09:30","Valfagehrjoch (85) og Valfagehr (100)","Rauð að Ulmer Hütte og blá niður að Alpe Rauz."],
    ["10:00","Flexenbahn + Trittkopfbahn II","Yfir til Zürs og upp á Trittkopf (2423 m)."],
    ["10:30","Balmen (134 og 140)","Rauð af Trittkopf niður til Zürs."],
-   ["11:15","Hexenbodenbahn","Hexenboden Standard (120, rauð)."],
+   ["11:15","Hexenbodenbahn","Hexenboden Direkte (125, rauð)."],
    ["12:00","Seekopfbahn","Upp að Zürsersee og Seekopf."],
    ["12:15","Hádegismatur","Seekopf – sjá tillögur hér fyrir neðan."],
    ["13:30","Seekopf Standard (157)","Blá niður til Zürs."],
    ["14:30","LEGGJA AF STAÐ HEIM","Trittkopfbahn I og Flexenbahn niður að Alpe Rauz – frá Zürs ekki seinna en kl. 15:00."],
    ["15:15","Valfagehrbahn","Upp að Ulmer Hütte, svo Ulmerhütte (78), Steissbachtal (55) og Zammermoos (50) heim."]],
-  runs:[["r","134 Balmen oben","Rauð frá Trittkopf niður til Zürs"],["r","120 Hexenboden Standard","Rauð af Hexenboden"],["b","157 Seekopf Standard","Blá frá Seekopf niður til Zürs"],["b","145 Muggengrat – Zürsersee","Blá af Muggengrat"],["r","144 Muggengrat – Täli","Rauð og falleg niður Zürsertäli"]],
+  runs:[["r","134 Balmen oben","Rauð frá Trittkopf niður til Zürs"],["r","125 Hexenboden Direkte","Rauð af Hexenboden niður til Zürs"],["b","157 Seekopf Standard","Blá frá Seekopf niður til Zürs"],["b","145 Muggengrat – Zürsersee","Blá af Muggengrat"],["r","144 Muggengrat – Täli","Rauð og falleg niður Zürsertäli"]],
   lunches:["seekopf","trittkopf_bbq","trittalpe"],
   tips:["Krefst þess að Flexenbahn, Trittkopfbahn I og Valfagehrbahn séu opnar – athugið stöðuna um morguninn.","Lokatími tengilyftnanna er fasti dagsins: komin að Alpe Rauz fyrir kl. 15:45."]},
  lech:{id:"lech",zone:"ME",chip:"Lech · Weißer Ring",title:"Lech – Weißer Ring",
   sub:"Hringurinn Zürs – Madloch – Zug – Lech – Rüfikopf, sá frægasti á Arlberg. Langur dagur.",
   items:[
-   ["08:45","Snemma af stað","Galzigbahn og Schindlergratbahn, svo Valfagehrjoch (85) og Valfagehr (100) niður að Alpe Rauz."],
+   ["08:45","Snemma af stað","Galzigbahn, Tanzbödenbahn og Schindlergratbahn, svo Valfagehrjoch (85) og Valfagehr (100) niður að Alpe Rauz."],
    ["09:30","Flexenbahn","Yfir til Zürs og Zwischenabfahrt (137, rauð) niður í þorpið."],
    ["10:00","Seekopfbahn + Madlochbahn","Upp á Madloch-Joch (2438 m)."],
    ["10:30","Madloch – Zug (170)","Merkt en ótroðin skíðaleið niður til Zug – hápunktur dagsins."],
@@ -2177,23 +2230,23 @@ const AREAS={
    ["12:00","Hádegismatur","Balmalp eða Kriegeralpe – sjá tillögur hér fyrir neðan."],
    ["13:15","Balmengrat og Kriegeralpe (200)","Toglyftan upp á Balmengrat og blá 200 um Kriegeralpe niður til Oberlech og Lech."],
    ["14:00","Rüfikopfbahn","Frá miðbæ Lech upp á Rüfikopf (2350 m) – ekki seinna en kl. 14:15."],
-   ["14:30","Monzabonsee (180) og Schüttboden","Blá að Schüttbodenlyftunni og Schüttboden – Zürs (185) yfir til Zürs."],
+   ["14:30","Monzabonsee (180) og Schüttboden","Blá að Schüttbodenlyftunni, svo 185 að Trittalpbahn og Familienabfahrt (123) niður til Zürs."],
    ["15:15","Heim","Trittkopfbahn I, Flexenbahn og Valfagehrbahn, svo Ulmerhütte (78), Steissbachtal (55) og Zammermoos (50) heim."]],
-  runs:[["s","170 Madloch – Zug","Fræg skíðaleið, merkt en ótroðin"],["b","200 Kriegeralpe – Petersboden – Oberlech – Lech","Blá og breið niður til Oberlech og Lech"],["k","215 Langer Zug","Svört af Rüfikopf niður í Lech – fyrir sterkustu"],["b","180 Monzabonsee","Blá af Rüfikopf í átt að Zürs"],["b","185 Schüttboden – Zürs","Blá yfir til Zürs"]],
+  runs:[["s","170 Madloch – Zug","Fræg skíðaleið, merkt en ótroðin"],["b","200 Kriegeralpe – Petersboden – Oberlech – Lech","Blá og breið niður til Oberlech og Lech"],["k","215 Langer Zug","Svört niður í Lech, frá Schafalp-lyftunni undir Rüfikopf – fyrir sterkustu"],["b","180 Monzabonsee","Blá af Rüfikopf í átt að Zürs"],["b","185 Schüttboden – Zürs","Blá að Trittalpbahn, síðasta lyftan á leið til Zürs"]],
   lunches:["balmalp","kriegeralpe","rudalpe","wolf","rufikopf"],
-  tips:["Skíðaleiðin frá Madloch til Zug er ótroðin. Ef snjórinn er slæmur eða skyggni lítið, takið Seekopf Standard (157) aftur niður til Zürs og farið hringinn öfugt um Trittalp og Rüfikopf.","Heimferðin er fasti dagsins: Rüfikopfbahn frá Lech ekki seinna en kl. 14:15."]},
+  tips:["Skíðaleiðin frá Madloch til Zug er ótroðin. Ef snjórinn er slæmur eða skyggni lítið, takið Seekopf Standard (157) aftur niður til Zürs og haldið ykkur þar. Hringinn er aðeins hægt að fara í eina átt, réttsælis.","Heimferðin er fasti dagsins: Rüfikopfbahn frá Lech ekki seinna en kl. 14:15."]},
  warth:{id:"warth",zone:"CO",chip:"Warth-Schröcken",title:"Warth-Schröcken – RUN of FAME",
   sub:"Lengsta ferðin: yfir Flexen- og Auenfeld-tengingarnar til Warth og heim aftur. Aðeins í góðu veðri og fyrir sterka skíðamenn.",
   items:[
-   ["08:30","Fyrsta lyfta","Galzigbahn, Schindlergratbahn og niður að Alpe Rauz."],
+   ["08:30","Fyrsta lyfta","Galzigbahn, Tanzbödenbahn, Schindlergratbahn og niður að Alpe Rauz."],
    ["09:15","Flexenbahn → Zürs → Madloch","Sama leið og á Weißer Ring-deginum til Zug."],
    ["10:30","Zug → Oberlech","Zugerbergbahn, Balmengrat og Kriegeralpe (200) til Oberlech."],
    ["11:00","Petersbodenbahn + Weibermahd (243)","Upp frá Oberlech og blá niður að Auenfeldjet."],
    ["11:15","Auenfeldjet + Sonnen-Jet","Yfir til Warth-Schröcken og upp á Saloberkopf (2043 m)."],
-   ["11:45","Hochalpe (294) og Abfahrt Warth (290)","Bláar niður til Warth."],
+   ["11:45","Hochalpe (294) og Stapf (284)","Bláar niður að Jägeralp-Express við Warth."],
    ["12:00","Hádegismatur","Í Warth – snemma og stutt."],
    ["12:45","LEGGJA AF STAÐ HEIM","Jägeralp-Express, Bremstel (291) og Hochalpbahn upp á Saloberkopf, svo Auenfeld (258) og Auenfeldjet aftur yfir til Lech."],
-   ["14:00","Lech → Rüfikopf","Grubenalpe – Oberlech – Lech (210) niður í Lech og Rüfikopfbahn ekki seinna en kl. 14:15, svo Schüttboden til Zürs."],
+   ["14:00","Lech → Rüfikopf","Weibermahdbahn upp á Petersboden, Schlegelkopf – Rud-Alpe (201) niður í Lech og Rüfikopfbahn ekki seinna en kl. 14:15. Svo Schüttboden og Trittalpbahn til Zürs."],
    ["15:00","Zürs → St. Anton","Trittkopfbahn I, Flexenbahn og Valfagehrbahn heim."]],
   runs:[["r","258 Auenfeld","Tengibrekkan að Auenfeldjet"],["b","294 Hochalpe","Blá af Saloberkopf"],["b","290 Abfahrt Warth","Blá niður til Warth"],["b","243 Weibermahd","Blá að Auenfeldjet Lech-megin"],["k","251 Salober","Svört af Saloberkopf"],["b","255 Körbersee","Blá að Körbersee"]],
   lunches:["steffisalp","korbersee","auenfelder","hochalp"],
@@ -2444,7 +2497,7 @@ function openFact(){var b=document.getElementById("factBox");showFact(factToday(
  c.addEventListener("touchend",function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>45)showFact(factI+(dx<0?1:-1),dx<0?1:-1);x0=null},{passive:true});})();
 
 /* Síðustu lyftur heim: [nafn, leið, lokatími (varkár), svæði, lykill í stöðugögnum] – tíminn uppfærist úr gögnum Ski Arlberg */
-var LASTLIFTS=[["Auenfeldjet","Warth → Lech","16:00","CO","auenfeldjet"],["Rüfikopfbahn","Lech → Rüfikopf (í átt að Zürs)","15:50","ME","rufikopfbahn"],["Flexenbahn","Trittkopf → Alpe Rauz","16:05","ME","flexenbahn"],["Valfagehrbahn","Alpe Rauz → Ulmer Hütte (heim)","16:20","VT","valfagehrbahn"],["St. Christophbahn","St. Christoph → Galzig","16:15","VT","stchristophbahn"],["Albonabahn I","Stuben → Albona","16:00","VT","albonabahni"]];
+var LASTLIFTS=[["Auenfeldjet","Warth → Lech","16:00","CO","auenfeldjet"],["Rüfikopfbahn","Lech → Rüfikopf (í átt að Zürs)","15:50","ME","rufikopfbahn"],["Trittalpbahn","Schüttboden → Zürs (heim frá Lech)","16:15","ME","trittalpbahn"],["Flexenbahn","Trittkopf → Alpe Rauz","16:05","ME","flexenbahn"],["Valfagehrbahn","Alpe Rauz → Ulmer Hütte (heim)","16:20","VT","valfagehrbahn"],["St. Christophbahn","St. Christoph → Galzig","16:15","VT","stchristophbahn"],["Albonabahn I","Stuben → Albona","16:00","VT","albonabahni"]];
 function llTime(x){try{const h=wxData&&wxData.status&&wxData.status.hours,k=stKey(h,x[4]);if(k&&/^\d\d:\d\d-\d\d:\d\d$/.test(h[k]))return h[k].slice(6)}catch(e){}return x[2]}
 function lastLiftsHTML(compact){const now=parisNow(),dk=parisDate(),onTrip=dk>=TRIP.skiFrom&&dk<=TRIP.skiTo&&now<17*60+30;
  const rows=LASTLIFTS.map(x=>{const [n,w,,z]=x,t=llTime(x);const d=mins(t)-now;let st="",cls="";
@@ -2872,9 +2925,9 @@ try{const emb=JSON.parse($("#wxEmbed").textContent);renderWx(emb)}catch(e){}
 
 /* ===== Heim í skálann ===== */
 var HOME={
- galzig:{name:"Galzig",sub:"Galzig, Tanzböden, Zammermoos",zone:"VT",leave:"16:00",route:[]},
+ galzig:{name:"Galzig",sub:"Galzig, Tanzböden, Osthang, Zammermoos",zone:"VT",leave:"16:00",route:[]},
  valluga:{name:"Vallugagrat / Schindlergrat",sub:"Efst í St. Anton",zone:"VT",leave:"15:30",route:[]},
- gampen:{name:"Gampen",sub:"Gampen, Osthang, Fang",zone:"VT",leave:"16:15",route:[]},
+ gampen:{name:"Gampen",sub:"Gampen, Mattun, Fang",zone:"VT",leave:"16:15",route:[]},
  kapall:{name:"Kapall",sub:"Kapall-toppurinn, Kandahar – Kapall",zone:"VT",leave:"16:00",route:[]},
  nasserein:{name:"Nasserein / St. Jakob",sub:"Austurendi þorpsins",zone:"VT",leave:"16:00",route:[]},
  rendl:{name:"Rendl",sub:"Riffel, Gampberg, Rendl-veitingastaðurinn",zone:"VT",leave:"15:45",route:[]},
@@ -2917,12 +2970,12 @@ function renderHome(){
    <h3>Frá ${esc(h.name)} heim í skálann</h3>
    <div class="rmap" id="homeMap"></div>
    <ol class="steps">${homeSteps(homeSel).map(([t,x],i)=>`<li style="--i:${i}"><span class="si ${t}">${STEPICON[t]}</span><span class="sn">${i+1}</span><span class="sx">${esc(x)}</span></li>`).join("")}
-    <li style="--i:${homeSteps(homeSel).length}"><span class="si home">${STEPICON.info}</span><span class="sn">✓</span><span class="sx"><b>Chalet Arlbergblick</b> — Moorseeweg 4, rétt neðan við MooserWirt.</span></li></ol>
+    <li style="--i:${homeSteps(homeSel).length}"><span class="si home">${STEPICON.info}</span><span class="sn">✓</span><span class="sx"><b>Chalet Arlbergblick</b> — Moorseeweg 4 í Dengert, stutt neðan við Sennhütte.</span></li></ol>
  </div>`;
  if(typeof HOMESEGS!=="undefined"&&HOMESEGS&&HOMESEGS[homeSel])mountRoute($("#homeMap"),HOMESEGS[homeSel],{aspect:1.3,duration:7000});
 }
 renderHome();
-setInterval(()=>{if(!$("#tab-heim").hidden&&homeSel)renderHome()},60000);
+setInterval(()=>{if($("#tab-heim").hidden||!homeSel||!HOME[homeSel])return;const e=$("#homeRoute .leave"),q=leaveStatus(HOME[homeSel].leave);if(e){e.className="leave "+q.cls;e.textContent=q.txt}},60000);
 
 /* ===== Staðanafnaskrá – lyftur, brekkur (með númerum), staðir og veitingastaðir á Ski Arlberg, flokkað eftir því hvaðan leiðin heim byrjar ===== */
 var GZ={
@@ -3019,26 +3072,40 @@ $("#whereForm").addEventListener("submit",e=>{e.preventDefault();askHome($("#whe
 
 /* Leiðakort – opinbera brekkukortið frá Ski Arlberg 2026/27; hnit = punktar á kortinu / 3 */
 var MW=1640,MH=1212,HOTELK="CHA";
-var RN={STA:[1083, 1008, 1304, "St. Anton", 1],CHA:[988, 984, 1420, "Chalet Arlbergblick", 1],ZAM:[1020, 913, 1690, "Zammermoos", 1],NAS:[1405, 941, 1291, "Nasserein", 1],GAM:[1122, 849, 1850, "Gampen", 1],KAP:[1237, 738, 2330, "Kapall", 1],GAL:[762, 851, 2085, "Galzig", 1],VGR:[1001, 673, 2650, "Vallugagrat", 1],SCH:[999, 704, 2642, "Schindlergrat", 1],VLV:[1103, 698, 2490, "Vallugalyftan", 0],ULM:[793, 764, 2280, "Ulmer Hütte", 1],STC:[598, 877, 1800, "St. Christoph", 1],ARV:[582, 841, 1870, "Arlenmähderbahn", 0],RAU:[481, 823, 1630, "Alpe Rauz", 1],STU:[477, 764, 1407, "Stuben", 1],ALM:[327, 797, 1902, "Albona miðstöð", 0],ALB:[152, 755, 2321, "Albona", 1],RND:[822, 1113, 2030, "Rendl", 1],R1V:[620, 1200, 1880, "Riffelbahn I", 0],R1T:[835, 1187, 2280, "Riffel I", 1],GAB:[981, 1094, 2400, "Gampberg", 0],TRM:[751, 684, 2100, "Trittkopf miðstöð", 0],TRK:[939, 643, 2423, "Trittkopf", 1],ZUR:[700, 568, 1716, "Zürs", 1],HEX:[1047, 597, 2223, "Hexenboden", 1],ZSE:[511, 485, 2211, "Seekopf", 1],MAD:[296, 450, 2438, "Madloch-Joch", 1],MUG:[344, 506, 2450, "Muggengrat", 1],ZUG:[57, 403, 1511, "Zug", 1],BAL:[160, 275, 2091, "Balmalp", 1],BGR:[235, 262, 2190, "Balmengrat", 0],KRH:[307, 237, 2173, "Kriegerhorn", 1],OBL:[732, 376, 1660, "Oberlech", 1],PBT:[566, 295, 1900, "Petersboden", 0],LCH:[755, 478, 1450, "Lech", 1],RUF:[1222, 448, 2350, "Rüfikopf", 1],SBV:[1099, 566, 1880, "Schüttbodenlyftan", 0],SBT:[1248, 577, 2030, "Schüttboden", 0],WEI:[822, 340, 1770, "Weibermahd", 0],AUF:[977, 293, 1710, "Auenfeld", 0],SAL:[1224, 197, 2043, "Saloberkopf", 1],WAR:[1606, 308, 1494, "Warth", 1],JEX:[1316, 299, 1990, "Jägeralpe", 0],HOC:[1402, 254, 1770, "Hochalp", 0]};
+var RN={STA:[1083, 1008, 1304, "St. Anton", 1],CHA:[988, 984, 1453, "Chalet Arlbergblick", 1],ZAM:[1020, 913, 1695, "Zammermoos", 1],NAS:[1405, 941, 1291, "Nasserein", 1],GAM:[1122, 849, 1850, "Gampen", 1],KAP:[1237, 738, 2330, "Kapall", 1],GAL:[762, 851, 2085, "Galzig", 1],GTP:[822, 803, 2182, "Galzig-toppur", 1],TAN:[946, 828, 1976, "Tanzböden", 0],SBH:[801, 795, 2039, "Schindlergratbahn", 0],VGR:[1001, 673, 2650, "Vallugagrat", 1],SCH:[999, 704, 2642, "Schindlergrat", 1],VLV:[1103, 698, 2490, "Vallugalyftan", 0],ULM:[793, 764, 2280, "Ulmer Hütte", 1],STC:[598, 877, 1800, "St. Christoph", 1],ARV:[582, 841, 1829, "Arlenmähderbahn", 0],RAU:[481, 823, 1630, "Alpe Rauz", 1],STU:[477, 764, 1407, "Stuben", 1],ALM:[327, 797, 1845, "Albona miðstöð", 0],ALB:[152, 755, 2321, "Albona", 1],RND:[822, 1113, 2030, "Rendl", 1],R1V:[620, 1200, 1880, "Riffelbahn I", 0],R1T:[835, 1187, 2432, "Riffel I", 1],GAB:[981, 1094, 2400, "Gampberg", 0],TRM:[751, 684, 2227, "Trittkopf miðstöð", 0],TRK:[939, 643, 2423, "Trittkopf", 1],ZUR:[700, 568, 1716, "Zürs", 1],TRA:[880, 551, 1878, "Trittalp", 1],TRT:[1012, 572, 2166, "Trittalp-toppur", 0],HEX:[1047, 597, 2223, "Hexenboden", 1],ZSE:[511, 485, 2205, "Seekopf", 1],MAD:[296, 450, 2438, "Madloch-Joch", 1],MUG:[344, 506, 2450, "Muggengrat", 1],ZUG:[57, 403, 1511, "Zug", 1],BAL:[160, 275, 2091, "Balmalp", 1],BGR:[235, 262, 2099, "Balmengrat", 0],KRH:[307, 237, 2173, "Kriegerhorn", 1],OBL:[732, 376, 1660, "Oberlech", 1],PBT:[566, 295, 1924, "Petersboden", 0],LCH:[755, 478, 1450, "Lech", 1],SFB:[1065, 517, 1985, "Schafalp-lyftan", 0],SFT:[1136, 482, 2057, "Schafalp (efst)", 0],RUF:[1222, 448, 2350, "Rüfikopf", 1],SBV:[1099, 566, 1973, "Schüttbodenlyftan", 0],SBT:[1248, 577, 2126, "Schüttboden", 0],WEI:[822, 340, 1770, "Weibermahd", 0],AUF:[977, 293, 1710, "Auenfeld", 0],SAL:[1224, 197, 2043, "Saloberkopf", 1],WAR:[1606, 308, 1589, "Warth", 1],JEX:[1316, 299, 2031, "Jägeralpe", 0],HOC:[1402, 254, 1910, "Hochalp", 0]};
 var RPEAKS=[];
 var RTOWNS=[];
 var TER={"pts":[[1021,651,2811],[999,700,2660],[832,700,2719],[1083,634,2746],[1139,668,2680],[1255,652,2752],[1130,713,2500],[1405,535,2632],[1561,523,2518],[1519,609,2643],[1530,640,2757],[1490,684,2546],[1222,448,2362],[1227,283,2416],[1290,325,2256],[1500,118,2533],[1050,135,1811],[411,376,2557],[228,464,2629],[389,549,2626],[455,515,2546],[297,135,2377],[140,122,2648],[534,128,2412],[69,251,2116],[103,698,2400],[150,806,2400],[273,840,2412],[365,865,2339],[103,653,2244],[37,565,2716],[42,633,2589],[818,813,2185],[1460,915,1265],[1580,875,1222],[1640,860,1210],[1300,1005,1290],[1200,1015,1295],[950,995,1380],[560,905,1793],[420,720,1250],[360,668,1075],[250,640,1000],[120,610,950],[0,590,920],[630,693,1773],[600,440,1480],[400,415,1495],[900,488,1430],[1050,470,1400],[1200,440,1450],[1445,432,1520],[1529,483,1700],[760,205,1269],[620,190,1150],[900,235,1500],[1100,250,1700],[1380,230,1800],[1470,170,1700],[1616,540,1700],[1519,1067,1500],[1556,1027,1700],[100,950,2200],[300,1000,2200],[450,1050,2100],[700,1060,1500],[1000,1060,1420],[1150,1080,1450],[1350,1090,1480],[940,900,1700],[880,880,1850],[1180,930,1600],[1300,860,1700],[1330,760,2200],[1400,820,2000],[640,800,2000],[700,760,2150],[560,620,2050],[850,600,2300],[980,560,2150],[1120,520,2050],[1300,560,2300],[600,330,1750],[480,300,2000],[700,300,1850],[820,270,1700],[180,380,1700],[20,300,1800],[0,0,3000],[0,55,2700],[82,0,3000],[82,55,2700],[164,0,3000],[164,55,2700],[246,0,3000],[246,55,2700],[328,0,3000],[328,55,2700],[410,0,3000],[410,55,2700],[492,0,3000],[492,55,2700],[574,0,3000],[574,55,2700],[656,0,3000],[656,55,2700],[738,0,3000],[738,55,2700],[820,0,3000],[820,55,2700],[902,0,3000],[902,55,2700],[984,0,3000],[984,55,2700],[1066,0,3000],[1066,55,2700],[1148,0,3000],[1148,55,2700],[1230,0,3000],[1230,55,2700],[1312,0,3000],[1312,55,2700],[1394,0,3000],[1394,55,2700],[1476,0,3000],[1476,55,2700],[1558,0,3000],[1558,55,2700],[1640,0,3000],[1640,55,2700],[0,1212,1900],[200,1212,1850],[400,1212,1750],[560,1212,1600],[700,1212,1550],[835,1212,1550],[1000,1212,1520],[1200,1212,1500],[1400,1212,1500],[1640,1212,1500]],"lines":[[[560,905,1793],[700,940,1600],[850,985,1450],[980,1000,1360],[1083,1015,1304],[1250,1010,1290],[1405,950,1291],[1470,915,1265],[1580,875,1222],[1640,860,1210]],[[481,823,1630],[477,770,1420],[420,720,1250],[360,668,1075],[250,630,1000],[100,600,930],[0,590,920]],[[481,823,1630],[560,750,1700],[630,693,1773],[690,600,1720],[700,568,1716]],[[700,568,1716],[740,520,1600],[755,478,1450]],[[755,478,1450],[600,440,1480],[400,415,1495],[200,410,1505],[57,403,1511],[0,395,1520]],[[755,478,1450],[900,488,1430],[1050,470,1400],[1200,445,1450],[1350,420,1480],[1445,400,1500],[1606,330,1494],[1640,320,1490]],[[999,700,2660],[1021,651,2811],[1083,634,2746],[1139,668,2680],[1255,652,2752],[1400,650,2600],[1530,640,2757],[1640,620,2600]],[[832,700,2719],[900,700,2550],[999,700,2660]],[[1255,652,2752],[1237,738,2330],[1122,849,1850],[1083,1000,1310]],[[999,700,2660],[900,760,2400],[818,813,2185],[762,851,2085],[700,900,1850]],[[939,643,2423],[1047,597,2223],[1120,560,2250],[1222,448,2350],[1300,480,2450],[1405,535,2632],[1519,609,2643],[1640,560,2450]],[[389,549,2626],[455,515,2546],[344,506,2450],[228,464,2629],[296,450,2438],[411,376,2557],[500,330,2250]],[[37,565,2716],[103,653,2244],[103,698,2400],[150,806,2400],[273,840,2412],[365,865,2339],[450,900,2250]],[[0,130,2450],[140,122,2648],[297,135,2377],[534,128,2412],[700,120,2200],[900,125,1900],[1050,135,1811],[1224,197,2043],[1350,130,2200],[1500,118,2533],[1640,120,2300]],[[1224,197,2043],[1227,283,2416],[1290,325,2256],[1316,299,1990]],[[560,1212,1600],[700,1190,1560],[835,1180,1550],[1000,1150,1520],[1300,1150,1500],[1640,1110,1480]],[[69,251,2116],[160,275,2091],[307,237,2173],[297,135,2377]]]};
 /* línur lyftna og brekkna, raktar eftir opinbera brekkukortinu (lykill: frá>til eða frá>til>númer brekku) */
-var RPATH={"STA>GAL":[[1083,1008],[1062,1002],[1058,1002],[1054,1000],[1045,998],[1023,990],[1001,980],[993,980],[990,974],[967,961],[943,945],[907,919],[877,896],[865,888],[855,884],[835,878],[830,877],[824,877],[820,874],[791,866],[759,851],[762,851]],"GAL>VGR":[[762,851],[764,851],[797,842],[854,823],[869,817],[878,811],[898,798],[911,788],[914,783],[929,762],[941,743],[974,709],[984,697],[995,679],[1001,673]],"GAL>SCH":[[762,851],[801,795],[821,788],[867,780],[899,774],[913,770],[927,766],[943,755],[950,747],[952,745],[953,740],[960,739],[963,738],[982,721],[999,704]],"STC>GAL":[[598,877],[603,878],[628,878],[648,874],[668,868],[678,864],[679,862],[679,857],[680,856],[686,856],[687,857],[689,859],[692,859],[719,847],[775,820],[815,803],[762,851]],"ZAM>GAL":[[1020,913],[1016,910],[987,890],[975,883],[960,875],[933,862],[929,859],[928,856],[926,854],[923,854],[919,855],[916,854],[892,844],[859,826],[857,824],[856,822],[865,818],[866,816],[865,816],[852,812],[833,804],[762,851]],"STA>GAM":[[1083,1008],[1101,1009],[1116,977],[1122,960],[1129,934],[1132,908],[1136,904],[1136,898],[1134,896],[1133,895],[1133,865],[1129,853],[1129,851],[1122,849]],"GAM>KAP":[[1122,849],[1119,848],[1134,826],[1142,818],[1157,806],[1177,786],[1181,783],[1185,777],[1197,765],[1221,746],[1229,742],[1237,738]],"NAS>GAM":[[1405,941],[1394,940],[1354,933],[1349,933],[1344,930],[1319,922],[1277,904],[1217,874],[1192,861],[1190,859],[1189,855],[1178,855],[1159,847],[1141,842],[1138,840],[1122,849]],"STA>RND":[[1083,1008],[1077,1018],[1074,1023],[1066,1032],[1059,1037],[1047,1044],[1027,1050],[1022,1056],[1018,1056],[1015,1053],[1011,1053],[954,1063],[934,1068],[913,1073],[903,1077],[900,1082],[894,1082],[891,1081],[889,1081],[870,1089],[849,1098],[826,1112],[822,1113]],"RND>GAB":[[822,1113],[792,1094],[799,1094],[829,1097],[833,1098],[871,1100],[888,1100],[890,1099],[892,1097],[895,1096],[898,1099],[909,1099],[954,1094],[981,1094]],"R1V>R1T":[[620,1200],[652,1199],[706,1192],[707,1193],[709,1195],[715,1195],[716,1194],[717,1192],[719,1191],[756,1187],[771,1186],[830,1186],[835,1187]],"RAU>ULM":[[482,823],[483,822],[487,822],[496,820],[502,823],[515,823],[575,812],[593,808],[622,797],[632,797],[632,796],[633,794],[635,792],[693,772],[739,762],[742,761],[793,764]],"ARV>ULM":[[582,841],[620,832],[649,826],[650,826],[652,828],[658,828],[659,827],[660,824],[661,824],[688,817],[716,808],[775,787],[811,772],[834,765],[837,763],[793,764]],"RAU>TRM":[[481,823],[485,824],[487,822],[499,819],[514,814],[540,802],[564,790],[596,773],[613,762],[616,759],[617,756],[623,755],[626,753],[638,744],[645,737],[649,734],[675,713],[695,701],[732,689],[742,687],[750,685],[751,684]],"RAU>ALB":[[481,823],[479,822],[477,823],[463,824],[427,823],[386,818],[336,810],[296,800],[265,791],[262,790],[261,786],[260,786],[255,786],[252,787],[249,787],[230,782],[188,768],[158,758],[152,755]],"STU>ALM":[[477,764],[468,768],[459,770],[440,773],[431,773],[430,774],[429,776],[428,777],[422,776],[420,774],[419,773],[381,773],[363,775],[354,778],[344,782],[337,787],[327,797]],"ZUR>TRM":[[700,568],[688,580],[686,583],[686,586],[690,603],[698,622],[708,639],[709,648],[710,648],[714,648],[715,649],[721,656],[737,673],[748,683],[750,685],[751,684]],"TRM>TRK":[[751,684],[764,680],[784,676],[862,669],[876,667],[891,664],[898,664],[901,661],[921,654],[932,648],[939,643]],"ZUR>HEX":[[700,568],[727,552],[765,565],[830,580],[839,585],[845,586],[861,594],[872,599],[887,602],[905,605],[927,607],[949,607],[986,603],[1029,596],[1043,596],[1047,597]],"ZUR>ZSE":[[700,568],[727,552],[729,549],[729,543],[725,541],[719,539],[713,538],[705,537],[696,535],[692,533],[686,532],[682,531],[678,530],[616,511],[615,511],[614,514],[613,515],[607,515],[606,514],[606,508],[604,507],[541,488],[514,484],[512,483],[511,485]],"ZSE>MAD":[[511,485],[504,482],[476,481],[430,479],[409,477],[381,471],[377,472],[371,468],[338,457],[322,454],[296,450]],"ZSE>MUG":[[511,485],[478,489],[459,492],[438,495],[414,496],[398,497],[392,499],[382,499],[344,506]],"ZUG>BAL":[[57,403],[65,400],[83,390],[87,386],[92,383],[108,366],[116,354],[116,345],[117,344],[122,344],[124,342],[142,309],[157,279],[160,275]],"BAL>BGR":[[160,275],[167,274],[175,274],[178,275],[184,275],[187,271],[235,262]],"PBT>KRH":[[566,295],[579,314],[561,312],[525,305],[482,294],[441,281],[435,282],[429,277],[352,250],[323,241],[307,237]],"LCH>OBL":[[755,478],[788,459],[783,454],[781,450],[778,447],[772,438],[770,434],[741,381],[738,377],[732,376]],"LCH>RUF":[[755,478],[751,481],[762,492],[775,503],[792,511],[804,516],[829,522],[852,524],[862,525],[891,525],[902,524],[983,517],[985,516],[986,513],[987,512],[1020,507],[1041,503],[1101,488],[1120,489],[1139,489],[1148,488],[1168,481],[1187,472],[1203,463],[1212,457],[1220,450],[1222,450],[1222,448]],"SBV>SBT":[[1099,566],[1116,570],[1138,572],[1163,572],[1172,572],[1176,570],[1178,571],[1179,574],[1180,574],[1183,574],[1184,571],[1185,570],[1197,569],[1219,569],[1232,572],[1248,577]],"OBL>PBT":[[732,376],[702,359],[674,342],[670,338],[669,333],[668,332],[663,332],[658,332],[624,316],[598,306],[571,297],[566,295]],"WEI>AUF":[[822,339],[823,340],[831,340],[873,336],[897,332],[920,327],[923,326],[925,323],[928,324],[934,322],[948,317],[959,311],[966,306],[974,298],[977,293]],"AUF>SAL":[[977,293],[930,283],[993,284],[1012,282],[1027,279],[1051,272],[1057,269],[1062,268],[1110,249],[1135,237],[1187,211],[1208,202],[1222,197],[1224,197]],"WAR>JEX":[[1606,308],[1604,309],[1595,309],[1560,309],[1510,299],[1478,293],[1430,291],[1379,290],[1318,298],[1316,299]],"HOC>SAL":[[1402,254],[1389,252],[1312,228],[1308,226],[1308,222],[1306,221],[1301,221],[1297,223],[1295,222],[1266,213],[1229,204],[1226,202],[1226,198],[1224,197]],"VLV>SCH":[[1103,698],[1084,705],[1074,706],[1057,706],[1053,707],[1051,710],[999,704]],"CHA>STA":[[988,984],[991,982],[1000,986],[1018,993],[1029,999],[1034,1000],[1050,1000],[1053,1000],[1057,998],[1064,997],[1072,1002],[1077,1002],[1082,1004],[1083,1008]],"GAL>STC>64":[[762,851],[761,850],[759,849],[755,850],[744,850],[734,852],[727,858],[723,861],[701,867],[697,872],[692,872],[678,878],[667,880],[643,881],[622,884],[611,884],[601,881],[598,877]],"VGR>VLV>92":[[1001,673],[1004,675],[1006,676],[1016,677],[1026,678],[1032,682],[1039,685],[1044,689],[1051,692],[1055,692],[1060,694],[1071,696],[1085,700],[1094,700],[1103,698]],"SCH>ULM>85":[[999,704],[1002,704],[1004,703],[1004,701],[1001,699],[995,699],[991,700],[985,700],[979,700],[972,707],[965,712],[961,717],[956,720],[948,723],[941,725],[918,727],[916,729],[915,731],[916,737],[913,740],[906,742],[890,745],[884,748],[879,748],[871,755],[859,761],[847,763],[836,764],[793,764]],"ULM>ZAM>78":[[793,764],[790,763],[786,763],[783,765],[783,766],[783,768],[786,770],[791,772],[803,775],[810,776],[830,776],[834,777],[836,776],[838,777],[846,778],[860,780],[866,784],[872,781],[886,783],[905,787],[926,793],[931,794],[933,797],[935,798],[940,797],[948,799],[954,803],[965,816],[972,821],[1005,834],[1009,835],[1012,840],[1015,841],[1037,854],[1040,856],[1041,859],[1042,867],[1041,877],[1042,878],[1046,881],[1047,883],[1046,886],[1045,889],[1047,882],[1043,879],[1042,880],[1039,887],[1032,900],[1028,906],[1020,913]],"ZAM>CHA>50":[[1020,913],[1008,918],[998,920],[992,924],[987,929],[971,943],[968,947],[967,961],[966,966],[966,968],[970,971],[974,972],[975,975],[976,976],[982,976],[988,980],[988,984]],"GAL>CHA>53":[[762,851],[763,849],[768,851],[773,849],[789,849],[812,845],[828,845],[847,848],[872,855],[884,857],[886,853],[891,853],[901,847],[910,845],[925,845],[930,843],[938,840],[942,835],[943,833],[943,832],[942,832],[935,832],[933,832],[915,817],[910,816],[904,810],[896,808],[883,801],[882,799],[884,797],[886,796],[891,794],[894,792],[894,788],[903,786],[926,793],[934,793],[939,797],[946,799],[951,801],[958,807],[965,816],[972,821],[1005,834],[1009,835],[1012,840],[1015,841],[1038,854],[1041,857],[1042,861],[1041,877],[1042,878],[1046,880],[1047,883],[1045,889],[1047,882],[1043,879],[1042,880],[1039,887],[1034,898],[1029,905],[1022,911],[1017,914],[1011,917],[1003,919],[998,920],[993,923],[987,929],[972,942],[968,946],[967,952],[967,961],[966,966],[966,968],[970,971],[974,972],[975,975],[976,976],[982,976],[988,980],[988,984]],"GAM>ZAM>26":[[1122,849],[1123,856],[1122,862],[1108,864],[1105,866],[1103,870],[1099,870],[1092,872],[1089,872],[1083,870],[1071,866],[1066,867],[1061,864],[1057,860],[1054,859],[1046,860],[1043,863],[1041,872],[1042,878],[1046,880],[1047,883],[1045,893],[1047,882],[1045,880],[1043,879],[1042,879],[1038,890],[1032,900],[1028,906],[1020,913]],"KAP>GAM>43":[[1237,738],[1239,741],[1239,745],[1237,750],[1238,753],[1239,756],[1243,760],[1247,762],[1254,764],[1257,764],[1260,764],[1262,767],[1264,768],[1270,767],[1285,771],[1287,773],[1288,774],[1288,776],[1287,777],[1280,781],[1270,783],[1215,786],[1208,787],[1204,790],[1202,789],[1199,790],[1195,789],[1187,791],[1184,793],[1184,795],[1193,801],[1195,804],[1195,805],[1191,808],[1179,809],[1172,811],[1167,814],[1162,818],[1154,826],[1150,832],[1148,840],[1148,850],[1143,855],[1136,859],[1126,861],[1124,856],[1122,849]],"KAP>GAM>42":[[1237,738],[1238,740],[1237,741],[1231,748],[1230,751],[1231,754],[1237,761],[1237,764],[1235,767],[1231,771],[1219,778],[1212,801],[1207,843],[1206,847],[1202,852],[1201,856],[1199,854],[1194,854],[1170,848],[1147,845],[1142,845],[1138,847],[1134,846],[1131,846],[1129,847],[1127,851],[1123,852],[1121,852],[1119,851],[1119,849],[1121,848],[1122,849]],"GAM>NAS>33":[[1122,849],[1127,849],[1129,850],[1132,855],[1139,862],[1145,864],[1165,884],[1167,886],[1210,886],[1212,887],[1220,895],[1235,897],[1247,897],[1261,901],[1273,910],[1278,913],[1282,915],[1285,919],[1305,924],[1310,926],[1341,927],[1344,928],[1351,935],[1353,936],[1399,936],[1401,937],[1405,941]],"GAM>STA>29":[[1122,849],[1128,849],[1130,850],[1130,853],[1130,857],[1127,862],[1113,872],[1106,879],[1103,883],[1101,893],[1101,907],[1092,917],[1090,922],[1090,925],[1092,927],[1104,938],[1114,949],[1116,953],[1116,955],[1112,958],[1101,961],[1097,962],[1086,972],[1081,976],[1076,977],[1072,976],[1070,980],[1065,981],[1049,986],[1044,990],[1042,994],[1042,996],[1043,998],[1055,1010],[1057,1012],[1072,1012],[1083,1008]],"GAL>ZAM>52":[[762,851],[763,852],[767,850],[787,851],[801,849],[819,849],[823,848],[827,850],[839,853],[874,862],[883,863],[893,860],[896,858],[905,852],[913,850],[949,851],[976,849],[985,850],[989,850],[990,851],[990,854],[993,856],[994,859],[994,865],[993,878],[993,881],[994,883],[999,887],[1006,891],[1013,897],[1015,896],[1022,889],[1015,896],[1014,898],[1019,911],[1020,913]],"RND>R1V>11":[[822,1113],[825,1119],[826,1121],[825,1123],[821,1127],[817,1127],[815,1128],[814,1129],[813,1132],[807,1136],[793,1140],[770,1146],[748,1149],[744,1148],[740,1152],[731,1153],[717,1157],[671,1175],[638,1194],[620,1200],[611,1202],[607,1202],[605,1199],[605,1194],[605,1200],[607,1202],[613,1202],[620,1200]],"R1T>R1V>15":[[835,1187],[831,1191],[823,1195],[814,1198],[806,1200],[803,1200],[799,1198],[796,1203],[792,1201],[788,1201],[783,1202],[776,1205],[772,1206],[763,1206],[757,1204],[752,1202],[749,1199],[746,1194],[738,1184],[735,1185],[730,1190],[728,1191],[726,1190],[725,1187],[725,1182],[726,1180],[734,1174],[745,1169],[752,1162],[753,1160],[753,1158],[750,1157],[736,1159],[729,1158],[724,1160],[710,1160],[685,1169],[669,1175],[637,1194],[620,1200]],"R1T>RND>13":[[835,1187],[832,1189],[822,1190],[818,1191],[814,1190],[807,1190],[799,1184],[795,1182],[786,1179],[774,1178],[773,1177],[772,1175],[773,1159],[794,1149],[805,1144],[809,1144],[811,1139],[819,1132],[820,1128],[825,1122],[826,1119],[822,1113]],"GAB>RND>6":[[981,1094],[982,1095],[982,1096],[978,1099],[975,1101],[967,1101],[963,1103],[958,1100],[954,1100],[946,1102],[927,1109],[922,1109],[920,1108],[908,1098],[905,1096],[900,1095],[892,1095],[875,1098],[872,1103],[869,1104],[862,1103],[849,1106],[838,1108],[823,1106],[822,1108],[820,1112],[821,1113],[822,1113]],"RND>STA>1":[[822,1113],[815,1115],[808,1114],[804,1111],[801,1110],[799,1109],[795,1105],[791,1096],[790,1095],[787,1094],[780,1094],[754,1099],[739,1099],[734,1094],[733,1092],[733,1090],[737,1085],[745,1080],[762,1076],[788,1066],[821,1058],[842,1051],[875,1051],[883,1050],[894,1045],[926,1044],[950,1040],[978,1040],[980,1039],[982,1036],[984,1035],[987,1035],[993,1037],[999,1037],[1001,1036],[1008,1032],[1011,1031],[1015,1031],[1022,1034],[1026,1035],[1036,1035],[1044,1034],[1049,1032],[1061,1024],[1068,1022],[1071,1019],[1072,1014],[1083,1008]],"ALB>STU>106":[[152,755],[149,754],[148,752],[150,752],[164,753],[175,752],[178,754],[180,756],[187,765],[192,768],[204,769],[221,775],[226,776],[238,776],[250,775],[254,776],[256,775],[263,779],[282,784],[291,790],[306,796],[307,796],[308,794],[306,789],[308,787],[310,785],[315,783],[321,777],[326,774],[338,771],[346,771],[353,769],[359,769],[361,771],[363,773],[364,776],[364,784],[368,789],[372,790],[378,791],[382,790],[385,793],[387,794],[392,792],[393,794],[395,797],[397,799],[403,801],[407,801],[410,799],[419,789],[421,788],[427,786],[435,779],[454,776],[471,769],[477,764]],"ALM>RAU>103":[[327,797],[329,800],[337,801],[344,805],[348,804],[353,808],[370,806],[376,806],[387,810],[410,814],[420,819],[425,821],[437,822],[439,821],[441,818],[445,821],[447,822],[463,823],[472,820],[481,823]],"ALB>RAU>106":[[152,755],[149,754],[148,752],[150,752],[164,753],[175,752],[178,754],[180,756],[187,765],[192,768],[204,769],[221,775],[226,776],[238,776],[250,775],[254,776],[257,775],[263,779],[282,784],[290,790],[301,794],[306,796],[317,798],[326,807],[337,813],[346,819],[347,813],[349,810],[352,810],[356,807],[374,806],[389,810],[410,814],[420,819],[425,821],[437,822],[439,821],[441,818],[445,821],[447,822],[463,823],[472,820],[479,822],[480,823],[481,823]],"ULM>RAU>100":[[793,764],[789,763],[785,763],[781,760],[778,758],[766,756],[740,756],[731,755],[721,755],[698,759],[670,760],[656,764],[646,768],[641,768],[635,772],[630,772],[612,777],[594,787],[587,791],[558,796],[556,797],[554,799],[553,806],[551,808],[538,809],[521,805],[510,805],[507,807],[504,810],[502,814],[500,822],[497,824],[494,826],[488,826],[484,825],[481,823]],"GAL>ARV>76":[[762,851],[763,848],[768,847],[774,844],[783,835],[786,830],[788,829],[794,829],[797,828],[801,825],[808,819],[812,812],[814,808],[813,803],[812,798],[810,796],[802,797],[782,800],[778,798],[773,803],[763,809],[756,811],[742,813],[736,816],[729,819],[717,821],[706,826],[692,827],[688,829],[681,834],[678,835],[668,836],[646,836],[641,834],[632,836],[614,837],[609,839],[601,840],[582,841]],"TRK>ZUR>134":[[939,643],[941,647],[940,649],[935,657],[926,658],[920,659],[915,662],[907,668],[900,671],[884,674],[872,675],[833,674],[826,671],[813,662],[807,659],[799,657],[794,654],[791,655],[788,654],[785,655],[770,655],[769,656],[768,658],[766,659],[760,658],[746,659],[742,658],[734,652],[727,650],[717,650],[704,650],[696,649],[691,647],[682,638],[670,636],[665,636],[664,635],[662,632],[658,632],[656,631],[648,623],[647,614],[650,605],[655,599],[659,596],[674,588],[685,579],[690,578],[700,568]],"HEX>ZUR>120":[[1047,597],[1048,591],[1047,587],[1044,583],[1039,579],[1032,576],[1019,575],[1018,574],[1017,571],[1015,570],[997,564],[994,564],[963,571],[948,572],[941,574],[927,576],[909,577],[907,580],[904,579],[902,584],[902,593],[901,595],[884,595],[876,592],[870,592],[865,593],[853,598],[849,598],[846,597],[839,592],[833,590],[807,584],[799,583],[795,584],[792,585],[790,587],[790,593],[788,596],[780,604],[778,605],[775,605],[758,603],[740,600],[722,598],[718,596],[711,596],[700,591],[693,587],[691,585],[690,583],[692,577],[700,568]],"ZSE>ZUR>157":[[511,485],[510,483],[512,481],[523,478],[539,475],[556,475],[561,477],[569,482],[578,485],[581,488],[583,489],[585,489],[589,488],[592,489],[608,497],[632,507],[648,516],[652,520],[654,522],[655,525],[654,540],[657,550],[656,554],[656,555],[673,557],[674,559],[671,564],[672,566],[674,565],[684,559],[686,558],[688,559],[694,565],[697,566],[700,568]],"TRM>ZUR>137":[[751,684],[753,680],[761,672],[763,668],[768,666],[771,664],[771,662],[770,661],[758,658],[758,656],[757,649],[756,648],[752,646],[750,644],[747,644],[743,646],[720,649],[711,650],[698,650],[692,647],[684,640],[681,638],[670,636],[662,636],[659,633],[654,629],[648,622],[648,609],[650,605],[652,601],[659,596],[663,594],[674,588],[685,579],[690,578],[700,568]],"MUG>ZUR>144":[[344,506],[355,510],[371,512],[377,514],[383,519],[392,520],[400,523],[404,525],[410,531],[414,532],[417,535],[423,535],[427,536],[429,538],[432,544],[435,548],[449,553],[454,559],[458,564],[462,567],[486,578],[490,581],[494,588],[499,592],[506,594],[519,597],[538,603],[550,606],[563,608],[567,607],[570,608],[572,608],[582,608],[604,604],[622,604],[625,600],[629,598],[633,595],[642,590],[655,581],[657,581],[665,590],[667,590],[669,590],[674,588],[683,580],[691,574],[696,572],[700,568]],"MAD>ZUG>170":[[296,450],[286,446],[284,437],[281,432],[278,433],[275,432],[273,433],[271,433],[265,426],[266,421],[262,420],[250,419],[239,416],[233,416],[226,419],[211,427],[201,431],[198,431],[194,430],[192,430],[188,424],[184,421],[178,421],[175,422],[169,422],[163,419],[154,420],[144,423],[139,421],[129,420],[111,420],[107,421],[104,420],[102,422],[101,422],[94,417],[85,411],[81,409],[73,407],[63,407],[57,403]],"BGR>OBL>200":[[235,262],[239,261],[242,258],[242,257],[241,254],[241,251],[243,248],[247,246],[261,240],[271,237],[276,233],[281,232],[287,230],[296,227],[333,226],[379,230],[401,234],[406,237],[412,238],[422,242],[439,252],[457,260],[475,268],[487,271],[514,272],[521,274],[524,276],[528,280],[534,288],[545,294],[567,298],[576,308],[580,312],[583,313],[591,314],[613,322],[632,326],[651,329],[673,329],[681,331],[696,336],[700,336],[704,339],[715,343],[720,346],[732,356],[741,359],[740,361],[734,364],[730,369],[729,375],[730,376],[732,376]],"KRH>OBL>200":[[307,237],[279,242],[277,241],[276,239],[279,233],[287,230],[296,227],[316,227],[324,226],[333,226],[366,229],[401,234],[406,237],[412,238],[422,242],[439,252],[457,260],[475,268],[487,271],[514,272],[521,274],[524,276],[528,280],[534,288],[545,294],[567,298],[576,308],[580,312],[583,313],[591,314],[613,322],[632,326],[651,329],[673,329],[681,331],[696,336],[700,336],[704,339],[715,343],[720,346],[732,356],[741,359],[740,361],[734,364],[730,369],[729,375],[730,376],[732,376]],"OBL>LCH>200":[[732,376],[730,380],[728,381],[715,382],[697,387],[681,394],[674,395],[678,395],[680,396],[685,414],[682,398],[680,396],[676,398],[667,398],[661,401],[657,405],[656,410],[670,428],[675,433],[681,439],[686,442],[699,449],[703,450],[716,456],[718,460],[719,466],[726,472],[728,473],[736,474],[737,475],[738,477],[739,478],[755,478]],"RUF>SBV>180":[[1222,448],[1226,450],[1232,459],[1234,466],[1234,476],[1241,485],[1243,497],[1252,507],[1265,521],[1268,525],[1270,533],[1270,535],[1268,537],[1265,539],[1259,540],[1238,541],[1220,543],[1199,546],[1174,548],[1146,554],[1132,554],[1102,563],[1099,566]],"SBT>ZUR>185":[[1248,577],[1246,578],[1243,580],[1232,586],[1212,595],[1203,596],[1195,593],[1191,593],[1186,594],[1169,600],[1164,600],[1149,600],[1146,598],[1144,596],[1131,595],[1116,595],[1108,592],[1098,591],[1091,589],[1085,586],[1074,579],[1060,574],[1056,571],[1053,566],[1050,564],[1030,555],[1022,553],[1011,550],[968,545],[953,545],[949,546],[945,544],[931,544],[907,546],[893,548],[878,550],[872,554],[869,560],[868,569],[867,570],[863,570],[856,570],[852,570],[844,567],[832,560],[825,560],[820,557],[814,558],[807,560],[801,562],[770,580],[765,578],[734,567],[727,563],[725,560],[724,556],[723,556],[721,556],[717,559],[711,566],[701,566],[700,568]],"RUF>LCH>215":[[1222,448],[1210,457],[1195,466],[1193,466],[1191,465],[1189,463],[1190,468],[1187,471],[1185,472],[1177,472],[1172,475],[1161,478],[1157,481],[1156,481],[1154,480],[1148,482],[1141,482],[1133,472],[1131,463],[1129,462],[1124,463],[1101,469],[1080,476],[1074,477],[1072,479],[1059,484],[1037,495],[1031,497],[1021,499],[1020,501],[1020,505],[1019,506],[977,512],[975,512],[974,516],[972,516],[967,516],[964,514],[955,514],[914,518],[880,520],[843,520],[824,517],[802,512],[791,507],[782,502],[770,494],[760,484],[755,478]],"PBT>WEI>243":[[566,295],[571,293],[582,293],[584,294],[584,298],[585,299],[600,300],[601,300],[603,297],[609,298],[619,304],[630,310],[639,313],[663,317],[685,324],[696,324],[729,332],[737,333],[742,332],[745,339],[747,340],[798,346],[801,344],[805,343],[809,341],[817,342],[822,340]],"WEI>LCH>210":[[822,340],[817,342],[809,341],[807,342],[804,345],[803,351],[801,354],[789,354],[772,359],[762,359],[758,361],[744,362],[734,365],[731,367],[730,370],[729,375],[730,377],[729,380],[715,382],[697,387],[681,394],[674,395],[678,395],[680,396],[685,414],[682,398],[680,396],[676,399],[668,398],[665,399],[660,402],[657,405],[656,409],[657,411],[675,434],[681,439],[686,442],[699,449],[703,450],[715,455],[718,459],[719,466],[725,472],[728,473],[736,474],[737,475],[738,477],[739,478],[755,478]],"SAL>WAR>294":[[1224,197],[1221,207],[1221,213],[1225,219],[1230,223],[1234,224],[1236,228],[1242,228],[1256,233],[1261,236],[1268,241],[1273,245],[1296,250],[1326,249],[1338,251],[1356,256],[1370,257],[1401,256],[1402,257],[1401,259],[1395,264],[1392,265],[1384,264],[1382,265],[1375,275],[1372,277],[1366,278],[1363,282],[1363,283],[1383,285],[1405,284],[1427,284],[1435,285],[1440,290],[1442,295],[1446,297],[1454,298],[1459,302],[1478,303],[1482,304],[1485,306],[1488,310],[1489,314],[1490,321],[1493,325],[1495,326],[1517,335],[1526,335],[1530,338],[1538,339],[1553,340],[1563,339],[1570,334],[1571,330],[1571,327],[1570,326],[1556,325],[1554,324],[1550,320],[1546,311],[1543,301],[1542,299],[1545,310],[1547,316],[1553,322],[1557,324],[1564,325],[1566,323],[1568,317],[1568,301],[1570,299],[1574,297],[1579,296],[1585,298],[1606,308]],"JEX>HOC>291":[[1316,299],[1314,301],[1313,300],[1312,299],[1312,285],[1313,283],[1321,277],[1328,275],[1336,275],[1346,278],[1356,277],[1362,279],[1372,277],[1375,275],[1380,268],[1382,265],[1385,264],[1393,265],[1396,264],[1401,258],[1402,254]],"SAL>AUF>258":[[1224,197],[1213,198],[1200,201],[1175,210],[1170,211],[1164,214],[1158,215],[1139,222],[1128,225],[1123,225],[1115,227],[1112,229],[1108,235],[1105,238],[1099,242],[1091,246],[1085,250],[1079,250],[1069,250],[1063,249],[1057,249],[1054,250],[1041,258],[1039,258],[1035,256],[1033,257],[1030,259],[1027,263],[1026,267],[1024,281],[1018,287],[1020,288],[1034,289],[1048,290],[1048,292],[1047,292],[1036,297],[1017,302],[1012,301],[1008,301],[1004,304],[995,306],[979,307],[958,307],[956,306],[956,305],[963,301],[971,294],[975,292],[977,293]]};
+var RPATH={"STA>GAL":[[1083,1008],[993,980],[865,888],[791,866],[762,851]],"GAL>VGR":[[762,851],[854,823],[898,798],[911,788],[941,743],[1001,673]],"STA>GAM":[[1083,1008],[1101,1009],[1129,934],[1136,898],[1133,865],[1129,851],[1122,849]],"GAM>KAP":[[1122,849],[1142,818],[1197,765],[1237,738]],"NAS>GAM":[[1405,941],[1349,933],[1319,922],[1217,874],[1192,861],[1189,855],[1138,840],[1122,849]],"STA>RND":[[1083,1008],[1066,1032],[1022,1056],[1011,1053],[913,1073],[822,1113]],"RND>GAB":[[822,1113],[792,1094],[871,1100],[981,1094]],"R1V>R1T":[[620,1200],[706,1192],[715,1195],[719,1191],[771,1186],[835,1187]],"RAU>ULM":[[482,823],[515,823],[593,808],[693,772],[742,761],[793,764]],"ARV>ULM":[[582,841],[649,826],[658,828],[775,787],[837,763],[793,764]],"RAU>TRM":[[481,823],[514,814],[596,773],[695,701],[751,684]],"RAU>ALB":[[481,823],[427,823],[336,810],[265,791],[261,786],[230,782],[152,755]],"STU>ALM":[[477,764],[428,777],[419,773],[363,775],[344,782],[327,797]],"ZUR>TRM":[[700,568],[686,586],[709,648],[714,648],[751,684]],"TRM>TRK":[[751,684],[784,676],[898,664],[939,643]],"ZUR>HEX":[[700,568],[727,552],[830,580],[872,599],[927,607],[1047,597]],"ZUR>ZSE":[[700,568],[727,552],[729,543],[725,541],[616,511],[607,515],[604,507],[541,488],[511,485]],"ZSE>MAD":[[511,485],[377,472],[338,457],[296,450]],"ZSE>MUG":[[511,485],[344,506]],"ZUG>BAL":[[57,403],[83,390],[108,366],[116,354],[116,345],[124,342],[160,275]],"BAL>BGR":[[160,275],[184,275],[235,262]],"PBT>KRH":[[566,295],[579,314],[525,305],[435,282],[307,237]],"LCH>OBL":[[755,478],[788,459],[741,381],[732,376]],"LCH>RUF":[[755,478],[751,481],[775,503],[804,516],[829,522],[891,525],[983,517],[987,512],[1101,488],[1148,488],[1187,472],[1222,448]],"SBV>SBT":[[1099,566],[1138,572],[1176,570],[1179,574],[1185,570],[1219,569],[1248,577]],"OBL>PBT":[[732,376],[674,342],[668,332],[658,332],[566,295]],"WEI>AUF":[[822,339],[873,336],[920,327],[959,311],[977,293]],"AUF>SAL":[[977,293],[930,283],[993,284],[1051,272],[1224,197]],"WAR>JEX":[[1606,308],[1560,309],[1478,293],[1430,291],[1379,290],[1316,299]],"HOC>SAL":[[1402,254],[1312,228],[1306,221],[1297,223],[1229,204],[1224,197]],"VLV>SCH":[[1103,698],[1051,710],[999,704]],"CHA>STA":[[988,984],[991,982],[1000,986],[1018,993],[1029,999],[1034,1000],[1050,1000],[1053,1000],[1057,998],[1064,997],[1072,1002],[1077,1002],[1082,1004],[1083,1008]],"GAL>STC>64":[[762,851],[761,850],[759,849],[755,850],[744,850],[734,852],[727,858],[723,861],[701,867],[697,872],[692,872],[678,878],[667,880],[643,881],[622,884],[611,884],[601,881],[598,877]],"VGR>VLV>92":[[1001,673],[1004,675],[1006,676],[1016,677],[1026,678],[1032,682],[1039,685],[1044,689],[1051,692],[1055,692],[1060,694],[1071,696],[1085,700],[1094,700],[1103,698]],"SCH>ULM>85":[[999,704],[1002,704],[1004,703],[1004,701],[1001,699],[995,699],[991,700],[985,700],[979,700],[972,707],[965,712],[961,717],[956,720],[948,723],[941,725],[918,727],[916,729],[915,731],[916,737],[913,740],[906,742],[890,745],[884,748],[879,748],[871,755],[859,761],[847,763],[836,764],[793,764]],"ULM>ZAM>78":[[793,764],[790,763],[786,763],[783,765],[783,766],[783,768],[786,770],[791,772],[803,775],[810,776],[830,776],[834,777],[836,776],[838,777],[846,778],[860,780],[866,784],[872,781],[886,783],[905,787],[926,793],[931,794],[933,797],[935,798],[940,797],[948,799],[954,803],[965,816],[972,821],[1005,834],[1009,835],[1012,840],[1015,841],[1037,854],[1040,856],[1041,859],[1042,867],[1041,877],[1042,878],[1046,881],[1047,883],[1046,886],[1045,889],[1047,882],[1043,879],[1042,880],[1039,887],[1032,900],[1028,906],[1020,913]],"ZAM>CHA>50":[[1020,913],[1008,918],[998,920],[992,924],[987,929],[971,943],[968,947],[967,961],[966,966],[966,968],[970,971],[974,972],[975,975],[976,976],[982,976],[988,980],[988,984]],"GAM>ZAM>26":[[1122,849],[1123,856],[1122,862],[1108,864],[1105,866],[1103,870],[1099,870],[1092,872],[1089,872],[1083,870],[1071,866],[1066,867],[1061,864],[1057,860],[1054,859],[1046,860],[1043,863],[1041,872],[1042,878],[1046,880],[1047,883],[1045,893],[1047,882],[1045,880],[1043,879],[1042,879],[1038,890],[1032,900],[1028,906],[1020,913]],"KAP>GAM>43":[[1237,738],[1239,741],[1239,745],[1237,750],[1238,753],[1239,756],[1243,760],[1247,762],[1254,764],[1257,764],[1260,764],[1262,767],[1264,768],[1270,767],[1285,771],[1287,773],[1288,774],[1288,776],[1287,777],[1280,781],[1270,783],[1215,786],[1208,787],[1204,790],[1202,789],[1199,790],[1195,789],[1187,791],[1184,793],[1184,795],[1193,801],[1195,804],[1195,805],[1191,808],[1179,809],[1172,811],[1167,814],[1162,818],[1154,826],[1150,832],[1148,840],[1148,850],[1143,855],[1136,859],[1126,861],[1124,856],[1122,849]],"KAP>GAM>42":[[1237,738],[1238,740],[1237,741],[1231,748],[1230,751],[1231,754],[1237,761],[1237,764],[1235,767],[1231,771],[1219,778],[1212,801],[1207,843],[1206,847],[1202,852],[1201,856],[1199,854],[1194,854],[1170,848],[1147,845],[1142,845],[1138,847],[1134,846],[1131,846],[1129,847],[1127,851],[1123,852],[1121,852],[1119,851],[1119,849],[1121,848],[1122,849]],"GAM>STA>29":[[1122,849],[1128,849],[1130,850],[1130,853],[1130,857],[1127,862],[1113,872],[1106,879],[1103,883],[1101,893],[1101,907],[1092,917],[1090,922],[1090,925],[1092,927],[1104,938],[1114,949],[1116,953],[1116,955],[1112,958],[1101,961],[1097,962],[1086,972],[1081,976],[1076,977],[1072,976],[1070,980],[1065,981],[1049,986],[1044,990],[1042,994],[1042,996],[1043,998],[1055,1010],[1057,1012],[1072,1012],[1083,1008]],"GAL>ZAM>52":[[762,851],[763,852],[767,850],[787,851],[801,849],[819,849],[823,848],[827,850],[839,853],[874,862],[883,863],[893,860],[896,858],[905,852],[913,850],[949,851],[976,849],[985,850],[989,850],[990,851],[990,854],[993,856],[994,859],[994,865],[993,878],[993,881],[994,883],[999,887],[1006,891],[1013,897],[1015,896],[1015,896],[1014,898],[1019,911],[1020,913]],"RND>R1V>11":[[822,1113],[825,1119],[826,1121],[825,1123],[821,1127],[817,1127],[815,1128],[814,1129],[813,1132],[807,1136],[793,1140],[770,1146],[748,1149],[744,1148],[740,1152],[731,1153],[717,1157],[671,1175],[638,1194],[620,1200]],"R1T>R1V>15":[[835,1187],[831,1191],[823,1195],[814,1198],[806,1200],[803,1200],[799,1198],[796,1203],[792,1201],[788,1201],[783,1202],[776,1205],[772,1206],[763,1206],[757,1204],[752,1202],[749,1199],[746,1194],[738,1184],[735,1185],[730,1190],[728,1191],[726,1190],[725,1187],[725,1182],[726,1180],[734,1174],[745,1169],[752,1162],[753,1160],[753,1158],[750,1157],[736,1159],[729,1158],[724,1160],[710,1160],[685,1169],[669,1175],[637,1194],[620,1200]],"GAB>RND>6":[[981,1094],[982,1095],[982,1096],[978,1099],[975,1101],[967,1101],[963,1103],[958,1100],[954,1100],[946,1102],[927,1109],[922,1109],[920,1108],[908,1098],[905,1096],[900,1095],[892,1095],[875,1098],[872,1103],[869,1104],[862,1103],[849,1106],[838,1108],[823,1106],[822,1108],[820,1112],[821,1113],[822,1113]],"RND>STA>1":[[822,1113],[815,1115],[808,1114],[804,1111],[801,1110],[799,1109],[795,1105],[791,1096],[790,1095],[787,1094],[780,1094],[754,1099],[739,1099],[734,1094],[733,1092],[733,1090],[737,1085],[745,1080],[762,1076],[788,1066],[821,1058],[842,1051],[875,1051],[883,1050],[894,1045],[926,1044],[950,1040],[978,1040],[980,1039],[982,1036],[984,1035],[987,1035],[993,1037],[999,1037],[1001,1036],[1008,1032],[1011,1031],[1015,1031],[1022,1034],[1026,1035],[1036,1035],[1044,1034],[1049,1032],[1061,1024],[1068,1022],[1071,1019],[1072,1014],[1083,1008]],"ALB>STU>106":[[152,755],[149,754],[148,752],[150,752],[164,753],[175,752],[178,754],[180,756],[187,765],[192,768],[204,769],[221,775],[226,776],[238,776],[250,775],[254,776],[256,775],[263,779],[282,784],[291,790],[306,796],[307,796],[308,794],[306,789],[308,787],[310,785],[315,783],[321,777],[326,774],[338,771],[346,771],[353,769],[359,769],[361,771],[363,773],[364,776],[364,784],[368,789],[372,790],[378,791],[382,790],[385,793],[387,794],[392,792],[393,794],[395,797],[397,799],[403,801],[407,801],[410,799],[419,789],[421,788],[427,786],[435,779],[454,776],[471,769],[477,764]],"ALM>RAU>103":[[327,797],[329,800],[337,801],[344,805],[348,804],[353,808],[370,806],[376,806],[387,810],[410,814],[420,819],[425,821],[437,822],[439,821],[441,818],[445,821],[447,822],[463,823],[472,820],[481,823]],"ALB>RAU>106":[[152,755],[149,754],[148,752],[150,752],[164,753],[175,752],[178,754],[180,756],[187,765],[192,768],[204,769],[221,775],[226,776],[238,776],[250,775],[254,776],[257,775],[263,779],[282,784],[290,790],[301,794],[306,796],[317,798],[326,807],[337,813],[346,819],[347,813],[349,810],[352,810],[356,807],[374,806],[389,810],[410,814],[420,819],[425,821],[437,822],[439,821],[441,818],[445,821],[447,822],[463,823],[472,820],[479,822],[480,823],[481,823]],"ULM>RAU>100":[[793,764],[789,763],[785,763],[781,760],[778,758],[766,756],[740,756],[731,755],[721,755],[698,759],[670,760],[656,764],[646,768],[641,768],[635,772],[630,772],[612,777],[594,787],[587,791],[558,796],[556,797],[554,799],[553,806],[551,808],[538,809],[521,805],[510,805],[507,807],[504,810],[502,814],[500,822],[497,824],[494,826],[488,826],[484,825],[481,823]],"TRK>ZUR>134":[[939,643],[941,647],[940,649],[935,657],[926,658],[920,659],[915,662],[907,668],[900,671],[884,674],[872,675],[833,674],[826,671],[813,662],[807,659],[799,657],[794,654],[791,655],[788,654],[785,655],[770,655],[769,656],[768,658],[766,659],[760,658],[746,659],[742,658],[734,652],[727,650],[717,650],[704,650],[696,649],[691,647],[682,638],[670,636],[665,636],[664,635],[662,632],[658,632],[656,631],[648,623],[647,614],[650,605],[655,599],[659,596],[674,588],[685,579],[690,578],[700,568]],"ZSE>ZUR>157":[[511,485],[510,483],[512,481],[523,478],[539,475],[556,475],[561,477],[569,482],[578,485],[581,488],[583,489],[585,489],[589,488],[592,489],[608,497],[632,507],[648,516],[652,520],[654,522],[655,525],[654,540],[657,550],[656,554],[656,555],[673,557],[674,559],[671,564],[672,566],[674,565],[684,559],[686,558],[688,559],[694,565],[697,566],[700,568]],"TRM>ZUR>137":[[751,684],[753,680],[761,672],[763,668],[768,666],[771,664],[771,662],[770,661],[758,658],[758,656],[757,649],[756,648],[752,646],[750,644],[747,644],[743,646],[720,649],[711,650],[698,650],[692,647],[684,640],[681,638],[670,636],[662,636],[659,633],[654,629],[648,622],[648,609],[650,605],[652,601],[659,596],[663,594],[674,588],[685,579],[690,578],[700,568]],"MUG>ZUR>144":[[344,506],[355,510],[371,512],[377,514],[383,519],[392,520],[400,523],[404,525],[410,531],[414,532],[417,535],[423,535],[427,536],[429,538],[432,544],[435,548],[449,553],[454,559],[458,564],[462,567],[486,578],[490,581],[494,588],[499,592],[506,594],[519,597],[538,603],[550,606],[563,608],[567,607],[570,608],[572,608],[582,608],[604,604],[622,604],[625,600],[629,598],[633,595],[642,590],[655,581],[657,581],[665,590],[667,590],[669,590],[674,588],[683,580],[691,574],[696,572],[700,568]],"MAD>ZUG>170":[[296,450],[286,446],[284,437],[281,432],[278,433],[275,432],[273,433],[271,433],[265,426],[266,421],[262,420],[250,419],[239,416],[233,416],[226,419],[211,427],[201,431],[198,431],[194,430],[192,430],[188,424],[184,421],[178,421],[175,422],[169,422],[163,419],[154,420],[144,423],[139,421],[129,420],[111,420],[107,421],[104,420],[102,422],[101,422],[94,417],[85,411],[81,409],[73,407],[63,407],[57,403]],"BGR>OBL>200":[[235,262],[239,261],[242,258],[242,257],[241,254],[241,251],[243,248],[247,246],[261,240],[271,237],[276,233],[281,232],[287,230],[296,227],[333,226],[379,230],[401,234],[406,237],[412,238],[422,242],[439,252],[457,260],[475,268],[487,271],[514,272],[521,274],[524,276],[528,280],[534,288],[545,294],[567,298],[576,308],[580,312],[583,313],[591,314],[613,322],[632,326],[651,329],[673,329],[681,331],[696,336],[700,336],[704,339],[715,343],[720,346],[732,356],[741,359],[740,361],[734,364],[730,369],[729,375],[730,376],[732,376]],"KRH>OBL>200":[[307,237],[279,242],[277,241],[276,239],[279,233],[287,230],[296,227],[316,227],[324,226],[333,226],[366,229],[401,234],[406,237],[412,238],[422,242],[439,252],[457,260],[475,268],[487,271],[514,272],[521,274],[524,276],[528,280],[534,288],[545,294],[567,298],[576,308],[580,312],[583,313],[591,314],[613,322],[632,326],[651,329],[673,329],[681,331],[696,336],[700,336],[704,339],[715,343],[720,346],[732,356],[741,359],[740,361],[734,364],[730,369],[729,375],[730,376],[732,376]],"OBL>LCH>200":[[733,377],[731,377],[730,380],[728,381],[716,382],[705,385],[697,392],[692,394],[689,395],[685,393],[684,394],[685,396],[686,404],[688,408],[687,414],[687,417],[699,433],[706,439],[712,443],[711,447],[709,451],[755,478]],"RUF>SBV>180":[[1222,448],[1226,450],[1232,459],[1234,466],[1234,476],[1241,485],[1243,497],[1252,507],[1265,521],[1268,525],[1270,533],[1270,535],[1268,537],[1265,539],[1259,540],[1238,541],[1220,543],[1199,546],[1174,548],[1146,554],[1132,554],[1102,563],[1099,566]],"PBT>WEI>243":[[566,295],[571,293],[582,293],[584,294],[584,298],[585,299],[600,300],[601,300],[603,297],[609,298],[619,304],[630,310],[639,313],[663,317],[685,324],[696,324],[729,332],[737,333],[742,332],[745,339],[747,340],[798,346],[801,344],[805,343],[809,341],[817,342],[822,340]],"JEX>HOC>291":[[1316,299],[1314,301],[1313,300],[1312,299],[1312,285],[1313,283],[1321,277],[1328,275],[1336,275],[1346,278],[1356,277],[1362,279],[1372,277],[1375,275],[1380,268],[1382,265],[1385,264],[1393,265],[1396,264],[1401,258],[1402,254]],"SAL>AUF>258":[[1224,197],[1213,198],[1200,201],[1175,210],[1170,211],[1164,214],[1158,215],[1139,222],[1128,225],[1123,225],[1115,227],[1112,229],[1108,235],[1105,238],[1099,242],[1091,246],[1085,250],[1079,250],[1069,250],[1063,249],[1057,249],[1054,250],[1041,258],[1039,258],[1035,256],[1033,257],[1030,259],[1027,263],[1026,267],[1024,281],[1018,287],[1020,288],[1034,289],[1048,290],[1048,292],[1047,292],[1036,297],[1017,302],[1012,301],[1008,301],[1004,304],[995,306],[979,307],[958,307],[956,306],[956,305],[963,301],[971,294],[975,292],[977,293]],"STC>GTP":[[598,877],[628,878],[668,868],[678,864],[680,856],[692,859],[822,803]],"ZAM>GTP":[[1020,913],[926,854],[892,844],[859,826],[856,822],[866,816],[822,803]],"SBH>SCH":[[801,795],[927,766],[999,704]],"GAL>TAN>53":[[762,851],[782,847],[808,845],[830,848],[855,853],[884,856],[902,849],[920,844],[935,840],[946,829]],"TAN>GTP":[[946,828],[898,825],[822,803]],"GTP>SBH>59":[[822,803],[818,812],[825,820],[837,822],[860,822],[872,819],[884,814],[886,806],[880,800],[866,794],[840,796],[820,798],[801,795]],"GTP>GAL>64":[[822,803],[815,806],[808,815],[799,823],[789,832],[780,843],[762,851]],"GTP>CHA>59":[[822,803],[818,812],[825,820],[837,822],[860,822],[872,819],[884,814],[886,806],[880,800],[878,796],[886,790],[892,786],[912,790],[926,793],[931,794],[933,797],[935,798],[940,797],[948,799],[954,803],[965,816],[972,821],[1005,834],[1009,835],[1012,840],[1015,841],[1037,854],[1040,856],[1041,859],[1042,867],[1041,877],[1042,878],[1046,881],[1047,883],[1046,886],[1045,889],[1047,882],[1043,879],[1042,880],[1039,887],[1032,900],[1028,906],[1020,913],[1008,918],[998,920],[992,924],[987,929],[971,943],[968,947],[967,961],[966,966],[966,968],[970,971],[974,972],[975,975],[976,976],[982,976],[988,980],[988,984]],"SBT>TRA>185":[[1248,577],[1246,578],[1243,580],[1232,586],[1212,595],[1203,596],[1195,593],[1191,593],[1186,594],[1169,600],[1164,600],[1149,600],[1146,598],[1144,596],[1131,595],[1116,595],[1108,592],[1098,591],[1091,589],[1085,586],[1074,579],[1060,574],[1056,571],[1053,566],[1050,564],[1030,555],[1022,553],[1011,550],[968,545],[953,545],[949,546],[945,544],[931,544],[907,546],[893,548],[878,550],[880,551]],"TRA>TRT":[[879,551],[913,562],[1012,572]],"TRT>ZUR>123":[[1012,572],[979,582],[943,603],[921,617],[887,628],[857,631],[844,625],[840,617],[847,600],[859,584],[867,571],[852,568],[833,559],[827,557],[809,559],[788,571],[765,583],[749,581],[738,568],[727,560],[713,565],[700,568]],"WEI>PBT":[[822,340],[779,338],[614,299],[566,295]],"PBT>LCH>201":[[566,295],[574,303],[578,316],[578,332],[586,347],[605,359],[614,364],[624,378],[627,391],[636,412],[656,431],[680,442],[703,452],[755,478]],"SAL>WAR>294":[[1225,197],[1222,201],[1221,208],[1221,211],[1223,216],[1229,222],[1231,224],[1236,224],[1238,227],[1248,230],[1257,234],[1271,244],[1278,246],[1297,250],[1318,249],[1327,249],[1342,252],[1344,254],[1346,254],[1353,255],[1372,257],[1390,257],[1431,254],[1447,254],[1455,256],[1457,255],[1459,257],[1467,260],[1490,268],[1512,273],[1519,276],[1520,279],[1524,278],[1528,280],[1539,292],[1540,299],[1543,303],[1547,316],[1552,322],[1556,324],[1566,324],[1568,317],[1568,301],[1570,298],[1574,296],[1583,296],[1587,299],[1599,304],[1607,309]],"GTP>ARV>59":[[822,803],[818,812],[825,820],[837,822],[860,822],[872,819],[884,814],[886,806],[880,800],[866,794],[840,796],[820,798],[782,800],[778,798],[773,803],[763,809],[756,811],[742,813],[736,816],[729,819],[717,821],[706,826],[692,827],[688,829],[681,834],[678,835],[668,836],[646,836],[641,834],[632,836],[614,837],[609,839],[601,840],[582,841]],"R1T>RND>14":[[835,1187],[831,1191],[827,1194],[815,1198],[812,1194],[811,1190],[807,1189],[800,1183],[791,1180],[784,1181],[777,1178],[772,1178],[768,1180],[765,1180],[771,1182],[772,1184],[772,1185],[763,1194],[762,1200],[757,1204],[752,1202],[748,1198],[747,1190],[743,1193],[741,1189],[738,1185],[736,1185],[728,1190],[726,1190],[725,1187],[727,1179],[736,1173],[745,1169],[750,1168],[752,1162],[754,1157],[776,1157],[791,1151],[804,1144],[809,1144],[811,1140],[820,1131],[821,1127],[824,1124],[824,1122],[822,1114]],"HEX>ZUR>125":[[1047,596],[1047,589],[1045,581],[1040,580],[1035,578],[1020,577],[1007,573],[1004,574],[1000,579],[1000,581],[997,578],[994,578],[983,584],[979,585],[974,588],[972,591],[966,592],[953,599],[943,600],[931,598],[918,598],[910,595],[894,595],[890,593],[868,593],[851,598],[826,586],[810,586],[803,583],[799,583],[796,584],[793,584],[792,583],[792,581],[791,580],[782,574],[773,579],[768,580],[766,583],[763,584],[753,585],[746,576],[744,575],[738,569],[734,566],[731,562],[726,562],[721,557],[717,558],[708,567],[700,568]],"GAM>NAS>31":[[1122,849],[1123,856],[1125,860],[1130,862],[1134,863],[1138,866],[1143,866],[1148,869],[1154,881],[1155,886],[1157,890],[1163,894],[1168,893],[1171,897],[1181,897],[1191,895],[1194,892],[1194,890],[1192,885],[1190,882],[1193,884],[1200,876],[1206,874],[1212,873],[1227,874],[1240,877],[1248,877],[1254,879],[1282,881],[1288,882],[1288,883],[1285,885],[1253,890],[1248,888],[1244,888],[1238,893],[1232,895],[1237,894],[1246,900],[1252,900],[1256,901],[1262,902],[1270,909],[1278,914],[1282,915],[1284,919],[1295,922],[1300,926],[1316,928],[1325,927],[1326,928],[1329,934],[1333,936],[1351,941],[1371,944],[1377,948],[1381,946],[1385,944],[1400,942],[1405,941]],"RUF>SFB>181":[[1223,450],[1226,454],[1227,461],[1225,457],[1223,455],[1221,456],[1207,467],[1187,479],[1186,481],[1186,501],[1183,502],[1178,506],[1173,506],[1168,509],[1161,511],[1137,514],[1118,519],[1103,522],[1098,524],[1086,525],[1080,524],[1072,522],[1065,517]],"SFT>LCH>215":[[1136,482],[1145,482],[1151,481],[1155,479],[1158,480],[1161,478],[1171,476],[1178,472],[1187,472],[1192,472],[1190,472],[1189,471],[1195,462],[1204,458],[1190,463],[1187,464],[1168,469],[1164,469],[1151,465],[1139,463],[1129,462],[1117,464],[1093,472],[1079,477],[1076,479],[1070,479],[1062,482],[1031,497],[1030,499],[1028,498],[1016,500],[1006,500],[999,499],[996,497],[994,492],[984,489],[969,486],[941,483],[907,482],[901,481],[755,478]],"SFB>SFT":[[1065,517],[1136,482]]};
 var RCOL={b:"#2f7de1",r:"#e0393e",k:"#1b1f24",g:"#2aa45c",s:"#f08a24",x:"#7b2cbf"};
 var CNAME={b:"Blá",r:"Rauð",k:"Svört",g:"Græn",s:"Skíðaleið",x:"Erfið skíðaleið"},CWORD={b:"blá",r:"rauð",k:"svört",g:"græn",s:"skíðaleið",x:"erfið skíðaleið"};
+/* mældur hæðarferill hvers liðar (BEV): 2 stafir á punkt, (h−1200)/2 í 36-kerfi. KMM = mæld lengd brekku í km */
+var SEGZ={"CHA>STA>Niður í þorpið að lyftunum":"3f3m3f3e382y2o281v1m1h","STA>GAL>Galzigbahn":"1hc7","GAL>TAN>Seichböden (53) að Tanzbödenbahn":"c7c5c2btblbfbab1b0avaq","TAN>GTP>Tanzbödenbahn":"aqdj","GTP>SBH>Schwarze Wand (59) og Arlenmähder (76) að Schindlergratbahn":"djdfd1ckcac4c1bybubnbk","SBH>SCH>Schindlergratbahn":"bkjy","SCH>ULM>Valfagehrjoch (85) niður að Ulmer Hütte":"jyjiipi2hcgig4fofgf6ey","ULM>RAU>Valfagehr (100) niður að Alpe Rauz":"eyeedocnbvbeao9e7w6u6d","RAU>ULM>Rauzlift + Valfagehrbahn":"6dey","ULM>ZAM>Ulmerhütte (78) og Steissbachtal (55) niður að Zammermoos":"eye2dxcybtae978d7p706m","ZAM>CHA>Zammermoos – St. Anton (50) heim að skálanum":"6m6d645u5f4w4g413t3i3f","GTP>CHA>Schwarze Wand (59), Steissbachtal (55) og 50 heim að skálanum":"djcibzbra48n7o6x684i3f","RAU>TRM>Flexenbahn":"66e5","TRM>RAU>Flexenbahn niður að Alpe Rauz":"e566","ZUR>TRM>Trittkopfbahn I":"77e6","GAM>ZAM>Stock (26) yfir að Zammermoos":"8z8k8c877r7k7a736z6w6m","LCH>RUF>Rüfikopfbahn":"3ffq","RUF>SBV>Monzabonsee (180) að Schüttbodenlyftunni":"fqfff3eae0dmcwbzbjayar","SBV>SBT>Schüttbodenlift":"arcv","SBT>TRA>Schüttboden – Zürs (185) að Trittalpbahn":"ctc9brb6ayavamaa9w9l9d","TRA>TRT>Trittalpbahn":"9ddd","TRT>ZUR>Familienabfahrt (123) niður til Zürs":"ddcuc3biawac9r928h8377","ZUG>BAL>Zugerbergbahn":"3zcg","BAL>BGR>Balmengratlift":"cgch","BGR>OBL>Kriegeralpe – Petersboden – Oberlech (200) til Oberlech":"chcec1bbara69h8k7f6p65","OBL>LCH>Kriegeralpe – Oberlech – Lech (200) niður til Lech":"66605u5p5h5b514o493t3a","TRM>ZUR>Zwischenabfahrt (137) niður til Zürs":"e7eddwcwbyaq9s92877c77","ZUR>ZSE>Seekopfbahn":"6udz","ZSE>MAD>Madlochbahn":"dbh9","MAD>ZUG>Madloch – Zug (170) niður til Zug":"h9fufneacca38w7w6h4v3z","GAL>STC>St. Christoph (64) niður til St. Christoph":"c7c6bob2aka49k8t8a8980","STC>GTP>St. Christophbahn":"80dl","GTP>GAL>Af Galzig-toppnum (64) að Vallugabahn":"dldhddd9d1cycwcncecbca","GAL>VGR>Vallugabahn I":"c9k1","VGR>VLV>Vallugagrat (92) að Vallugalyftunni":"k1jqjaj6iyijiii9i5hphj","VLV>SCH>Vallugalift":"hjj5","ZAM>GTP>Zammermoosbahn":"6mdl","STA>GAM>Gampenbahn":"1h8z","GAM>KAP>Kapallbahn":"8wfn","KAP>GAM>Fasch (43) niður á Gampen":"fnewe5djczccbcab9w988w","KAP>GAM>Kandahar – Kapall (42) niður á Gampen":"fnf9ecdhcdbmara19u978w","GAM>NAS>Stallmähder (31) og Nasserein (33) niður til Nasserein":"948q7r716p62563r2g1l15","NAS>GAM>Nassereinbahn":"1594","STA>RND>Rendlbahn":"1fbf","RND>R1V>Salzböden (11) niður að Riffelbahn I":"bhbeb7b1azauaja59v9l9i","R1V>R1T>Riffelbahn I":"9ih1","R1T>R1V>Riffelkar (15) og Riffel (14) aftur að Riffelbahn I":"h1gifkepdpcwcobvaxa49i","R1T>RND>Riffel (14) og Wasserloch (13) niður á Rendl":"h1gefjemdncycpcbbmbhb6","RND>GAB>Gampbergbahn":"b6gm","GAB>RND>Gampberg (6) niður á Rendl":"gmg6fkf2ecdsd4cibvbcb6","RND>STA>Rendl – Talabfahrt (1) niður að Rendlbahn":"bfa991806o5f4k3b2d1x1f","RAU>ALB>Albonabahn II":"5zfi","ALB>STU>Albona (106) og Mittelstation – Passage (104) niður til Stuben":"fieacnb29q8r7a62523q2u","STU>ALM>Albonabahn I":"2u8y","ALM>RAU>Mittelstation – Rauz (103) niður að Alpe Rauz":"8y8s8g8e8a837i6y6j645z","TRM>TRK>Trittkopfbahn II":"e6gv","TRK>ZUR>Balmen oben (134) og Balmen unten (140) niður til Zürs":"gvg4fuejdebzaj9h8h7f77","ZUR>HEX>Hexenbodenbahn":"74eh","HEX>ZUR>Hexenboden Direkte (125) niður til Zürs":"ehdmd1btbca2978g7g706u","ZSE>ZUR>Seekopf Standard (157) niður til Zürs":"dzdhctbybbana095887s76","OBL>PBT>Petersbodenbahn":"65a2","PBT>WEI>Weibermahd (243) niður að Auenfeldjet":"9x9r9i9a948y8q8g898682","WEI>AUF>Auenfeldjet yfir til Warth-Schröcken":"8276","AUF>SAL>Sonnen-Jet":"67bm","SAL>WAR>Hochalpe (294) og Stapf (284) niður að Jägeralp-Express":"bmaxah9q948f7h756h605c","WAR>JEX>Jägeralp-Express":"5cbl","JEX>HOC>Bremstel (291) að Hochalp-lyftunni":"bjbab4b1avaoaia6a29z9v","HOC>SAL>Hochalpbahn":"9vbn","SAL>AUF>Auenfeld (258) að Auenfeldjet":"bmbfayala59l8x8a7p7g76","AUF>WEI>Auenfeldjet yfir til Lech":"7682","WEI>PBT>Weibermahdbahn upp á Petersboden":"829x","PBT>LCH>Schlegelkopf – Rud-Alpe (201) niður til Lech":"9x9i8w8j7n6m5u50413j39","ALM>RAU>Mittelstation – Rauz (103) að Alpe Rauz":"8y8s8g8e8a837i6y6j645z","ALB>RAU>Albona (106) og Mittelstation – Rauz (103) að Alpe Rauz":"fielddckb8a99i8p7v6q5z","TRK>TRM>Trittkopfbahn II niður á miðstöðina":"gve6","GAM>STA>Grün – St. Anton (29) niður í þorpið":"8z8d7e6k5p4x3y3c2i1t1h","GAL>ZAM>Kandahar-Galzig (52) niður að Zammermoos":"c6bsblbeb1aqa2908a7e6t","GTP>ARV>Schwarze Wand (59) og Arlenmähder (76) að Arlenmähderbahn":"djdackc7c1bubmawad978r","ARV>ULM>Arlenmähderbahn upp að Ulmer Hütte":"8rfn","ZSE>MUG>Muggengratbahn":"d5h6","MUG>ZUR>Muggengrat – Täli (144) niður til Zürs":"h6gjejdrcdb6a38r7s7i77","LCH>OBL>Bergbahn Oberlech":"3967","PBT>KRH>Kriegerhornbahn":"8ade","KRH>OBL>Kriegeralpe – Petersboden – Oberlech (200) niður til Oberlech":"decic3beasaa9j8m7h6p65","RUF>SFB>Steinmännle (181) og 215 að Schafalp-lyftunni":"fmf5f1eteadlddcvc6biax","SFB>SFT>Schafalplift":"axbx","SFT>LCH>Langer Zug (215) niður til Lech":"bx9w7c6l5z514b3x3m3b37"};
+var KMM={"CHA>STA>Niður í þorpið að lyftunum":1.1,"GAL>TAN>Seichböden (53) að Tanzbödenbahn":0.9,"GTP>SBH>Schwarze Wand (59) og Arlenmähder (76) að Schindlergratbahn":1.6,"SCH>ULM>Valfagehrjoch (85) niður að Ulmer Hütte":1.6,"ULM>RAU>Valfagehr (100) niður að Alpe Rauz":2.9,"ULM>ZAM>Ulmerhütte (78) og Steissbachtal (55) niður að Zammermoos":3.5,"ZAM>CHA>Zammermoos – St. Anton (50) heim að skálanum":1.2,"GTP>CHA>Schwarze Wand (59), Steissbachtal (55) og 50 heim að skálanum":5.0,"GAM>ZAM>Stock (26) yfir að Zammermoos":1.3,"RUF>SBV>Monzabonsee (180) að Schüttbodenlyftunni":2.4,"SBT>TRA>Schüttboden – Zürs (185) að Trittalpbahn":1.5,"TRT>ZUR>Familienabfahrt (123) niður til Zürs":3.5,"BGR>OBL>Kriegeralpe – Petersboden – Oberlech (200) til Oberlech":3.0,"OBL>LCH>Kriegeralpe – Oberlech – Lech (200) niður til Lech":1.2,"TRM>ZUR>Zwischenabfahrt (137) niður til Zürs":3.0,"MAD>ZUG>Madloch – Zug (170) niður til Zug":3.7,"GAL>STC>St. Christoph (64) niður til St. Christoph":1.9,"GTP>GAL>Af Galzig-toppnum (64) að Vallugabahn":0.7,"VGR>VLV>Vallugagrat (92) að Vallugalyftunni":0.9,"KAP>GAM>Fasch (43) niður á Gampen":2.2,"KAP>GAM>Kandahar – Kapall (42) niður á Gampen":1.7,"GAM>NAS>Stallmähder (31) og Nasserein (33) niður til Nasserein":2.7,"RND>R1V>Salzböden (11) niður að Riffelbahn I":0.8,"R1T>R1V>Riffelkar (15) og Riffel (14) aftur að Riffelbahn I":2.3,"R1T>RND>Riffel (14) og Wasserloch (13) niður á Rendl":2.0,"GAB>RND>Gampberg (6) niður á Rendl":1.4,"RND>STA>Rendl – Talabfahrt (1) niður að Rendlbahn":3.6,"ALB>STU>Albona (106) og Mittelstation – Passage (104) niður til Stuben":4.6,"ALM>RAU>Mittelstation – Rauz (103) niður að Alpe Rauz":1.5,"TRK>ZUR>Balmen oben (134) og Balmen unten (140) niður til Zürs":3.4,"HEX>ZUR>Hexenboden Direkte (125) niður til Zürs":2.3,"ZSE>ZUR>Seekopf Standard (157) niður til Zürs":2.5,"PBT>WEI>Weibermahd (243) niður að Auenfeldjet":0.8,"SAL>WAR>Hochalpe (294) og Stapf (284) niður að Jägeralp-Express":2.9,"JEX>HOC>Bremstel (291) að Hochalp-lyftunni":1.0,"SAL>AUF>Auenfeld (258) að Auenfeldjet":1.5,"PBT>LCH>Schlegelkopf – Rud-Alpe (201) niður til Lech":2.3,"ALM>RAU>Mittelstation – Rauz (103) að Alpe Rauz":1.5,"ALB>RAU>Albona (106) og Mittelstation – Rauz (103) að Alpe Rauz":3.3,"GAM>STA>Grün – St. Anton (29) niður í þorpið":2.0,"GAL>ZAM>Kandahar-Galzig (52) niður að Zammermoos":1.4,"GTP>ARV>Schwarze Wand (59) og Arlenmähder (76) að Arlenmähderbahn":2.4,"MUG>ZUR>Muggengrat – Täli (144) niður til Zürs":4.2,"KRH>OBL>Kriegeralpe – Petersboden – Oberlech (200) niður til Oberlech":3.0,"RUF>SFB>Steinmännle (181) og 215 að Schafalp-lyftunni":1.7,"SFT>LCH>Langer Zug (215) niður til Lech":3.6};
+/* lyklar eru íslensku heitin; SKN: þýtt heiti → íslenskt (fyllt út í þýddu útgáfunum) */
+var SKN={};
+function segK(f,t,n){const k=f+">"+t+">"+n;return SKN[k]||k}
+function segG(s){const g=segK(s.f,s.to,s.n);if(SEGZ[g])return g;const p=s.f+">"+s.to+">";return Object.keys(SEGZ).find(k=>k.startsWith(p))||g}
+function segZ(g){const q=SEGZ[g];return q?q.match(/../g).map(x=>parseInt(x,36)*2+1200):null}
+function segAlt(s,u){const z=segZ(segG(s))||[RN[s.f][2],RN[s.to][2]],f=Math.max(0,Math.min(1,u))*(z.length-1),i=Math.min(z.length-2,Math.floor(f));return z[i]+(z[i+1]-z[i])*(f-i)}
+function isNum(v){return Math.round(v).toString().replace(/\B(?=(\d{3})+$)/g,".")}
 /* segment: [type, from, to, name, color(run), km(run), laps] */
-function S(t,f,to,n,c,km,laps){return{t,f,to,n,c:c||null,km:km||0,laps:laps||1}}
+function S(t,f,to,n,c,km,laps){return{t,f,to,n,c:c||null,km:KMM[segK(f,to,n)]||km||0,laps:laps||1}}
 var SEG={
  down:S("run","CHA","STA","Niður í þorpið að lyftunum","b",0.6,1),
  galzig:S("lift","STA","GAL","Galzigbahn"),
- schindler:S("lift","GAL","SCH","Schindlergratbahn"),
+ /* af Galzigbahn (2085 m) er aðeins hægt að komast áfram um 53 og Tanzbödenbahn upp á Galzig-toppinn (2182 m) */
+ gal53:S("run","GAL","TAN","Seichböden (53) að Tanzbödenbahn","b",0.9,1),
+ tanz:S("lift","TAN","GTP","Tanzbödenbahn"),
+ schwarz:S("run","GTP","SBH","Schwarze Wand (59) og Arlenmähder (76) að Schindlergratbahn","b",1.4,1),
+ schindler:S("lift","SBH","SCH","Schindlergratbahn"),
  ulm85:S("run","SCH","ULM","Valfagehrjoch (85) niður að Ulmer Hütte","r",2.5,1),
  rauz100:S("run","ULM","RAU","Valfagehr (100) niður að Alpe Rauz","b",3,1),
  valfagehr:S("lift","RAU","ULM","Rauzlift + Valfagehrbahn"),
  steiss:S("run","ULM","ZAM","Ulmerhütte (78) og Steissbachtal (55) niður að Zammermoos","b",5.5,1),
  zam50:S("run","ZAM","CHA","Zammermoos – St. Anton (50) heim að skálanum","b",3,1),
- gal50:S("run","GAL","CHA","Seichböden (53), Steissbachtal (55) og Zammermoos – St. Anton (50) heim að skálanum","b",5,1),
+ gal50:S("run","GTP","CHA","Schwarze Wand (59), Steissbachtal (55) og 50 heim að skálanum","b",5,1),
  flexUp:S("lift","RAU","TRM","Flexenbahn"),
  flexDown:S("lift","TRM","RAU","Flexenbahn niður að Alpe Rauz"),
  trit1:S("lift","ZUR","TRM","Trittkopfbahn I"),
@@ -3046,29 +3113,32 @@ var SEG={
  rufi:S("lift","LCH","RUF","Rüfikopfbahn"),
  rufi180:S("run","RUF","SBV","Monzabonsee (180) að Schüttbodenlyftunni","b",2.5,1),
  schutt:S("lift","SBV","SBT","Schüttbodenlift"),
- schutt185:S("run","SBT","ZUR","Schüttboden – Zürs (185) yfir til Zürs","b",4,1),
+ schutt185:S("run","SBT","TRA","Schüttboden – Zürs (185) að Trittalpbahn","b",1.5,1),
+ tritt:S("lift","TRA","TRT","Trittalpbahn"),
+ fam123:S("run","TRT","ZUR","Familienabfahrt (123) niður til Zürs","b",3.5,1),
  zug:S("lift","ZUG","BAL","Zugerbergbahn"),
  balmengrat:S("lift","BAL","BGR","Balmengratlift"),
  krieger200:S("run","BGR","OBL","Kriegeralpe – Petersboden – Oberlech (200) til Oberlech","b",4,1),
  lech200:S("run","OBL","LCH","Kriegeralpe – Oberlech – Lech (200) niður til Lech","b",2,1)
 };
 var HOMECHAIN=[SEG.trit1,SEG.flexDown,SEG.valfagehr,SEG.steiss,SEG.zam50];
-var LECHZURS=[SEG.rufi,SEG.rufi180,SEG.schutt,SEG.schutt185];
-var TOZUG=[SEG.down,SEG.galzig,SEG.schindler,SEG.ulm85,SEG.rauz100,SEG.flexUp,S("run","TRM","ZUR","Zwischenabfahrt (137) niður til Zürs","r",2.5,1),S("lift","ZUR","ZSE","Seekopfbahn"),S("lift","ZSE","MAD","Madlochbahn"),S("run","MAD","ZUG","Madloch – Zug (170) niður til Zug","s",5,1),SEG.zug];
+var LECHZURS=[SEG.rufi,SEG.rufi180,SEG.schutt,SEG.schutt185,SEG.tritt,SEG.fam123];
+var UPSCH=[SEG.galzig,SEG.gal53,SEG.tanz,SEG.schwarz,SEG.schindler];
+var TOZUG=[SEG.down,...UPSCH,SEG.ulm85,SEG.rauz100,SEG.flexUp,S("run","TRM","ZUR","Zwischenabfahrt (137) niður til Zürs","r",2.5,1),S("lift","ZUR","ZSE","Seekopfbahn"),S("lift","ZSE","MAD","Madlochbahn"),S("run","MAD","ZUG","Madloch – Zug (170) niður til Zug","s",5,1),SEG.zug];
 var PLANS={
- valluga:{lunchAfter:7,segs:[SEG.down,SEG.galzig,S("run","GAL","STC","St. Christoph (64) niður til St. Christoph","b",2.5,1),S("lift","STC","GAL","St. Christophbahn"),S("lift","GAL","VGR","Vallugabahn I"),S("run","VGR","VLV","Vallugagrat (92) að Vallugalyftunni","r",1.5,1),S("lift","VLV","SCH","Vallugalift"),SEG.ulm85,SEG.steiss,S("lift","ZAM","GAL","Zammermoosbahn"),SEG.gal50]},
- kapall:{lunchAfter:7,segs:[SEG.down,S("lift","STA","GAM","Gampenbahn"),S("lift","GAM","KAP","Kapallbahn"),S("run","KAP","GAM","Fasch (43) niður á Gampen","b",3,1),S("lift","GAM","KAP","Kapallbahn"),S("run","KAP","GAM","Kandahar – Kapall (42) niður á Gampen","k",2.5,1),S("run","GAM","NAS","Nasserein (33) niður til Nasserein","r",3,1),S("lift","NAS","GAM","Nassereinbahn"),S("lift","GAM","KAP","Kapallbahn"),S("run","KAP","GAM","Fasch (43) niður á Gampen","b",3,1),SEG.gamZam,SEG.zam50]},
- rendl:{lunchAfter:8,segs:[SEG.down,S("lift","STA","RND","Rendlbahn"),S("run","RND","R1V","Salzböden (11) niður að Riffelbahn I","b",1.5,1),S("lift","R1V","R1T","Riffelbahn I"),S("run","R1T","R1V","Riffelkar (15) og Riffel 1 (14) aftur að Riffelbahn I","b",2,2),S("lift","R1V","R1T","Riffelbahn I"),S("run","R1T","RND","Wasserloch (13) niður á Rendl","b",1.5,1),S("lift","RND","GAB","Gampbergbahn"),S("run","GAB","RND","Gampberg (6) niður á Rendl","r",2.5,2),S("run","RND","STA","Rendl – Talabfahrt (1) niður að Rendlbahn","r",4,1),SEG.galzig,SEG.gal50]},
- stuben:{lunchAfter:6,segs:[SEG.down,SEG.galzig,SEG.schindler,SEG.ulm85,SEG.rauz100,S("lift","RAU","ALB","Albonabahn II"),S("run","ALB","STU","Albona (106) og Mittelstation – Passage (104) niður til Stuben","r",5,1),S("lift","STU","ALM","Albonabahn I"),S("run","ALM","RAU","Mittelstation – Rauz (103) niður að Alpe Rauz","b",2,1),SEG.valfagehr,SEG.steiss,SEG.zam50]},
- zurs:{lunchAfter:10,segs:[SEG.down,SEG.galzig,SEG.schindler,SEG.ulm85,SEG.rauz100,SEG.flexUp,S("lift","TRM","TRK","Trittkopfbahn II"),S("run","TRK","ZUR","Balmen oben (134) og Balmen unten (140) niður til Zürs","r",4,1),S("lift","ZUR","HEX","Hexenbodenbahn"),S("run","HEX","ZUR","Hexenboden Standard (120) niður til Zürs","r",2.5,1),S("lift","ZUR","ZSE","Seekopfbahn"),S("run","ZSE","ZUR","Seekopf Standard (157) niður til Zürs","b",2.5,1),...HOMECHAIN]},
- lech:{lunchAfter:10,segs:[...TOZUG,SEG.balmengrat,SEG.krieger200,SEG.lech200,...LECHZURS,...HOMECHAIN]},
- warth:{lunchAfter:17,segs:[...TOZUG,SEG.balmengrat,SEG.krieger200,S("lift","OBL","PBT","Petersbodenbahn"),S("run","PBT","WEI","Weibermahd (243) niður að Auenfeldjet","b",2.5,1),S("lift","WEI","AUF","Auenfeldjet yfir til Warth-Schröcken"),S("lift","AUF","SAL","Sonnen-Jet"),S("run","SAL","WAR","Hochalpe (294) og Abfahrt Warth (290) niður til Warth","b",4,1),S("lift","WAR","JEX","Jägeralp-Express"),S("run","JEX","HOC","Bremstel (291) að Hochalp-lyftunni","b",1,1),S("lift","HOC","SAL","Hochalpbahn"),S("run","SAL","AUF","Auenfeld (258) að Auenfeldjet","r",3.5,1),S("lift","AUF","WEI","Auenfeldjet yfir til Lech"),S("run","WEI","LCH","Grubenalpe – Oberlech – Lech (210) niður til Lech","b",4,1),...LECHZURS,...HOMECHAIN]}
+ valluga:{lunchAfter:8,segs:[SEG.down,SEG.galzig,S("run","GAL","STC","St. Christoph (64) niður til St. Christoph","b",2.5,1),S("lift","STC","GTP","St. Christophbahn"),S("run","GTP","GAL","Af Galzig-toppnum (64) að Vallugabahn","b",0.7,1),S("lift","GAL","VGR","Vallugabahn I"),S("run","VGR","VLV","Vallugagrat (92) að Vallugalyftunni","r",1.5,1),S("lift","VLV","SCH","Vallugalift"),SEG.ulm85,SEG.steiss,S("lift","ZAM","GTP","Zammermoosbahn"),SEG.gal50]},
+ kapall:{lunchAfter:7,segs:[SEG.down,S("lift","STA","GAM","Gampenbahn"),S("lift","GAM","KAP","Kapallbahn"),S("run","KAP","GAM","Fasch (43) niður á Gampen","b",3,1),S("lift","GAM","KAP","Kapallbahn"),S("run","KAP","GAM","Kandahar – Kapall (42) niður á Gampen","k",2.5,1),S("run","GAM","NAS","Stallmähder (31) og Nasserein (33) niður til Nasserein","r",3,1),S("lift","NAS","GAM","Nassereinbahn"),S("lift","GAM","KAP","Kapallbahn"),S("run","KAP","GAM","Fasch (43) niður á Gampen","b",3,1),SEG.gamZam,SEG.zam50]},
+ rendl:{lunchAfter:8,segs:[SEG.down,S("lift","STA","RND","Rendlbahn"),S("run","RND","R1V","Salzböden (11) niður að Riffelbahn I","b",1.5,1),S("lift","R1V","R1T","Riffelbahn I"),S("run","R1T","R1V","Riffelkar (15) og Riffel (14) aftur að Riffelbahn I","b",2,2),S("lift","R1V","R1T","Riffelbahn I"),S("run","R1T","RND","Riffel (14) og Wasserloch (13) niður á Rendl","b",1.5,1),S("lift","RND","GAB","Gampbergbahn"),S("run","GAB","RND","Gampberg (6) niður á Rendl","r",2.5,2),S("run","RND","STA","Rendl – Talabfahrt (1) niður að Rendlbahn","r",4,1),SEG.galzig,SEG.gal53,SEG.tanz,SEG.gal50]},
+ stuben:{lunchAfter:9,segs:[SEG.down,...UPSCH,SEG.ulm85,SEG.rauz100,S("lift","RAU","ALB","Albonabahn II"),S("run","ALB","STU","Albona (106) og Mittelstation – Passage (104) niður til Stuben","r",5,1),S("lift","STU","ALM","Albonabahn I"),S("run","ALM","RAU","Mittelstation – Rauz (103) niður að Alpe Rauz","b",2,1),SEG.valfagehr,SEG.steiss,SEG.zam50]},
+ zurs:{lunchAfter:13,segs:[SEG.down,...UPSCH,SEG.ulm85,SEG.rauz100,SEG.flexUp,S("lift","TRM","TRK","Trittkopfbahn II"),S("run","TRK","ZUR","Balmen oben (134) og Balmen unten (140) niður til Zürs","r",4,1),S("lift","ZUR","HEX","Hexenbodenbahn"),S("run","HEX","ZUR","Hexenboden Direkte (125) niður til Zürs","r",2.5,1),S("lift","ZUR","ZSE","Seekopfbahn"),S("run","ZSE","ZUR","Seekopf Standard (157) niður til Zürs","b",2.5,1),...HOMECHAIN]},
+ lech:{lunchAfter:13,segs:[...TOZUG,SEG.balmengrat,SEG.krieger200,SEG.lech200,...LECHZURS,...HOMECHAIN]},
+ warth:{lunchAfter:20,segs:[...TOZUG,SEG.balmengrat,SEG.krieger200,S("lift","OBL","PBT","Petersbodenbahn"),S("run","PBT","WEI","Weibermahd (243) niður að Auenfeldjet","b",2.5,1),S("lift","WEI","AUF","Auenfeldjet yfir til Warth-Schröcken"),S("lift","AUF","SAL","Sonnen-Jet"),S("run","SAL","WAR","Hochalpe (294) og Stapf (284) niður að Jägeralp-Express","b",3,1),S("lift","WAR","JEX","Jägeralp-Express"),S("run","JEX","HOC","Bremstel (291) að Hochalp-lyftunni","b",1,1),S("lift","HOC","SAL","Hochalpbahn"),S("run","SAL","AUF","Auenfeld (258) að Auenfeldjet","r",3.5,1),S("lift","AUF","WEI","Auenfeldjet yfir til Lech"),S("lift","WEI","PBT","Weibermahdbahn upp á Petersboden"),S("run","PBT","LCH","Schlegelkopf – Rud-Alpe (201) niður til Lech","b",2.1,1),...LECHZURS,...HOMECHAIN]}
 };
 var HOMESEGS={};
 (function(){const H=HOMESEGS,L=(f,t,n)=>S("lift",f,t,n);
- H.galzig=[SEG.gal50];
+ H.galzig=[SEG.gal53,SEG.tanz,SEG.gal50];
  H.valluga=[S("run","VGR","VLV","Vallugagrat (92) að Vallugalyftunni","r",1.5,1),L("VLV","SCH","Vallugalift"),SEG.ulm85,SEG.steiss,SEG.zam50];
- H.stchristoph=[L("STC","GAL","St. Christophbahn"),SEG.gal50];
+ H.stchristoph=[L("STC","GTP","St. Christophbahn"),SEG.gal50];
  H.ulmer=[SEG.steiss,SEG.zam50];
  H.rauz=[SEG.valfagehr,...H.ulmer];
  H.stuben=[L("STU","ALM","Albonabahn I"),S("run","ALM","RAU","Mittelstation – Rauz (103) að Alpe Rauz","b",2,1),...H.rauz];
@@ -3076,19 +3146,20 @@ var HOMESEGS={};
  H.gampen=[SEG.gamZam,SEG.zam50];
  H.kapall=[S("run","KAP","GAM","Fasch (43) niður á Gampen","b",3,1),...H.gampen];
  H.nasserein=[L("NAS","GAM","Nassereinbahn"),...H.gampen];
- H.rendl=[S("run","RND","STA","Rendl – Talabfahrt (1) niður að Rendlbahn","r",4,1),SEG.galzig,SEG.gal50];
+ H.rendl=[S("run","RND","STA","Rendl – Talabfahrt (1) niður að Rendlbahn","r",4,1),SEG.galzig,SEG.gal53,SEG.tanz,SEG.gal50];
  H.zurs=[...HOMECHAIN];
  H.trittkopf=[L("TRK","TRM","Trittkopfbahn II niður á miðstöðina"),SEG.flexDown,SEG.valfagehr,SEG.steiss,SEG.zam50];
  H.zursersee=[S("run","ZSE","ZUR","Seekopf Standard (157) niður til Zürs","b",2.5,1),...H.zurs];
  H.lech=[...LECHZURS,...H.zurs];
  H.oberlech=[SEG.lech200,...H.lech];
  H.zug=[SEG.zug,SEG.balmengrat,SEG.krieger200,...H.oberlech];
- H.warth=[L("WAR","JEX","Jägeralp-Express"),S("run","JEX","HOC","Bremstel (291) að Hochalp-lyftunni","b",1,1),L("HOC","SAL","Hochalpbahn"),S("run","SAL","AUF","Auenfeld (258) að Auenfeldjet","r",3.5,1),L("AUF","WEI","Auenfeldjet yfir til Lech"),S("run","WEI","LCH","Grubenalpe – Oberlech – Lech (210) niður til Lech","b",4,1),...H.lech];
+ H.warth=[L("WAR","JEX","Jägeralp-Express"),S("run","JEX","HOC","Bremstel (291) að Hochalp-lyftunni","b",1,1),L("HOC","SAL","Hochalpbahn"),S("run","SAL","AUF","Auenfeld (258) að Auenfeldjet","r",3.5,1),L("AUF","WEI","Auenfeldjet yfir til Lech"),S("lift","WEI","PBT","Weibermahdbahn upp á Petersboden"),S("run","PBT","LCH","Schlegelkopf – Rud-Alpe (201) niður til Lech","b",2.1,1),...H.lech];
 })();
-function planStats(segs){let km=0,vert=0,lifts=0;segs.forEach(s=>{if(s.t==="run"){km+=s.km*s.laps;vert+=Math.max(0,RN[s.f][2]-RN[s.to][2])*s.laps}else lifts++});
+function planStats(segs){let km=0,vert=0,lifts=0;segs.forEach(s=>{if(s.t==="run"){if(s.c==="w")return;km+=s.km*s.laps;vert+=Math.max(0,segAlt(s,0)-segAlt(s,1))*s.laps}else lifts++});
  segs.forEach(s=>{if(s.t==="run"&&s.laps>1)lifts+=s.laps-1});return{km,vert,lifts}}
 function fmtKm(v){return v.toLocaleString("is-IS",{maximumFractionDigits:1,minimumFractionDigits:v%1?1:0})}
 
+/* einfalda varakortið: opinbera kortið undir leiðinni, aðeins sótt ef nýju kortin komast ekki í gang */
 var KORT3D_SRC="kort-3d.jpg";
 var SKYL={s:1,y:[0,0]};
 function shortN(n){return String(n).replace(/\s*\([^)]*\)/g,"")}
@@ -3131,6 +3202,8 @@ function mountRoute(host,segs,opt){
  /* haldið innan kortsins */
  if(w<=MW)x0=Math.max(0,Math.min(MW-w,x0));if(h<=MH)y0=Math.max(0,Math.min(MH-h,y0));
  const fs=w/(narrow?34:48);
+ /* einfalda kortið heldur sínum hlutföllum; 3D og myndbandið fá hærri flöt í síma */
+ const vbK=[x0,y0,w,h].map(v=>v.toFixed(0)).join(" "),hT=narrow?w/.86:h,vbT=[x0,y0+(h-hT)/2,w,hT].map(v=>v.toFixed(0)).join(" ");
  // stats
  const st=planStats(segs);
  // svg
@@ -3149,32 +3222,33 @@ function mountRoute(host,segs,opt){
    ${!(major||hotel||k===segs[0].f||k===segs[segs.length-1].to)?"":(()=>{const fz=fs*.8,txt=name.toUpperCase(),at=alt?alt+" m":"",tw=txt.length*fz*.54+(at?at.length*fz*.44+fz*.4:0)+fz*1.3,th=fz*1.6;return `<g transform="translate(0 ${(-fs*1.75).toFixed(1)})"><rect class="rpill${hotel?" home":""}" x="${(-tw/2).toFixed(1)}" y="${(-th/2).toFixed(1)}" width="${tw.toFixed(1)}" height="${th.toFixed(1)}" rx="${(th/2).toFixed(1)}"/><text class="rlbl2" text-anchor="middle" y="${(fz*.35).toFixed(1)}" font-size="${fz.toFixed(1)}">${esc(txt)}${at?`<tspan class="ralt2" dx="${(fz*.4).toFixed(1)}" font-size="${(fz*.78).toFixed(1)}">${at}</tspan>`:""}</text></g>`})()}</g>`}).join("");
  const near=(x,y)=>[...used].some(k=>Math.hypot(RN[k][0]-x,RN[k][1]-y)<fs*5);const vis=(x,y)=>x>x0&&x<x0+w&&y>y0&&y<y0+h&&!near(x,y);
  const labSvg=segs.map((sg,i)=>{const g=geo[i].p;const at=sg.t==="run"&&sg.laps>1?.3:.5;const m=g[Math.round(at*(g.length-1))];
-  const txt=shortN(sg.n)+(sg.t==="run"&&sg.laps>1?" "+sg.laps+"×":"");const fz=fs*.78,wd=txt.length*fz*.5+fz*2.1,ht=fz*1.7;
+  let sn=shortN(sg.n);if(sn.length>36)sn=sn.slice(0,34).replace(/[ ,]+[^ ]*$/,"")+"…";const txt=sn+(sg.t==="run"&&sg.laps>1?" "+sg.laps+"×":"");const fz=fs*.78,wd=txt.length*fz*.5+fz*2.1,ht=fz*1.7;
   const dot=sg.t==="lift"?`<rect x="${(-wd/2+fz*.55).toFixed(1)}" y="${(-fz*.32).toFixed(1)}" width="${(fz*.64).toFixed(1)}" height="${(fz*.64).toFixed(1)}" rx="${fz*.12}" fill="#ffc531"/>`:`<circle cx="${(-wd/2+fz*.87).toFixed(1)}" cy="0" r="${(fz*.34).toFixed(1)}" fill="${RCOL[sg.c]||"#2f7de1"}" stroke="#fff" stroke-width="${(fz*.12).toFixed(1)}"/>`;
   return `<g class="rml${sg.t==="lift"?" lift":""}" data-i="${i}" transform="translate(${m[0].toFixed(1)} ${(m[1]-fs*1.1).toFixed(1)})"><rect class="rml-bg" x="${(-wd/2).toFixed(1)}" y="${(-ht/2).toFixed(1)}" width="${wd.toFixed(1)}" height="${ht.toFixed(1)}" rx="${(ht/2).toFixed(1)}"/>${dot}<text x="${(fz*.45).toFixed(1)}" y="${(fz*.34).toFixed(1)}" text-anchor="middle" font-size="${fz.toFixed(1)}">${esc(txt)}</text></g>`}).join("");
  const peakSvg=RPEAKS.filter(([x,y])=>vis(x,y)).map(([x,y,n])=>`<g transform="translate(${x} ${y})" opacity=".75"><path d="M${-fs*.4},0 L0,${-fs*.6} L${fs*.4},0Z" fill="#6f8aa6"/><text y="${-fs*.85}" text-anchor="middle" font-size="${fs*.62}" fill="#4d6680" font-family="Barlow Condensed,sans-serif" font-weight="600" letter-spacing=".06em">${esc(n.toUpperCase())}</text></g>`).join("")
   +RTOWNS.filter(([x,y])=>vis(x,y)).map(([x,y,n])=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${fs*.62}" fill="#55708a" font-family="Barlow Condensed,sans-serif" font-weight="600" letter-spacing=".05em">${esc(n.toUpperCase())}</text>`).join("");
  host.innerHTML=`<div class="rm">
-  <div class="rm-stats"><div><b>${fmtKm(st.km)}</b><span>km á skíðum (áætl.)</span></div><div><b>${st.vert.toLocaleString("is-IS")}</b><span>m fall</span></div><div><b>${st.lifts}</b><span>lyftuferðir</span></div></div>
-  <div class="rm-stage">
+  <div class="rm-stats"><div><b>${fmtKm(st.km)}</b><span>km af brekkum</span></div><div><b>${isNum(st.vert)}</b><span>m fall</span></div><div><b>${st.lifts}</b><span>lyftuferðir</span></div></div>
+  <div class="rm-stage${narrow?" nar":""}">
    <svg class="rm-svg" viewBox="${x0.toFixed(0)} ${y0.toFixed(0)} ${w.toFixed(0)} ${h.toFixed(0)}" role="img" aria-label="Leiðakort: ${esc(segs.map(s=>s.n).join(", "))}">
-    ${rBg()}<image href="${KORT3D_SRC}" x="0" y="0" width="${MW}" height="${MH}" preserveAspectRatio="none"/><rect x="-600" y="-600" width="${MW+1200}" height="${MH+1200}" fill="#f4f8fc" opacity=".16"/>
+    ${rBg()}<image data-src="${KORT3D_SRC}" x="0" y="0" width="${MW}" height="${MH}" preserveAspectRatio="none"/><rect x="-600" y="-600" width="${MW+1200}" height="${MH+1200}" fill="#f4f8fc" opacity=".16"/>
     <g class="rm-route">${segSvg}</g>
     <path class="rm-done" d="${rd(allPts)}" fill="none" stroke="#ffd34d" stroke-width="${fs*.2}" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
     ${nodeSvg}
     <g class="rm-labels">${labSvg}</g>
     <g class="rm-marker"><circle r="${fs*1.15}" fill="#ff5a36" opacity=".25"><animate attributeName="r" values="${fs*.9};${fs*1.7};${fs*.9}" dur="1.6s" repeatCount="indefinite"/></circle><circle r="${fs*.62}" fill="#ff5a36" stroke="#fff" stroke-width="${fs*.2}"/></g>
    </svg>
-   <div class="rm-3d" hidden><canvas></canvas><div class="rm-3dl"></div><div class="rm-zoom"><button type="button" data-z="in" aria-label="Þysja inn">+</button><button type="button" data-z="out" aria-label="Þysja út">−</button><button type="button" data-z="fit" aria-label="Fylgja leiðinni">◎</button></div><div class="rm-3dhint">Dragðu til að snúa · klíptu til að þysja</div></div>
-   <div class="rm-mode" role="group" aria-label="Sýn"><button type="button" data-m="2d" aria-pressed="true">Kort</button><button type="button" data-m="3d" aria-pressed="false">3D</button></div><button type="button" class="rm-fsbtn" aria-label="Opna kortið á öllum skjánum"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+   <div class="rm-3d" hidden><div class="rm-zoom"><button type="button" data-z="in" aria-label="Þysja inn">+</button><button type="button" data-z="out" aria-label="Þysja út">−</button><button type="button" data-z="fit" aria-label="Öll leiðin eða fylgja henni eftir">◎</button></div><div class="rm-3dhint" hidden></div></div>
+   <div class="rm-mode" role="group" aria-label="Sýn"><button type="button" data-m="3d" aria-pressed="true">3D</button><button type="button" data-m="ski" aria-pressed="false">Skíðamaður</button><button type="button" data-m="kort" aria-pressed="false">Kort</button></div><button type="button" class="rm-fsbtn" aria-label="Opna kortið á öllum skjánum"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
    <div class="rm-hud"><span class="rm-clock"${opt.lunchAfter==null?" hidden":""} title="Áætlaður tími dags á leiðinni">kl. 09:00</span><span class="rm-now"></span></div>
    <div class="rm-badge" hidden>Hádegismatur</div>
+   <div class="rm-bar"><div class="rb-top"><span class="rb-t">0:00</span><div class="rb-trk" role="slider" tabindex="0" aria-label="Tímalína" aria-valuemin="0" aria-valuemax="100"><i class="rb-bg"></i><i class="rb-fg"></i><i class="rb-dot"></i><span class="rb-tip" hidden></span></div><span class="rb-t rb-t2">0:00</span></div><div class="rb-row"><button type="button" class="rb-play" aria-label="Spila eða gera hlé">❚❚</button><button type="button" data-j="-1" aria-label="Til baka um 10 sekúndur">−10 s</button><button type="button" data-j="1" aria-label="Áfram um 10 sekúndur">+10 s</button><button type="button" data-n="1" aria-label="Í næstu brekku eða lyftu">Næsta</button><button type="button" class="rb-spd" aria-label="Hraði">Hraði 1×</button></div></div>
   </div>
-  <div class="rm-legend"><span class="rm-cr">Kort © Ski Arlberg</span>${[...new Set(segs.filter(s=>s.t==="run").map(s=>s.c||"b"))].map(c=>`<span><i class="lg-${c}"></i>${c==="s"||c==="x"?CNAME[c]:CNAME[c]+" brekka"}</span>`).join("")}${segs.some(s=>s.t==="lift")?`<span><i class="lg-l"></i>Lyfta</span>`:""}<span><i class="lg-d"></i>Búið</span><span><i class="lg-p"></i>Þú</span>${segs.some(s=>s.to===HOTELK||s.f===HOTELK)?`<span><i class="lg-h"></i>Skálinn</span>`:""}</div>
+  <div class="rm-legend"><span class="rm-cr">Kort © Ski Arlberg</span>${[...new Set(segs.filter(s=>s.t==="run").map(s=>s.c||"b"))].map(c=>`<span><i class="lg-${c}"></i>${c==="s"||c==="x"?CNAME[c]:CNAME[c]+" brekka"}</span>`).join("")}${segs.some(s=>s.t==="lift")?`<span><i class="lg-l"></i>Lyfta</span>`:""}<span class="lg-old"><i class="lg-d"></i>Búið</span><span><i class="lg-p"></i>Þú</span>${segs.some(s=>s.to===HOTELK||s.f===HOTELK)?`<span><i class="lg-h"></i>Skálinn</span>`:""}<small class="rm-cred">Landslag: © BEV · Brekkur: © OpenStreetMap</small></div>
   <div class="rm-ctrl">
    <button type="button" class="rm-play" aria-label="Spila">❚❚</button>
    <input type="range" class="rm-seek" min="0" max="1000" value="0" aria-label="Staða á leiðinni">
-   <span class="rm-live"><b class="rm-km">0</b> km · <b class="rm-alt">${RN[segs[0].f][2]}</b> m</span>
+   <span class="rm-live"><b class="rm-km">0</b> km · <b class="rm-alt">${isNum(Math.round(segAlt(segs[0],0)))}</b> m</span>
   </div>
   <div class="rm-opts">
     <span class="rm-ok">Hraði</span><span class="rm-spd" role="group" aria-label="Hraði á afspilun"><button type="button" data-s="0.5">½×</button><button type="button" data-s="1">1×</button><button type="button" data-s="2">2×</button><button type="button" data-s="3">3×</button></span>
@@ -3183,11 +3257,11 @@ function mountRoute(host,segs,opt){
     <p class="rm-vnote" hidden></p>
    </div>
   <svg class="rm-prof" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true"></svg>
-  <ol class="rm-steps">${segs.map((s,i)=>`<li data-i="${i}"><span class="rs-ic ${s.t}">${s.t==="lift"?STEPICON.lift:STEPICON.run}</span><span class="rs-tx"><b>${esc(s.n)}</b><small>${s.t==="lift"?`${esc(RN[s.f][3]||"")} → ${esc(RN[s.to][3]||"")} · ${RN[s.to][2]>=RN[s.f][2]?"upp "+(RN[s.to][2]-RN[s.f][2]):"niður "+(RN[s.f][2]-RN[s.to][2])} m`:`${CNAME[s.c]||""} · ${s.laps>1?s.laps+"× ":""}${fmtKm(s.km)} km`}</small></span>${opt.lunchAfter===i?'<span class="rs-lunch">Hádegi</span>':""}</li>`).join("")}</ol>
+  <ol class="rm-steps">${segs.map((s,i)=>`<li data-i="${i}"><span class="rs-ic ${s.t}">${s.t==="lift"?STEPICON.lift:STEPICON.run}</span><span class="rs-tx"><b>${esc(s.n)}</b><small>${s.t==="lift"?`${esc(RN[s.f][3]||"")} → ${esc(RN[s.to][3]||"")} · ${(d=>(d<0?"niður ":"upp ")+isNum(Math.abs(d)))(Math.round((segAlt(s,1)-segAlt(s,0))/10)*10)} m`:`${CNAME[s.c]||""} · ${s.laps>1?s.laps+"× ":""}${fmtKm(s.km)} km`}</small></span>${opt.lunchAfter===i?'<span class="rs-lunch">Hádegi</span>':""}</li>`).join("")}</ol>
  </div>`;
  // profile
  const prof=host.querySelector(".rm-prof");const cum=[0];wts.forEach(v=>cum.push(cum[cum.length-1]+v));
- const altAt=(i,u)=>RN[segs[i].f][2]+(RN[segs[i].to][2]-RN[segs[i].f][2])*u;
+ const altAt=(i,u)=>segAlt(segs[i],u);
  const amin=1200,amax=2900,Y=a=>140-(a-amin)/(amax-amin)*125;
  let pp=[];segs.forEach((s,i)=>{for(let k=0;k<=10;k++){const u=k/10;pp.push([(cum[i]+wts[i]*u)/W*1000,Y(altAt(i,u))])}});
  let grid="";[1500,2000,2500].forEach(a=>{grid+=`<line x1="0" x2="1000" y1="${Y(a)}" y2="${Y(a)}" stroke="currentColor" opacity=".12" vector-effect="non-scaling-stroke"/>`});
@@ -3205,8 +3279,10 @@ function mountRoute(host,segs,opt){
  done.style.strokeDasharray=totalPts;done.style.strokeDashoffset=totalPts;
  const cabinsEls=[...host.querySelectorAll(".cabins")];
  const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
- const DUR=(opt.duration||Math.min(26000,Math.max(9000,segs.length*1900)))*1.8;
- let prog=0,playing=!reduce,last=null,lunchHold=0,v3=null,SPD=1,speakHold=false,curSeg=-1,speakTimer=0,guideOn=false;
+ const DUR=Math.max((opt.duration||Math.min(26000,Math.max(9000,segs.length*1900)))*1.8,segs.reduce((q,x)=>q+(x.t==="lift"?1.6:x.km),0)*2850);
+ let prog=0,playing=!reduce,last=null,lunchHold=0,v3=null,SPD=1,speakHold=false,curSeg=-1,speakTimer=0,guideOn=false,mode="3d",curI=0,curU=0,adv=false,resume=false,again=false,scrub=false;
+ /* hraði myndbandsins frá sjónarhóli skíðamanns: margfaldari á raunhraða */
+ const SKI={.5:1.5,1:3,2:5,3:7};
  const lunchFrac=opt.lunchAfter!=null&&opt.lunchAfter<segs.length?cum[opt.lunchAfter+1]/W:null;
  function setProg(p){prog=Math.max(0,Math.min(1,p));const t=prog*W;let i=0;while(i<segs.length-1&&cum[i+1]<t)i++;const u=Math.max(0,Math.min(1,(t-cum[i])/wts[i]));
   const g=geo[i].p,f=u*(g.length-1),k=Math.min(g.length-2,Math.floor(f)),r=f-k,x=g[k][0]+(g[k+1][0]-g[k][0])*r,y=g[k][1]+(g[k+1][1]-g[k][1])*r;
@@ -3214,8 +3290,8 @@ function mountRoute(host,segs,opt){
   // done path length up to here
   let acc=0;for(let j=0;j<i;j++)acc+=geo[j].L;acc+=geo[i].L*u;done.style.strokeDashoffset=Math.max(0,totalPts-acc);
   // km & alt
-  let km=0;for(let j=0;j<i;j++)if(segs[j].t==="run")km+=segs[j].km*segs[j].laps;if(segs[i].t==="run")km+=segs[i].km*segs[i].laps*u;
-  kmEl.textContent=fmtKm(Math.round(km*10)/10);altEl.textContent=Math.round(altAt(i,u)).toLocaleString("is-IS");
+  let km=0;for(let j=0;j<i;j++)if(segs[j].t==="run"&&segs[j].c!=="w")km+=segs[j].km*segs[j].laps;if(segs[i].t==="run"&&segs[i].c!=="w")km+=segs[i].km*segs[i].laps*u;
+  kmEl.textContent=fmtKm(Math.round(km*10)/10);altEl.textContent=isNum(Math.round(altAt(i,u)));
   // clock 09:00–16:15 with 1h lunch
   let minsDay=prog*(6.25*60);if(lunchFrac!=null&&prog>lunchFrac)minsDay+=60;const cm=9*60+Math.round(minsDay*(lunchFrac!=null?(6.25*60-60)/(6.25*60):1));
   clock.textContent="kl. "+String(Math.floor(cm/60)).padStart(2,"0")+":"+String(cm%60).padStart(2,"0");
@@ -3223,23 +3299,23 @@ function mountRoute(host,segs,opt){
   steps.forEach((li,j)=>{li.classList.toggle("on",j===i);li.classList.toggle("past",j<i)});
   rmls.forEach(el=>{const j=+el.dataset.i;el.classList.toggle("on",j===i);el.classList.toggle("past",j<i)});
   pmLine.setAttribute("x1",prog*1000);pmLine.setAttribute("x2",prog*1000);
-  if(v3)v3.set(i,u);
+  curI=i;curU=u;if(v3&&!adv)v3.set(i,u);bar&&bar();
   seek.value=Math.round(prog*1000);
   if(i!==curSeg){curSeg=i;if(playing&&guideOn)sayStep(i)}
  }
  function cabins(ts){cabinsEls.forEach(el=>{const i=+el.dataset.i,g=geo[i].p,a=g[0],b=g[g.length-1];let h="";for(let c=0;c<3;c++){const u=((ts/9000)+c/3)%1;const x=a[0]+(b[0]-a[0])*u,y=a[1]+(b[1]-a[1])*u;h+=`<rect x="${(x-fs*.3).toFixed(1)}" y="${(y+fs*.1).toFixed(1)}" width="${(fs*.6).toFixed(1)}" height="${(fs*.48).toFixed(1)}" rx="${fs*.1}" fill="${c%2?"#ff5a36":"#ffc531"}" stroke="#12263a" stroke-width="${fs*.05}"/>`}el.innerHTML=h})}
- function frame(ts){if(!host.isConnected)return;
+ function frame(ts){if(!wrap3.isConnected){if(v3)v3.dispose();return}
   if(last==null)last=ts;const dt=ts-last;last=ts;cabins(ts);
-  if(playing){
+  if(playing&&!scrub&&(rmEl.classList.contains("rm-var")||v3&&v3.own())){
    if(lunchHold>0){lunchHold-=dt;if(lunchHold<=0)badge.hidden=true}
-   else if(!speakHold){const np=prog+dt*SPD/DUR;if(lunchFrac!=null&&prog<lunchFrac&&np>=lunchFrac){setProg(lunchFrac);lunchHold=1400;badge.hidden=false;if(guideOn)speak(VL().lunch)}else setProg(np)}
-   if(prog>=1){playing=false;play.textContent="↻";play.setAttribute("aria-label","Spila aftur");if(guideOn)speak(segs[segs.length-1].to===HOTELK?VL().home:VL().end)}
+   else if(!speakHold){let np=prog+dt*SPD/DUR;if(mode!=="kort"&&!rmEl.classList.contains("rm-var")){const a=v3?v3.adv(Math.min(100,dt)/1000*(mode==="ski"?SKI[SPD]:SPD)):null;np=!a?prog:a.end?1:(cum[a.i]+wts[a.i]*a.u)/W+(a.u===0&&a.i?1e-7:0);adv=!!a}if(lunchFrac!=null&&prog<lunchFrac&&np>=lunchFrac){setProg(lunchFrac);lunchHold=1400;badge.hidden=false;if(guideOn)speak(VL().lunch)}else setProg(np);adv=false}
+   if(prog>=1){playing=false;if(v3)v3.done();play.textContent="↻";play.setAttribute("aria-label","Spila aftur");if(guideOn)speak(segs[segs.length-1].to===HOTELK?VL().home:VL().end)}
   }
   requestAnimationFrame(frame)}
- play.addEventListener("click",()=>{if(prog>=1){setProg(0)}playing=!playing;play.textContent=playing?"❚❚":"▶";play.setAttribute("aria-label",playing?"Gera hlé":"Spila")});
- seek.addEventListener("input",()=>{playing=false;play.textContent="▶";badge.hidden=true;lunchHold=0;setProg(seek.value/1000)});
- steps.forEach(li=>li.addEventListener("click",()=>{playing=false;play.textContent="▶";badge.hidden=true;setProg(cum[+li.dataset.i]/W+.0001);if(guideOn)sayStep(+li.dataset.i)}));
- seek.addEventListener("change",()=>{if(guideOn)sayStep(curSeg)});
+ play.addEventListener("click",()=>{if(prog>=1){setProg(0)}playing=!playing;play.textContent=playing?"❚❚":"▶";play.setAttribute("aria-label",playing?"Gera hlé":"Spila");if(playing&&v3){if(!v3.own())setMode(mode,true);v3.play()}});
+ seek.addEventListener("input",()=>{if(playing||prog>=1)again=true;playing=false;play.textContent="▶";badge.hidden=true;lunchHold=0;setProg(seek.value/1000);if(v3)v3.seekTo()});
+ steps.forEach(li=>li.addEventListener("click",()=>{playing=mode==="ski"&&!!v3;play.textContent=playing?"❚❚":"▶";badge.hidden=true;lunchHold=0;setProg(cum[+li.dataset.i]/W+1e-7);if(v3)v3.focus();if(playing){const st=wrap3.closest(".rm-stage"),b=st.getBoundingClientRect();if(b.bottom<120||b.top>innerHeight-120)st.scrollIntoView({behavior:"smooth",block:"center"})}if(guideOn)sayStep(+li.dataset.i)}));
+ seek.addEventListener("change",()=>{if(guideOn)sayStep(curSeg);if(again){again=false;if(prog<.999)play.click()}});
  // ---- Hraði ----
  const spdBtns=[...host.querySelectorAll(".rm-spd button")];
  function setSpd(v){SPD=v;spdBtns.forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.s===v)));try{localStorage.setItem("st27-spd",String(v))}catch(e){}}
@@ -3269,23 +3345,55 @@ function mountRoute(host,segs,opt){
   if(guideOn){loadVoices();vSel.hidden=voices.length<2;vNote.hidden=!vNote.textContent;speak(stepText(Math.max(0,curSeg)),playing)}else{vSel.hidden=true;vNote.hidden=true;try{SS.cancel()}catch(e){}speakHold=false}});
  vSel.addEventListener("change",()=>{try{localStorage.setItem("st27-voice",vSel.value)}catch(e){}if(guideOn)speak(stepText(Math.max(0,curSeg)))});
 
- // 2D / 3D toggle
- const modeBtns=[...host.querySelectorAll(".rm-mode button")],svgEl=host.querySelector(".rm-svg"),wrap3=host.querySelector(".rm-3d");
+ // 3D · Skíðamaður · Kort (einfalda kortið)
+ const modeBtns=[...host.querySelectorAll(".rm-mode button")],svgEl=host.querySelector(".rm-svg"),wrap3=host.querySelector(".rm-3d"),rmEl=host.querySelector(".rm"),stageEl0=host.querySelector(".rm-stage"),hint=host.querySelector(".rm-3dhint");
  const errEl=document.createElement("p");errEl.className="rm-err";errEl.hidden=true;host.querySelector(".rm-legend").after(errEl);
- const me={host,off(){if(v3){try{v3.dispose()}catch(e){}v3=null}if(!wrap3.hidden){wrap3.hidden=true;svgEl.style.visibility="";modeBtns.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m==="2d")))}}};
- T3.live=(T3.live||[]).filter(o=>o.host.isConnected);T3.live.push(me);
- async function setMode(m,keep){modeBtns.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===m)));
-  if(m==="3d"){if(!webglOK()){modeBtns[1].disabled=true;modeBtns[1].textContent="3D ekki í boði";setMode("2d",true);return}
-   T3.live.forEach(o=>{if(o!==me)o.off()});
-   wrap3.hidden=false;svgEl.style.visibility="hidden";errEl.hidden=true;
-   if(!v3){wrap3.classList.add("loading");try{await new Promise(r=>setTimeout(r,30));v3=create3D(svgEl.closest(".rm-stage"),segs,geo,{isPlaying:()=>playing});setProg(prog)}
-    catch(e){console.error(e);v3=null;wrap3.classList.remove("loading");wrap3.hidden=true;svgEl.style.visibility="";modeBtns.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m==="2d")));
-     errEl.textContent="3D-kortið náði ekki að hlaðast ("+String((e&&e.message)||"óþekkt villa").slice(0,140)+"). Ýttu aftur á 3D til að reyna aftur.";errEl.hidden=false;return}
-    wrap3.classList.remove("loading")}
-   else v3.refollow()}
-  else{wrap3.hidden=true;svgEl.style.visibility=""}
-  if(!keep)try{localStorage.setItem("st27-mode",m)}catch(e){}}
- modeBtns.forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.m)));
+ const HINT={"3d":"Dragðu til að snúa · ◎ sýnir alla leiðina",ski:"Ýttu á myndina til að stöðva eða spila",kort:""};let hintT=0,tries=0;
+ function showSvg(on,msg){rmEl.classList.toggle("rm-var",on);svgEl.style.visibility=on?"":"hidden";if(!stageEl0.closest(".rm-fs"))svgEl.setAttribute("viewBox",on?vbK:vbT);if(on){wrap3.hidden=true;const im=svgEl.querySelector("image[data-src]");if(im){im.setAttribute("href",im.dataset.src);im.removeAttribute("data-src")}}errEl.textContent=msg||"";errEl.hidden=!msg}
+ function mark(m){modeBtns.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===(m===undefined?mode:m))));stageEl0.classList.toggle("ski",mode==="ski");rmEl.classList.toggle("rm-skim",mode==="ski")}
+ function pause(){playing=false;play.textContent="▶";play.setAttribute("aria-label","Spila")}
+ function go(){playing=true;play.textContent="❚❚";play.setAttribute("aria-label","Gera hlé")}
+ function tip(){hint.hidden=true;clearTimeout(hintT);if(!HINT[mode])return;hint.textContent=HINT[mode];void hint.offsetWidth;hint.hidden=false;hintT=setTimeout(()=>{hint.hidden=true},5200)}
+ async function setMode(m,keep){if(m==="2d")m="kort";if(HINT[m]==null)m="3d";const ch=m!==mode||!v3;mode=m;mark();
+  if(!keep)try{localStorage.setItem("st-syn",m)}catch(e){}
+  if(m==="kort"){hint.hidden=true;if(v3)v3.mode="kort";showSvg(true);if(resume){resume=false;go()}barSeg();return}
+  if(!Synir.ok()){mode="kort";mark();modeBtns.forEach(b=>{b.disabled=b.dataset.m!=="kort"});showSvg(true,keep?"":"Vafrinn í þessu tæki styður ekki 3D-kortin. Hér er einfalda kortið í staðinn.");barSeg();return}
+  try{if(!v3)v3=Synir.view(stageEl0,wrap3,segs,{poi:opt.poi,poiName:opt.poiName,isPlaying:()=>playing&&!scrub,at:()=>[curI,curU],parked:()=>{if(mode==="kort")return;resume=playing;if(playing)pause()},
+     lost:()=>{if(mode==="kort")return;if(tries++<3&&wrap3.isConnected)setTimeout(()=>setMode(mode,true),300);else{pause();mode="kort";mark("");showSvg(true,"3D-kortin stöðvuðust. Hér er einfalda kortið í staðinn. Ýttu á 3D eða Skíðamaður til að reyna aftur.")}},
+     seen:()=>setMode(mode,true),tap:()=>{if(mode==="ski")play.click()}});
+   if(v3.own())v3.mode=mode;
+   else{showSvg(false);wrap3.hidden=false;wrap3.classList.add("loading");const slow=setTimeout(()=>showSvg(true,"3D-kortin eru enn að hlaðast. Hér er einfalda kortið á meðan."),15000);
+    try{await v3.attach(mode)}finally{clearTimeout(slow);wrap3.classList.remove("loading")}
+    if(!wrap3.isConnected)return;v3.mode=mode;if(mode==="kort")return;if(resume){resume=false;go()}if(playing)v3.play()}
+   showSvg(false);wrap3.hidden=false;v3.refollow();if(ch||!keep)tip();barSeg();
+   if(mode==="ski"&&!keep&&!playing)play.click()}
+  catch(e){console.error(e);if(v3){v3.dispose();v3=null}if(mode==="ski")pause();mode="kort";mark("");
+   showSvg(true,"3D-kortin náðu ekki að hlaðast ("+String((e&&e.message)||"óþekkt villa").slice(0,140)+"). Hér er einfalda kortið í staðinn. Ýttu á 3D eða Skíðamaður til að reyna aftur.")}}
+ modeBtns.forEach(b=>b.addEventListener("click",()=>{tries=0;setMode(b.dataset.m)}));
+ host.querySelectorAll(".rm-zoom button").forEach(b=>b.addEventListener("click",()=>{if(!v3)return;const z=b.dataset.z;if(z==="fit")v3.fit();else v3.zoom(z==="in"?.72:1/.72)}));
+ // ---- Spilarasláin: tímalína, ±10 s, næsti liður og hraði ----
+ const rb=q=>host.querySelector(q)||stageEl0.querySelector(q),trk=rb(".rb-trk"),rT=rb(".rb-t"),rT2=rb(".rb-t2"),rBg_=rb(".rb-bg"),rFg=rb(".rb-fg"),rDot=rb(".rb-dot"),rTip=rb(".rb-tip"),rPl=rb(".rb-play"),rSp=rb(".rb-spd");
+ const vid=()=>mode!=="kort"&&v3&&v3.own()&&v3.T()>0&&!rmEl.classList.contains("rm-var"),mm=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+ /* lengd og staða í sekúndum á 1× */
+ const len=()=>vid()?v3.T()/v3.rate():DUR/1000,at=()=>vid()?v3.time()/v3.rate():prog*DUR/1000;
+ function barSeg(){const L=len(),P=vid()?v3.parts().map(q=>[q.t0/v3.rate()/L,q.t1/v3.rate()/L,q.ai,q.walk]):segs.map((s,i)=>[cum[i]/W,cum[i+1]/W,i,0]);
+  const g=P.map(([a,b,i,w])=>{const k=w?"#8fa3b8":segs[i].t==="lift"?"#dfe7ef":RCOL[segs[i].c]||"#2f7de1";return k+" "+(a*100).toFixed(2)+"% "+(b*100).toFixed(2)+"%"}).join(",");
+  rBg_.style.background=rFg.style.background="linear-gradient(90deg,"+g+")";bar()}
+ function bar(){if(mode!=="ski"&&!stageEl0.closest(".rm-fs"))return;const L=len(),s=at(),f=Math.max(0,Math.min(1,s/L));rT.textContent=mm(s);rT2.textContent=mm(L);rFg.style.clipPath="inset(-2px "+(100-f*100).toFixed(2)+"% -2px 0)";rDot.style.left=(f*100).toFixed(2)+"%";rPl.textContent=scrub&&again?"❚❚":play.textContent;rSp.textContent="Hraði "+(SPD===.5?"½":SPD)+"×";trk.setAttribute("aria-valuenow",Math.round(f*100));trk.setAttribute("aria-valuetext",mm(s)+", "+segs[curI].n)}
+ function jump(s,smooth){s=Math.max(0,Math.min(len(),s));lunchHold=0;badge.hidden=true;speakHold=false;
+  if(vid()){const a=v3.jump(s*v3.rate(),smooth);adv=true;setProg(a.end?1:(cum[a.i]+wts[a.i]*a.u)/W+(a.u===0&&a.i?1e-7:0));adv=false}
+  else{setProg(s/len());if(v3)v3.seekTo()}
+  if(prog>=1&&!scrub)pause();else if(!playing&&play.textContent==="↻")play.textContent="▶";bar()}
+ const frac=e=>{const r=trk.getBoundingClientRect();return Math.max(0,Math.min(1,trk.closest(".rm-fs.rot")?(e.clientY-r.top)/r.height:(e.clientX-r.left)/r.width))};
+ function drag(e){const f=frac(e);jump(f*len());rTip.hidden=false;rTip.textContent=shortN(segs[curI].n);const w=rTip.offsetWidth/2,W0=trk.offsetWidth;rTip.style.left=Math.max(w-34,Math.min(W0-w+34,f*W0))+"px"}
+ trk.addEventListener("pointerdown",e=>{if(e.button)return;e.preventDefault();e.stopPropagation();try{trk.setPointerCapture(e.pointerId)}catch(_){}again=playing||prog>=1;scrub=true;pause();drag(e)});
+ trk.addEventListener("pointermove",e=>{if(scrub)drag(e)});
+ const drop=()=>{if(!scrub)return;scrub=false;rTip.hidden=true;if(guideOn)sayStep(curSeg);if(again&&prog<.999)go();again=false;bar()};trk.addEventListener("pointerup",drop);trk.addEventListener("pointercancel",drop);
+ trk.addEventListener("keydown",e=>{const k={ArrowLeft:-10,ArrowRight:10,PageDown:-60,PageUp:60}[e.key];if(k){e.preventDefault();jump(at()+k)}else if(e.key===" "||e.key==="Enter"){e.preventDefault();play.click()}});
+ rPl.addEventListener("click",()=>{play.click();bar()});
+ stageEl0.querySelectorAll(".rb-row [data-j]").forEach(b=>b.addEventListener("click",()=>jump(at()+10*b.dataset.j,true)));
+ stageEl0.querySelector(".rb-row [data-n]").addEventListener("click",()=>{const i=Math.min(segs.length-1,curI+1);if(i===curI)return jump(len());if(vid()){const q=v3.parts().find(q=>q.ai===i);jump(q.t0/v3.rate()+.02,true)}else jump((cum[i]/W+1e-6)*len())});
+ rSp.addEventListener("click",()=>{const o=[1,2,3,.5];setSpd(o[(o.indexOf(SPD)+1)%4]);bar()});
  // ---- Kortið á öllum skjánum (landscape; snúið ef síminn er uppréttur) ----
  {const stageEl=host.querySelector(".rm-stage"),fsBtn=host.querySelector(".rm-fsbtn"),vb0=svgEl.getAttribute("viewBox");let fs=null,ph=null,vb=null,inner=null,rot=false,fromHist=false;
   const setVB=()=>svgEl.setAttribute("viewBox",vb.map(v=>v.toFixed(1)).join(" "));
@@ -3303,10 +3411,10 @@ function mountRoute(host,segs,opt){
    fs.querySelector(".rm-fs-rot").addEventListener("click",()=>{fs.classList.toggle("norot");vb=null;layout()});
    try{history.pushState({rmfs:1},"")}catch(e){}
    try{if(fs.requestFullscreen&&matchMedia("(pointer:coarse)").matches)fs.requestFullscreen({navigationUI:"hide"}).then(()=>{try{screen.orientation.lock("landscape").catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}
-   if(v3)v3.refollow()}
+   if(v3)v3.refollow();tip()}
   function close(pop){if(!fs)return;const el=fs;fs=null;removeEventListener("resize",layout);if(el._mo)el._mo.disconnect();
    try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}try{screen.orientation.unlock()}catch(e){}
-   ph.parentNode.insertBefore(stageEl,ph);ph.remove();el.remove();document.documentElement.classList.remove("rm-fs-on");svgEl.setAttribute("viewBox",vb0);vb=null;
+   ph.parentNode.insertBefore(stageEl,ph);ph.remove();el.remove();document.documentElement.classList.remove("rm-fs-on");vb=null;svgEl.setAttribute("viewBox",rmEl.classList.contains("rm-var")?vbK:vbT);
    if(!pop&&history.state&&history.state.rmfs){fromHist=true;history.back()}}
   addEventListener("popstate",()=>{if(fromHist){fromHist=false;return}if(fs)close(true)});
   document.addEventListener("fullscreenchange",()=>{if(fs&&!document.fullscreenElement&&fs._wasFs)close();if(fs&&document.fullscreenElement)fs._wasFs=true});
@@ -3325,8 +3433,9 @@ function mountRoute(host,segs,opt){
   svgEl.addEventListener("click",()=>{if(!fs&&moved<8)open()});
  }
  if(reduce){play.textContent="▶";setProg(1);cabins(0)}else setProg(0);
- {let pref=null;try{pref=localStorage.getItem("st27-mode")}catch(e){}if((pref||(opt.default3d?"3d":"2d"))==="3d"&&webglOK()){
-  if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();if(host.isConnected)setMode("3d",true)}},{rootMargin:"80px"});io.observe(host)}else setMode("3d",true)}}
+ {let pref=null;try{pref=localStorage.getItem("st-syn")}catch(e){}mode=HINT[pref]!=null?pref:"3d";if(mode!=="kort"&&!Synir.ok())mode="kort";mark();
+  if(mode==="kort")showSvg(true);else{showSvg(false);wrap3.hidden=false;wrap3.classList.add("loading")}
+  if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();if(wrap3.isConnected)setMode(mode,true)}},{rootMargin:"80px"});io.observe(stageEl0)}else setMode(mode,true)}
  requestAnimationFrame(frame);
 }
 
@@ -3339,212 +3448,149 @@ function homeSteps(k){if(typeof HOMESEGS==="undefined"||!HOMESEGS||!HOMESEGS[k])
   if(/ heim| til | að | í /.test(sg.n))return["run",`Skíðaðu ${sg.n}${cc}.`];
   return["run",`Skíðaðu ${sg.n}${cc}${to?" að "+to:""}.`]})}
 
-/* ===== 3D-flug (eigin WebGL-vél, engin ytri söfn) ===== */
-var T3={grid:null};
-function webglOK(){if(T3.ok!=null)return T3.ok;try{const c=document.createElement("canvas"),g=c.getContext("webgl")||c.getContext("experimental-webgl");T3.ok=!!g;const l=g&&g.getExtension("WEBGL_lose_context");if(l)l.loseContext()}catch(e){T3.ok=false}return T3.ok}
-function terrainCtl(){
- const P=[];const add=(x,y,a)=>P.push([x,y,a]);
- /* Rendl (sunnan við þorpið) er haft lágt í þrívíddinni svo það skyggi ekki á St. Anton */
- Object.values(RN).forEach(r=>{if(r[1]<1040)add(r[0],r[1],r[2])});
- TER.pts.forEach(p=>add(p[0],p[1],p[2]));
- const line=(pts)=>{for(let i=0;i<pts.length-1;i++){const [x0,y0,a0]=pts[i],[x1,y1,a1]=pts[i+1];const n=Math.max(2,Math.round(Math.hypot(x1-x0,y1-y0)/45));for(let k=0;k<n;k++){const u=k/n;add(x0+(x1-x0)*u,y0+(y1-y0)*u,a0+(a1-a0)*u)}}add(...pts[pts.length-1])};
- TER.lines.forEach(line);
- return P;
-}
-function vnoise(x,y){const i=Math.floor(x),j=Math.floor(y),f=x-i,g=y-j;const h=(a,b)=>{let n=(a*374761393+b*668265263)|0;n=Math.imul(n^(n>>>13),1274126177);return((n^(n>>>16))&1023)/1023};
- const s=t=>t*t*(3-2*t);const a=h(i,j),b=h(i+1,j),c=h(i,j+1),d=h(i+1,j+1);return a+(b-a)*s(f)+(c-a)*s(g)+(a-b-c+d)*s(f)*s(g)}
-function terrainGrid(){if(T3.grid)return T3.grid;
- /* sama reikniregla og skýringarkortið (kort-3d.jpg) var teiknað eftir */
- const P=terrainCtl(),step=8,nx=Math.ceil(MW/step)+1,ny=Math.ceil(MH/step)+1,H=new Float32Array(nx*ny);
- for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const x=i*step,y=j*step;let ws=0,as=0,hit=null;
-  for(let q=0;q<P.length;q++){const px=P[q][0],py=P[q][1];const d2=(px-x)*(px-x)+(py-y)*(py-y);if(d2<1){hit=P[q][2];break}const w=1/Math.pow(d2,1.35);ws+=w;as+=w*P[q][2]}
-  let a=hit!=null?hit:as/ws;
-  const n=vnoise(x/38,y/38)*.6+vnoise(x/14,y/14)*.3+vnoise(x/6,y/6)*.1;a+=(n-.5)*Math.min(220,Math.max(40,(a-1200)*.12));
-  H[j*nx+i]=a}
- const blur=(src,r)=>{const t=new Float32Array(src.length),o=new Float32Array(src.length);
-  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){let s=0,c=0;for(let k=-r;k<=r;k++){const ii=i+k;if(ii<0||ii>=nx)continue;s+=src[j*nx+ii];c++}t[j*nx+i]=s/c}
-  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){let s=0,c=0;for(let k=-r;k<=r;k++){const jj=j+k;if(jj<0||jj>=ny)continue;s+=t[jj*nx+i];c++}o[j*nx+i]=s/c}return o};
- T3.grid={step,nx,ny,H:blur(H,2)};return T3.grid}
-function altAt(x,y){const g=terrainGrid();const fx=Math.max(0,Math.min(g.nx-1.001,x/g.step)),fy=Math.max(0,Math.min(g.ny-1.001,y/g.step));const i=Math.floor(fx),j=Math.floor(fy),u=fx-i,v=fy-j;
- const h=(a,b)=>g.H[b*g.nx+a];return h(i,j)*(1-u)*(1-v)+h(i+1,j)*u*(1-v)+h(i,j+1)*(1-u)*v+h(i+1,j+1)*u*v}
-var T3S=.24,T3B=900;
-function t3pos(x,y,lift){return[x-MW/2,(altAt(x,y)-T3B)*T3S+(lift||0),y-MH/2]}
-/* tiny vector/matrix helpers */
-var V={sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],add:(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],mul:(a,s)=>[a[0]*s,a[1]*s,a[2]*s],dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
- cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],len:a=>Math.hypot(a[0],a[1],a[2]),norm:a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l]},lerp:(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u]};
-function m4persp(fov,asp,n,f){const t=1/Math.tan(fov/2);return[t/asp,0,0,0,0,t,0,0,0,0,(f+n)/(n-f),-1,0,0,2*f*n/(n-f),0]}
-function m4look(e,c,up){const z=V.norm(V.sub(e,c)),x=V.norm(V.cross(up,z)),y=V.cross(z,x);return[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-V.dot(x,e),-V.dot(y,e),-V.dot(z,e),1]}
-function m4mul(a,b){const r=new Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];r[i*4+j]=s}return r}
-function m4xf(m,p){const x=p[0],y=p[1],z=p[2];const w=m[3]*x+m[7]*y+m[11]*z+m[15];return[(m[0]*x+m[4]*y+m[8]*z+m[12])/w,(m[1]*x+m[5]*y+m[9]*z+m[13])/w,(m[2]*x+m[6]*y+m[10]*z+m[14])/w,w]}
-function hex3(h){return[((h>>16)&255)/255,((h>>8)&255)/255,(h&255)/255]}
-/* geometry builders → {p:[],n:[],c:[],i:[]} */
-function gNew(){return{p:[],n:[],c:[],i:[]}}
-function gTube(g,pts,r,rad,col){const base=g.p.length/3;const N=pts.length;let prevN=null;
- for(let k=0;k<N;k++){const a=pts[Math.max(0,k-1)],b=pts[Math.min(N-1,k+1)];const t=V.norm(V.sub(b,a));let nrm=prevN?V.norm(V.sub(prevN,V.mul(t,V.dot(prevN,t)))):V.norm(V.cross(t,Math.abs(t[1])<.9?[0,1,0]:[1,0,0]));prevN=nrm;const bn=V.cross(t,nrm);
-  for(let s=0;s<rad;s++){const an=s/rad*Math.PI*2,d=V.add(V.mul(nrm,Math.cos(an)),V.mul(bn,Math.sin(an)));const q=V.add(pts[k],V.mul(d,r));g.p.push(...q);g.n.push(...d);g.c.push(...col)}}
- for(let k=0;k<N-1;k++)for(let s=0;s<rad;s++){const a=base+k*rad+s,b=base+k*rad+(s+1)%rad,c=a+rad,d=b+rad;g.i.push(a,c,b,b,c,d)}}
-function gBox(g,c,sx,sy,sz,col){const base=g.p.length/3;const F=[[[1,0,0],[0,1,0],[0,0,1]],[[-1,0,0],[0,1,0],[0,0,-1]],[[0,1,0],[0,0,1],[1,0,0]],[[0,-1,0],[0,0,-1],[1,0,0]],[[0,0,1],[1,0,0],[0,1,0]],[[0,0,-1],[-1,0,0],[0,1,0]]];
- F.forEach(([n,u,v],f)=>{const s=[sx/2,sy/2,sz/2];const ctr=[c[0]+n[0]*s[0],c[1]+n[1]*s[1],c[2]+n[2]*s[2]];const U=[u[0]*s[0],u[1]*s[1],u[2]*s[2]],W=[v[0]*s[0],v[1]*s[1],v[2]*s[2]];
-  [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([a,b])=>{g.p.push(ctr[0]+U[0]*a+W[0]*b,ctr[1]+U[1]*a+W[1]*b,ctr[2]+U[2]*a+W[2]*b);g.n.push(...n);g.c.push(...col)});const o=base+f*4;g.i.push(o,o+1,o+2,o,o+2,o+3)})}
-function gSphere(g,r,col){const base=g.p.length/3,R=14,S=10;for(let j=0;j<=S;j++){const v=j/S*Math.PI;for(let i=0;i<=R;i++){const u=i/R*Math.PI*2;const n=[Math.sin(v)*Math.cos(u),Math.cos(v),Math.sin(v)*Math.sin(u)];g.p.push(...V.mul(n,r));g.n.push(...n);g.c.push(...col)}}
- for(let j=0;j<S;j++)for(let i=0;i<R;i++){const a=base+j*(R+1)+i,b=a+R+1;g.i.push(a,b,a+1,a+1,b,b+1)}}
-function gRing(g,r0,r1,col){const base=g.p.length/3,R=32;for(let i=0;i<=R;i++){const u=i/R*Math.PI*2,c=Math.cos(u),s=Math.sin(u);g.p.push(c*r0,0,s*r0,c*r1,0,s*r1);g.n.push(0,1,0,0,1,0);g.c.push(...col,...col)}for(let i=0;i<R;i++){const a=base+i*2;g.i.push(a,a+1,a+2,a+1,a+3,a+2)}}
-function kortImg(cb){const I=T3.img;if(I&&I.complete&&I.naturalWidth){setTimeout(()=>{try{cb(I)}catch(e){}},0);return}
- if(!I){T3.cbs=[];const im=new Image();im.decoding="async";im.onload=()=>{const c=T3.cbs||[];T3.cbs=[];c.forEach(f=>{try{f(im)}catch(e){}})};im.onerror=()=>{T3.img=null};T3.img=im;im.src=KORT3D_SRC}
- T3.cbs.push(cb)}
-function gRibbon(g,p2,wd,col,lift){const base=g.p.length/3,N=p2.length,W2=wd/2,E=wd*.22,offs=[-W2,-W2+E,W2-E,W2],white=[1,1,1];
- for(let k=0;k<N;k++){const a=p2[Math.max(0,k-1)],b=p2[Math.min(N-1,k+1)];const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,px=-dy/l,py=dx/l;
-  offs.forEach((o,j)=>{g.p.push(...t3pos(p2[k][0]+px*o,p2[k][1]+py*o,lift));g.n.push(0,1,0);g.c.push(...(j===0||j===3?white:col))})}
- for(let k=0;k<N-1;k++)for(let j=0;j<3;j++){const a=base+k*4+j,b=a+1,c=a+4,d=c+1;g.i.push(a,c,b,b,c,d)}}
-function rResample(p2,st){const out=[p2[0]];for(let k=1;k<p2.length;k++){const a=p2[k-1],b=p2[k],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/st));for(let j=1;j<=n;j++){const u=j/n;out.push([a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u])}}return out}
-function create3D(stage,segs,geo,opts){
- const wrap=stage.querySelector(".rm-3d"),canvas=wrap.querySelector("canvas"),labelsEl=wrap.querySelector(".rm-3dl");
- const gl=canvas.getContext("webgl",{antialias:true,alpha:true,premultipliedAlpha:false})||canvas.getContext("experimental-webgl");if(!gl)throw new Error("síminn gaf ekki WebGL-samhengi");
- const ext=gl.getExtension("OES_element_index_uint");
- const vs=`attribute vec3 aP;attribute vec3 aN;attribute vec3 aC;attribute vec3 aT;uniform mat4 uVP;uniform vec3 uOff;uniform float uScale;varying vec3 vN;varying vec3 vC;varying vec3 vW;varying vec3 vT;
- void main(){vec3 w=aP*uScale+uOff;vW=w;vN=aN;vC=aC;vT=aT;gl_Position=uVP*vec4(w,1.0);}`;
- const fs=`#ifdef GL_FRAGMENT_PRECISION_HIGH
-precision highp float;
-#else
-precision mediump float;
-#endif
-varying vec3 vN;varying vec3 vC;varying vec3 vW;varying vec3 vT;uniform vec3 uL;uniform vec3 uCam;uniform vec3 uFog;uniform vec2 uFogR;uniform float uUnlit;uniform float uAlpha;uniform sampler2D uTex;uniform float uTexOn;
- void main(){vec3 n=normalize(vN);float d=max(dot(n,normalize(uL)),0.0);float h=.5+.5*n.y;vec3 c;
-  if(uTexOn>.5){vec3 t=texture2D(uTex,vT.xy).rgb;float l=dot(t,vec3(.3,.59,.11));t=mix(t,vec3(l),.22)*.9+.1;c=t*(.76+.36*d)*(.9+.1*h);}
-  else{vec3 lit=vC*(vec3(.5,.56,.68)*h+vec3(.3,.34,.42)*(1.0-h)+vec3(1.0,.95,.86)*d*.78);c=mix(lit,vC,uUnlit);}
-  c=mix(c,uFog,vT.z);float f=smoothstep(uFogR.x,uFogR.y,distance(vW,uCam));gl_FragColor=vec4(mix(c,uFog,f*.75),uAlpha);}`;
- function sh(t,src){const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error("shader: "+gl.getShaderInfoLog(s));return s}
- const prg=gl.createProgram();gl.attachShader(prg,sh(gl.VERTEX_SHADER,vs));gl.attachShader(prg,sh(gl.FRAGMENT_SHADER,fs));gl.bindAttribLocation(prg,0,"aP");gl.linkProgram(prg);if(!gl.getProgramParameter(prg,gl.LINK_STATUS))throw new Error("link: "+gl.getProgramInfoLog(prg));gl.useProgram(prg);
- const A={p:gl.getAttribLocation(prg,"aP"),n:gl.getAttribLocation(prg,"aN"),c:gl.getAttribLocation(prg,"aC"),t:gl.getAttribLocation(prg,"aT")};
- const U={};["uVP","uOff","uScale","uL","uCam","uFog","uFogR","uUnlit","uAlpha","uTex","uTexOn"].forEach(k=>U[k]=gl.getUniformLocation(prg,k));
- const bufs=[];
- function upload(g){const big=g.p.length/3>65535;if(big&&!ext)return null;const m={};
-  const arrs=[["p",g.p],["n",g.n],["c",g.c]];if(g.t)arrs.push(["t",g.t]);
-  arrs.forEach(([k,arr])=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);m[k]=b;bufs.push(b)});
-  const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,big?new Uint32Array(g.i):new Uint16Array(g.i),gl.STATIC_DRAW);bufs.push(ib);
-  m.i=ib;m.count=g.i.length;m.type=big?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT;return m}
- function draw(m,o){if(!m)return;o=o||{};gl.uniform3fv(U.uOff,o.off||[0,0,0]);gl.uniform1f(U.uScale,o.scale||1);gl.uniform1f(U.uUnlit,o.unlit||0);gl.uniform1f(U.uAlpha,o.alpha==null?1:o.alpha);gl.uniform1f(U.uTexOn,o.tex?1:0);
-  [["p",A.p],["n",A.n],["c",A.c]].forEach(([k,loc])=>{gl.bindBuffer(gl.ARRAY_BUFFER,m[k]);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,3,gl.FLOAT,false,0,0)});
-  if(A.t>=0){if(m.t){gl.bindBuffer(gl.ARRAY_BUFFER,m.t);gl.enableVertexAttribArray(A.t);gl.vertexAttribPointer(A.t,3,gl.FLOAT,false,0,0)}else{gl.disableVertexAttribArray(A.t);gl.vertexAttrib3f(A.t,0,0,0)}}
-  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.i);gl.drawElements(gl.TRIANGLES,o.count==null?m.count:o.count,m.type,0)}
- // landslag: brekkukortið lagt yfir hæðarlíkanið
- // jaðar utan kortsins (500 einingar) svo landið endi ekki í beinni brún; hverfur í móðu
- const gx=[],gy=[];for(let v=-500;v<0;v+=50)gx.push(v);for(let v=0;v<MW;v+=6)gx.push(v);gx.push(MW);for(let v=MW+50;v<=MW+500;v+=50)gx.push(v);
- for(let v=-500;v<0;v+=50)gy.push(v);for(let v=0;v<MH;v+=6)gy.push(v);gy.push(MH);for(let v=MH+50;v<=MH+500;v+=50)gy.push(v);
- const nx=gx.length,ny=gy.length,T=gNew();T.t=[];const PP=[];
- for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const x=gx[i],y=gy[j];const p=t3pos(x,y);T.p.push(...p);PP.push(p);
-  const o=Math.max(0,-x,x-MW,-y,y-MH),hz=Math.min(1,o/36);const mx=Math.max(0,Math.min(MW,x)),my=Math.max(0,Math.min(MH,y));T.t.push(mx/MW,my/MH,hz*.97)}
- const P_=(i,j)=>PP[Math.max(0,Math.min(ny-1,j))*nx+Math.max(0,Math.min(nx-1,i))];
- for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const n=V.norm(V.cross(V.sub(P_(i,j+1),P_(i,j-1)),V.sub(P_(i+1,j),P_(i-1,j))));T.n.push(...n);
-  const x=gx[i],y=gy[j],a=PP[j*nx+i][1]/T3S+T3B;let c=[.95,.97,.99];const forest=a<1800&&vnoise(x/9,y/9)>.38-(1800-a)/900;
-  if(forest){const t=Math.min(1,(1800-a)/300);c=[.95-.6*t,.97-.52*t,.99-.6*t]}
-  if(n[1]<.72&&!forest){const t=Math.min(1,(.72-n[1])/.25)*.7;c=[c[0]*(1-t)+.5*t,c[1]*(1-t)+.55*t,c[2]*(1-t)+.62*t]}
-  T.c.push(...c)}
- for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const a=j*nx+i,b=a+1,c=a+nx,d=c+1;T.i.push(a,c,b,b,c,d)}
- const mTerrain=upload(T);
- let tex=null;
- kortImg(im=>{if(!alive)return;let src=im;const mx=gl.getParameter(gl.MAX_TEXTURE_SIZE)||2048;
-  if(mx<im.naturalWidth){const c=document.createElement("canvas");c.width=Math.min(2048,mx);c.height=Math.round(c.width*MH/MW);c.getContext("2d").drawImage(im,0,0,c.width,c.height);src=c}
-  const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
-  const put=x=>{try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,x);return gl.getError()!==gl.OUT_OF_MEMORY}catch(e){return false}};
-  if(!put(src)){const c=document.createElement("canvas");c.width=1024;c.height=1024;c.getContext("2d").drawImage(im,0,0,1024,1024);src=c;if(!put(src)){gl.deleteTexture(tx);return}}
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-  const pot=(src.width&(src.width-1))===0&&(src.height&(src.height-1))===0;
-  if(pot){gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)}else gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
-  const af=gl.getExtension("EXT_texture_filter_anisotropic")||gl.getExtension("WEBKIT_EXT_texture_filter_anisotropic");if(af)gl.texParameterf(gl.TEXTURE_2D,af.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(af.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
-  tex=tx;wrap.classList.add("tex")});
- // leiðin: brekkur sem borðar á landinu (hvítir kantar), lyftur sem kaplar með möstrum
- const PC3={b:0x2f7de1,r:0xe0393e,k:0x1b1f24,g:0x2aa45c,s:0xf08a24,x:0x7b2cbf};const R=gNew(),RB=gNew();const all=[],lifts=[];
- segs.forEach((s,i)=>{const p2=geo[i].p;let pts;
-  if(s.t==="lift"){const a=t3pos(...p2[0]),b=t3pos(...p2[p2.length-1]);const ha=a[1]+16,hb=b[1]+16;pts=p2.map((q,k)=>{const u=k/(p2.length-1);const x=a[0]+(b[0]-a[0])*u,z=a[2]+(b[2]-a[2])*u;const gy=t3pos(x+MW/2,z+MH/2)[1];return[x,Math.max(ha+(hb-ha)*u-Math.sin(u*Math.PI)*6,gy+12),z]});
-   gTube(R,pts,1.4,5,hex3(0x12263a));
-   const L=V.len(V.sub(pts[pts.length-1],pts[0])),n=Math.max(2,Math.round(L/70));
-   for(let k=0;k<=n;k++){const q=pts[Math.round(k/n*(pts.length-1))];const gy=t3pos(q[0]+MW/2,q[2]+MH/2)[1];const h=Math.max(4,q[1]-gy);gBox(R,[q[0],gy+h/2,q[2]],1.8,h,1.8,hex3(0x31475c))}
-   lifts.push(pts)}
-  else{const q2=rResample(p2,3);gRibbon(RB,q2,10,hex3(PC3[s.c]||0x2f7de1),1.6);pts=q2.map(q=>t3pos(q[0],q[1],2.4))}
-  all.push(pts)});
- const vt=t3pos(RN[HOTELK][0],RN[HOTELK][1]);gBox(R,[vt[0],vt[1]+9,vt[2]],7,18,7,hex3(0xff5a36));gBox(R,[vt[0],vt[1]+20,vt[2]],10,4,10,hex3(0xffffff));
- const mRoute=upload(R),mRib=upload(RB);
- const flat=all.flat().map(p=>[p[0],p[1]+.6,p[2]]),TR=gNew();gTube(TR,flat,1.5,5,hex3(0xffd34d));const mTrail=upload(TR);
- const cum=[0];for(let k=1;k<flat.length;k++)cum.push(cum[k-1]+V.len(V.sub(flat[k],flat[k-1])));
- const MB=gNew();gSphere(MB,4.6,hex3(0xff5a36));const mBall=upload(MB);
- const HR=gNew();gRing(HR,6.5,9.5,hex3(0xff5a36));const mHalo=upload(HR);
- const CB=gNew();gBox(CB,[0,0,0],4.6,4,4.6,hex3(0xffc531));const mCab=upload(CB);const CB2=gNew();gBox(CB2,[0,0,0],4.6,4,4.6,hex3(0xff5a36));const mCab2=upload(CB2);
- // merkingar (raðað eftir mikilvægi, þær sem skarast faldar)
- const used=[...new Set(segs.flatMap(s=>[s.f,s.to]))].filter(k=>RN[k][3]);
- labelsEl.innerHTML=used.map(k=>`<span data-k="${k}"${k===HOTELK?' class="home"':""}>${esc(RN[k][3])}<small>${RN[k][2]} m</small></span>`).join("");
- const first=segs[0].f,lastK=segs[segs.length-1].to;
- const lab=[...labelsEl.children].map(el=>{const k=el.dataset.k;return{el,v:t3pos(RN[k][0],RN[k][1],12),pri:k===HOTELK||k===first||k===lastK?1:2}});
- const CN=CNAME;
- const segLab=segs.map((sg,i)=>{const pts=all[i],m=pts[Math.floor(pts.length/2)];const el=document.createElement("span");el.className="sl "+(sg.t==="lift"?"lift":"run c-"+(sg.c||"b"));
-  el.innerHTML=sg.t==="lift"?`<i></i>${esc(shortN(sg.n))}`:`<i></i>${esc(shortN(sg.n))}${sg.laps>1?` <em>${sg.laps}×</em>`:""}`;el.title=sg.t==="lift"?"Lyfta":(CN[sg.c]||"");labelsEl.appendChild(el);return{el,v:[m[0],m[1]+(sg.t==="lift"?8:10),m[2]],lift:sg.t==="lift"}});
- // myndavél: alltaf horft „framan á“ kortið eins og á brekkukortinu
- const narrowV=Math.min(wrap.clientWidth||9999,window.innerWidth||9999)<560;let yaw=.3,pitch=narrowV?.8:.74,dist=narrowV?880:800,follow=true,drag=null,tgt=null,cpos=null,yt=0;
- const YAW=1.05,clampYaw=v=>Math.max(-YAW,Math.min(YAW,v)),clampD=v=>Math.max(150,Math.min(1150,v));
- const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
- const ptrs=new Map();let pinch=null;
- canvas.addEventListener("pointerdown",e=>{ptrs.set(e.pointerId,[e.clientX,e.clientY]);follow=false;try{canvas.setPointerCapture(e.pointerId)}catch(_){}
-  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),dist};drag=null}else drag={x:e.clientX,y:e.clientY,yaw,pitch}});
- canvas.addEventListener("pointermove",e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,[e.clientX,e.clientY]);
-  if(pinch&&ptrs.size>=2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d>10)dist=clampD(pinch.dist*pinch.d/d);return}
-  if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(wrap.closest(".rm-fs.rot")){const t=dx;dx=dy;dy=-t}yaw=clampYaw(drag.yaw-dx*.006);pitch=Math.max(.3,Math.min(1.3,drag.pitch+dy*.004))});
- const up=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(!ptrs.size)drag=null;else if(ptrs.size===1){const [p]=[...ptrs.values()];drag={x:p[0],y:p[1],yaw,pitch}}};
- canvas.addEventListener("pointerup",up);canvas.addEventListener("pointercancel",up);
- canvas.addEventListener("wheel",e=>{e.preventDefault();dist=clampD(dist*(1+Math.sign(e.deltaY)*.1))},{passive:false});
- wrap.querySelectorAll(".rm-zoom button").forEach(b=>b.addEventListener("click",()=>{const z=b.dataset.z;if(z==="in")dist=clampD(dist*.78);else if(z==="out")dist=clampD(dist*1.28);else{follow=true;dist=narrowV?880:800;pitch=narrowV?.8:.74;yaw=.3;yt=0}}));
- let si=0,su=0,alive=true,last=performance.now();
- const segLen=all.map(pts=>{let L=0;for(let k=1;k<pts.length;k++)L+=V.len(V.sub(pts[k],pts[k-1]));return L});
- function at(i,u){const pts=all[i],f=u*(pts.length-1),k=Math.min(pts.length-2,Math.floor(f));return V.lerp(pts[k],pts[k+1],f-k)}
- function doneIndexCount(){let L=0;for(let j=0;j<si;j++)L+=segLen[j];L+=segLen[si]*su;let k=0;while(k<cum.length-1&&cum[k+1]<L)k++;return k*5*6}
- const FOG=[.83,.91,.97];
- function size(el){const on=el.classList.contains("on")?1:0;if(!el["_w"+on]){el["_w"+on]=el.offsetWidth;el["_h"+on]=el.offsetHeight}return[el["_w"+on],el["_h"+on]]}
- function frame(ts){if(!alive)return;if(!stage.isConnected){dispose();return}
-  const dt=Math.min(80,ts-last);last=ts;
-  if(!wrap.hidden){
-   const W=wrap.clientWidth||600,H=wrap.clientHeight||400,dpr=Math.min(2,window.devicePixelRatio||1);
-   if(canvas.width!==Math.round(W*dpr)||canvas.height!==Math.round(H*dpr)){canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr)}
-   gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
-   const mp=at(si,su);
-   if(follow&&!reduce&&opts.isPlaying()){yt+=dt*.00012;yaw=.3+Math.sin(yt)*.4}
-   tgt=tgt?V.lerp(tgt,mp,.07):mp;
-   const want=[tgt[0]+Math.sin(yaw)*Math.cos(pitch)*dist,tgt[1]+Math.sin(pitch)*dist,tgt[2]+Math.cos(yaw)*Math.cos(pitch)*dist];
-   cpos=cpos?V.lerp(cpos,want,.09):want;
-   const VP=m4mul(m4persp(.75,W/H,3,5000),m4look(cpos,tgt,[0,1,0]));
-   gl.uniformMatrix4fv(U.uVP,false,new Float32Array(VP));gl.uniform3fv(U.uL,[-.55,.7,.45]);gl.uniform3fv(U.uCam,cpos);gl.uniform3fv(U.uFog,FOG);gl.uniform2fv(U.uFogR,[dist*1.3,dist*1.3+1800]);
-   gl.disable(gl.BLEND);
-   if(tex){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);gl.uniform1i(U.uTex,0)}
-   draw(mTerrain,{tex:!!tex});
-   gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(-2,-8);draw(mRib,{unlit:.55});gl.disable(gl.POLYGON_OFFSET_FILL);
-   draw(mRoute);draw(mTrail,{unlit:.6,count:doneIndexCount()});
-   lifts.forEach((pts,li)=>{for(let c=0;c<3;c++){const u=((ts/14000)+c/3+li*.17)%1,f=u*(pts.length-1),k=Math.min(pts.length-2,Math.floor(f));const q=V.lerp(pts[k],pts[k+1],f-k);draw(c%2?mCab2:mCab,{off:[q[0],q[1]-4.5,q[2]]})}});
-   const ks=Math.max(1,dist/480);draw(mBall,{off:mp,unlit:.5,scale:ks});
-   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
-   draw(mHalo,{off:[mp[0],mp[1]-2,mp[2]],scale:ks*(1+.3*Math.sin(ts/260)),unlit:1,alpha:.45});gl.depthMask(true);
-   const cand=[];
-   segLab.forEach((o,j)=>{const q=m4xf(VP,o.v);const ok=(!o.lift||j===si)&&q[3]>0&&q[0]>-1.1&&q[0]<1.1&&q[1]>-1.1&&q[1]<1.1;o.el.classList.toggle("on",j===si);o.el.classList.toggle("past",j<si);
-    if(!ok){o.el.style.display="none";return}if(j===si){const m=m4xf(VP,[mp[0],mp[1]+6,mp[2]]);cand.push({el:o.el,x:(m[0]+1)/2*W,y:(1-m[1])/2*H-14,pri:0,oy:-1});return}cand.push({el:o.el,x:(q[0]+1)/2*W,y:(1-q[1])/2*H,pri:3,oy:-.5})});
-   lab.forEach(o=>{const q=m4xf(VP,o.v);if(!(q[3]>0&&q[0]>-1.1&&q[0]<1.1&&q[1]>-1.1&&q[1]<1.1)){o.el.style.display="none";return}cand.push({el:o.el,x:(q[0]+1)/2*W,y:(1-q[1])/2*H,pri:o.pri,oy:-1.2})});
-   cand.sort((a,b)=>a.pri-b.pri);const placed=[];
-   cand.forEach(c=>{c.el.style.display="";const [w,h]=size(c.el);const l=c.x-w/2,t=c.y+c.oy*h;
-    const hit=c.pri>0&&placed.some(r=>l<r[2]+3&&l+w>r[0]-3&&t<r[3]+3&&t+h>r[1]-3);
-    if(hit){c.el.style.display="none";return}placed.push([l,t,l+w,t+h]);c.el.style.transform=`translate(${l.toFixed(0)}px,${t.toFixed(0)}px)`});
-  }
-  requestAnimationFrame(frame)}
- requestAnimationFrame(frame);
- function dispose(){alive=false;bufs.forEach(b=>gl.deleteBuffer(b));if(tex)gl.deleteTexture(tex);gl.deleteProgram(prg);const l=gl.getExtension("WEBGL_lose_context");if(l)l.loseContext()}
- return{set(i,u){si=i;su=u},refollow(){follow=true},dispose};
-}
-/* ===== Lyftustaða + tillaga morgundagsins ===== */
+/* ===== Kort, 3D og Skíðamaður: raunverulegt landslag í einni sameiginlegri vél =====
+   Landslag og húsahæðir: © BEV (ALS DTM/DSM, CC BY 4.0). Brekkur, lyftur og hús: © OpenStreetMap contributors.
+   Vélin, gögnin og myndirnar (kort-*-1.*) eru sótt þegar fyrsta kortið birtist á skjánum. */
+var Synir=(function(){"use strict";
+const SRC={vel:"kort-vel-a1.js",gogn:"kort-gogn-a1.js",haed:"kort-haed-a1.png",fjaer:"kort-fjaer-a1.png",snjor:"kort-snjor-a1.webp"};
+let P=null,F=null,own=null,cv=null,ov=null,c=null,CSS=[],ql=1,raf=0,okGL=null;
+const clamp=(v,a,b)=>v<a?a:v>b?b:v,$n=v=>v.toFixed(0).replace(/(\d)(\d{3})$/,"$1.$2");
+function ok(){if(okGL!=null)return okGL;try{const q=document.createElement("canvas"),g=q.getContext("webgl2");okGL=!!g;const l=g&&g.getExtension("WEBGL_lose_context");if(l)l.loseContext()}catch(e){okGL=false}return okGL}
+function script(u){return new Promise((y,n)=>{const s=document.createElement("script");s.src=u;s.onload=()=>y();s.onerror=()=>{s.remove();n(new Error("náði ekki í "+u))};document.head.appendChild(s)})}
+function load(){return P||(P=(async()=>{await Promise.all([self.KORT?0:script(SRC.gogn),self.Fjoll?0:script(SRC.vel)]);if(!self.KORT||!self.Fjoll)throw new Error("kortagögnin vantar");
+  const a=document.createElement("canvas"),b=document.createElement("canvas");b.className="rm-ov";const f=await self.Fjoll.create(a,b,"",{files:[SRC.haed,SRC.fjaer,SRC.snjor]});
+  cv=a;ov=b;F=f;c=f.ctx;CSS=f.COL.map(q=>"rgb("+q.join()+")");ql=Math.min(devicePixelRatio||1,1.75);
+  a.addEventListener("webglcontextlost",e=>{e.preventDefault();if(cv!==a)return;const o=own;own=null;P=F=null;a.remove();b.remove();if(o)o.lost()});return f})().catch(e=>{P=null;throw e}))}
+const PV=[["St. Anton",5450,-5900],["Nasserein",6250,-5150],["St. Christoph",1500,-6060],["Stuben",-2700,-4800],["Zürs",-2330,-1330],["Lech",-3850,2780],["Oberlech",-4380,3900],["Zug",-6350,1650],["Warth",-1150,8650],["Schröcken",-7700,8350]];
+const FAR=[];
+const PK={"Valluga":4,"Schindlerspitze":3,"Trittkopf":3,"Roggspitze":3,"Weißschrofenspitze":3,"Rüfispitze Hauptgipfel":3,"Omeshorn":4,"Hasenfluh":3,"Mohnenfluh":4,"Braunarlspitze":3,"Karhorn":4,"Wartherhorn":2,"Biberkopf":4,"Widderstein":4,"Großer Widderstein":4,"Kaltenberg":3,"Vordere Rendlspitze":3,"Kapall":1,"Rüfikopf":2,"Kriegerhorn":2,"Zuger Hochlicht":3,"Flexenspitze":2,"Untere Wildgrubenspitze":3,"Stanskogel":3,"Hochkarspitze":2,"Peischlkopf":2,"Galzig":2,"Saloberkopf":1,"Knoppenjochspitze":2,"Juppenspitze":2,"Hohes Licht":3};
+const dec=a=>{const o=[];let x=0,y=0;for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];o.push([x,y])}return o};
+/* liðir leiðarinnar -> raunverulegar línur. ai = númer liðarins í appinu */
+function build(segs,poi){const K=self.KORT,out=[],nm=n=>String(n).replace(/\s*\([^)]*\)/g,"");
+ segs.forEach((s,i)=>{const g=segG(s),pv=segs[i-1],nx=segs[i+1],raw=K.seg[g];if(!raw)throw new Error("brekku eða lyftu vantar: "+g);
+  if(s.c==="w"){const bus=/rút|bus|navette/i.test(s.n);out.push({walk:true,gang:true,bus,name:bus?"Skíðarúta":s.to==="CHA"?"Gangur að skálanum":"Gangur",c:4,p:dec(raw),ai:i});return}
+  if(s.t==="lift")out.push({lift:1,ty:raw[0],c:4,name:nm(s.n),p:dec(raw.slice(1)),ai:i});
+  else out.push({name:nm(s.n),c:{g:0,b:1,r:2,k:3,s:5,x:5}[s.c]||0,sk:s.c==="s"||s.c==="x",laps:s.laps,p:dec(pv&&K.var[g+"@"+segG(pv)]||raw),ai:i})});
+ {const T=K.tng||{},r=p=>Math.round(p[0])+","+Math.round(p[1]);for(let i=out.length-1;i>0;i--){const a=out[i-1].p,b=out[i].p,t=T[r(a[a.length-1])+">"+r(b[0])];if(t)out.splice(i,0,{walk:true,name:"",c:4,p:dec(t),ai:out[i].ai})}}
+ /* síðasti spölurinn að veitingastaðnum sjálfum */
+ const q=poi&&K.poi&&K.poi[poi];if(q&&out.length){const L=out[out.length-1].p,e=L[L.length-1],P=dec(q[2]);let m=0;P.forEach((p,i)=>{if(Math.hypot(p[0]-e[0],p[1]-e[1])<Math.hypot(P[m][0]-e[0],P[m][1]-e[1]))m=i});const T=[e,...P.slice(Math.min(m+(Math.hypot(P[m][0]-e[0],P[m][1]-e[1])<12?1:0),P.length-1))];let l=0;T.forEach((p,i)=>{if(i)l+=Math.hypot(p[0]-T[i-1][0],p[1]-T[i-1][1])});if(l>7)out.push({walk:true,post:1,name:"",c:4,p:T,ai:segs.length-1})}
+ return out}
+/* --- ein sýn á hvern spilara; aðeins ein þeirra á vélina í einu --- */
+function view(stage,box,segs,hk){
+ let R=null,mode="3d",t=0,TL=null,TT=0,st="follow",vis=true,dirty=true,top=52,bot=48,dead=false;
+ const orb={x:0,y:0,z:2400,d:9000,yaw:0,pit:.5};let A=null;
+ const poster=document.createElement("canvas");poster.className="rm-poster";box.insertBefore(poster,box.firstChild);
+ const me={own:()=>own===me,get mode(){return mode},get route(){return R}};
+ function fitP(P,m){let a=1e9,b=-1e9,d=1e9,e=-1e9,z=0;for(const p of P){a=Math.min(a,p[0]);b=Math.max(b,p[0]);d=Math.min(d,p[1]);e=Math.max(e,p[1]);z+=p[2]/P.length}
+  const W=F.W||1,H=F.H||1,v=clamp((H-top-bot)/H,.35,1),off=(bot-top)/2/H,w=b-a,h=e-d,asp=W/(H*v),o={x:(a+b)/2,y:(d+e)/2,z};o.h=Math.max(h*1.22,w*1.3/asp,m||900)/v;o.d=(Math.max(w*1.02/Math.min(asp,1.4),h*.95)+(m?m*.9:1200))/Math.pow(v,.8);o.offh=off;return o}
+ /* --- eltimyndavél: fyrir aftan staðinn okkar, horfir í ferðastefnuna. Öll leiðin er reiknuð og jöfnuð fyrirfram svo myndin sé stöðug --- */
+ let C3=null;
+ function blur(a,r){r=Math.max(1,Math.round(r));for(let k=0;k<3;k++){const n=a.length,p=new Float64Array(n+1),o=new Float64Array(n);for(let i=0;i<n;i++)p[i+1]=p[i]+a[i];for(let i=0;i<n;i++){const w=Math.min(r,i,n-1-i);o[i]=(p[i+w+1]-p[i-w])/(2*w+1)}a=o}return a}
+ /* stutt stopp við lyftuhúsið áður en lagt er af stað: tími í lið -> staða á línunni (og til baka) */
+ const DV=2.3,SM=.008,wf=(q,u)=>{if(!q.dv)return u;const k=q.dv;return u<k?SM*u/k:SM+(1-SM)*Math.pow((u-k)/(1-k),1.3)},wb=(q,u)=>{if(!q.dv)return u;const k=q.dv;return u<SM?k*u/SM:k+(1-k)*Math.pow((u-SM)/(1-SM),1/1.3)};
+ function chase(){const S=F.route.S,DT=.1,tl=[];let a=1.4; /* stutt bið við upphafspunktinn */ for(const q of S){const d=q.post?clamp(q.len/45,2,5):q.gang?clamp(q.len/(q.bus?170:60),2.5,8):q.walk?Math.max(.8,q.len/110):q.lift?clamp(q.len/250,3.5,10)+DV:Math.max(2.2,q.len/125);tl.push({ai:q.ai,walk:!!q.walk&&!q.gang,post:!!q.post,dv:q.lift?DV/d:0,t0:a,t1:a+=d})}
+  const home=!!F.route.fin,stad=!home&&!!(hk.poi&&F.K.poi&&F.K.poi[hk.poi]),T=a+(home?6:stad?6.5:2),n=Math.ceil(T/DT)+2,X=new Float64Array(n),Y=new Float64Array(n),Z=new Float64Array(n),U=new Float64Array(n),V=new Float64Array(n),D=new Float64Array(n),B=new Float64Array(n);let k=0;
+  for(let m=0;m<n;m++){const t=Math.min(T,m*DT);while(k<S.length-1&&t>tl[k].t1)k++;const q=S[k],e=t>a,p=F.at3(q,wf(tl[k],clamp((t-tl[k].t0)/(tl[k].t1-tl[k].t0),0,1))*q.len);X[m]=p[0];Y[m]=p[1];Z[m]=p[2];const nx=S[k+1],stq=!e&&(q.lift&&t-tl[k].t0<DV+.5||nx&&nx.lift&&tl[k].t1-t<1.5),top_=!e&&q.lift&&tl[k].t1-t<1.3;/* nær við lyftustöðvar og veitingastaðinn sjálfan */D[m]=e&&home?300:stad&&(e||q.post)?150:stad&&k>=S.length-2&&a-t<1.6?420:stq?120:top_?420:q.lift?1150:q.walk?800:1000;B[m]=e&&home?.2:stad&&(e||q.post)?.3:stq?.27:q.lift?.36:.39}
+  for(let m=0;m<n;m++){const i=Math.max(0,m-6),j=Math.min(n-1,m+52),dx=X[j]-X[i],dy=Y[j]-Y[i],l=Math.hypot(dx,dy);U[m]=l>1?dx/l:0;V[m]=l>1?dy/l:0}
+  /* stefna: jöfnuð sem vigur, svo snúningshraði takmarkaður fram og aftur í tíma */
+  const u=blur(U,12),v=blur(V,12),A=new Float64Array(n);let last=null;for(let m=0;m<n;m++){const t=m*DT;let h=Math.hypot(u[m],v[m])>.12?Math.atan2(v[m],u[m]):last;if(home&&t>a-1.5)h=F.K.vant[2];if(h==null)h=Math.atan2(V[0],U[0]);if(last!=null){while(h-last>Math.PI)h-=2*Math.PI;while(h-last<-Math.PI)h+=2*Math.PI}A[m]=last=h}
+  const f=Float64Array.from(A),g=Float64Array.from(A),lim=.052;for(let i=1;i<n;i++)f[i]=f[i-1]+clamp(A[i]-f[i-1],-lim,lim);for(let i=n-2;i>=0;i--)g[i]=g[i+1]+clamp(A[i]-g[i+1],-lim,lim);
+  const H=blur(f.map((q,i)=>(q+g[i])/2),7),x=blur(X,3),y=blur(Y,3),z=blur(Z,4),d=blur(D.map(Math.log),13).map(Math.exp),P=new Float64Array(n);
+  /* halli: nógu hátt til að fjallið fyrir aftan skyggi aldrei á */
+  for(let m=0;m<n;m++){const cx=Math.cos(H[m]),cy=Math.sin(H[m]);let need=B[m];for(const s of[.06,.12,.2,.3,.42,.56,.72,.88,1,1.1]){const L=d[m]*s,h=F.ht(x[m]-cx*L,y[m]-cy*L)+(s<.15?8:s<.5?25:60)*Math.min(1,d[m]/620);need=Math.max(need,Math.atan2(h-z[m],L)+.04)}P[m]=Math.min(1.2,need)}
+  const Q=new Float64Array(n);for(let m=0;m<n;m++){let b=0;for(let i=Math.max(0,m-9);i<=Math.min(n-1,m+9);i++)b=Math.max(b,P[i]);Q[m]=b}
+  return{tl,T,n,DT,x,y,z,H,d,P:blur(Q,7)}}
+ const off={yaw:0,pit:0,z:1};let from=null,fk=0;
+ function goal(){if(st==="all"){A=A||fitP([].concat(...F.route.S.map(q=>q.p3)));return{x:A.x,y:A.y+A.offh*A.d*.95,z:A.z,d:A.d,yaw:0,pit:.5}}
+  const r=C3,q=clamp(tC()/r.DT,0,r.n-1.001),i=q|0,f=q-i,g=k=>k[i]*(1-f)+k[i+1]*f,h=g(r.H),D=g(r.d)*(F.W<F.H*1.15?1.12:1),cx=Math.cos(h),cy=Math.sin(h),d=clamp(D*off.z,120,9000),l=d*.17;
+  return{x:g(r.x)+cx*l,y:g(r.y)+cy*l,z:g(r.z),d,yaw:Math.atan2(-cx,-cy)+off.yaw,pit:clamp(g(r.P)+off.pit,.06,1.5)}}
+ function ease(dt,snap){if(st==="free")return;const g=goal();if(snap)from=null;
+  if(from){fk=Math.min(1,fk+dt/1.3);const w=fk*fk*(3-2*fk),L=(a,b)=>a+(b-a)*w;let y0=from.yaw;while(y0-g.yaw>Math.PI)y0-=2*Math.PI;while(y0-g.yaw<-Math.PI)y0+=2*Math.PI;orb.x=L(from.x,g.x);orb.y=L(from.y,g.y);orb.z=L(from.z,g.z);orb.d=Math.exp(L(Math.log(from.d),Math.log(g.d)));orb.yaw=L(y0,g.yaw);orb.pit=L(from.pit,g.pit);dirty=true;if(fk>=1)from=null}
+  else Object.assign(orb,g)}
+ const glide=()=>{from={...orb};fk=0;dirty=true};
+ function cam(){if(mode==="ski"){const k=F.skier(t);me.sk=k;return{e:k.e,f:k.f,roll:0,fov:F.W<F.H?1.22:.98,near:.6,pov:true,nd:k.nd,lf:k.q.lift&&k.q.ty!==3&&k.s>14&&k.q.len-k.s>16?1+(k.q.ty||0):0}}
+  const cp=Math.cos(orb.pit),f=[-Math.sin(orb.yaw)*cp,-Math.cos(orb.yaw)*cp,-Math.sin(orb.pit)],e=[orb.x-f[0]*orb.d,orb.y-f[1]*orb.d,orb.z-f[2]*orb.d];e[2]=Math.max(e[2],F.ht(e[0],e[1])+60);const w=F.where(t);return{e,f,fov:.72,near:12,dist:orb.d,cur:F.route.S.indexOf(w.q),fr:w.s/w.q.len}}
+ /* --- merkimiðar --- */
+ const used=[];function free(x,y,w,h){for(const u of used)if(x<u[0]+u[2]&&x+w>u[0]&&y<u[1]+u[3]&&y+h>u[1])return false;return x>3&&y>3&&x+w<F.W-3&&y+h<F.H-3}
+ function rr(x,y,w,h,r){c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h)}
+ const font=(s,w)=>c.font=(w||650)+" "+s+"px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
+ function text(s,x,y,sz,col,halo,w){font(sz,w);c.lineJoin="round";c.lineWidth=sz*.28;c.strokeStyle=halo;c.strokeText(s,x,y);c.fillStyle=col;c.fillText(s,x,y)}
+ function lab(p,s,o){const q=F.proj(p);if(!q||q[0]<0||q[1]<0||q[0]>F.W||q[1]>F.H)return false;if(!o.nohide&&mode!=="kort"&&F.hidden(p))return false;font(o.sz,o.w);const w=c.measureText(s).width,h=o.sz*1.25;
+  for(const a of[[-w/2,-h-7],[9,-h/2],[-w-9,-h/2],[-w/2,8],...(o.dot&&o.pill?[[-w/2,-h-24],[-w/2,-h-38],[22,-h/2],[-w-22,-h/2],[-w/2,24]]:[])]){const x=q[0]+a[0],y=q[1]+a[1];if(!free(x-3,y-2,w+6,h+4))continue;used.push([x-5,y-3,w+10,h+6]);
+   if(o.pill){c.fillStyle=o.pill;rr(x-7,y-3,w+14,h+5,8);c.fill();if(o.ring){c.strokeStyle=o.ring;c.lineWidth=1.5;c.stroke()}c.fillStyle=o.col;font(o.sz,o.w);c.fillText(s,x,y+o.sz)}else text(s,x,y+o.sz,o.sz,o.col,o.halo,o.w);
+   if(o.dot){c.fillStyle=o.dot;c.beginPath();if(o.tri){c.moveTo(q[0],q[1]-5);c.lineTo(q[0]+5,q[1]+4);c.lineTo(q[0]-5,q[1]+4);c.closePath()}else c.arc(q[0],q[1],3.4,0,7);c.fill();c.strokeStyle="#fff";c.lineWidth=1.2;c.stroke()}return true}return false}
+ function marker(){const w=F.where(t),q=F.proj([w.p[0],w.p[1],w.p[2]+(w.q.lift?0:3)]);if(!q)return;c.beginPath();c.arc(q[0],q[1],15,0,7);c.fillStyle="rgba(255,90,54,.28)";c.fill();c.beginPath();c.arc(q[0],q[1],8.5,0,7);c.fillStyle="#ff5a36";c.fill();c.lineWidth=3;c.strokeStyle="#fff";c.stroke();used.push([q[0]-14,q[1]-14,28,28])}
+ function overlay(){c.setTransform(F.DPR,0,0,F.DPR,0,0);c.clearRect(0,0,F.W,F.H);used.length=0;if(mode==="ski")return hud();const RT=F.route,k3=mode!=="kort",sm=F.W<420,z=sm?.9:1;
+  used.push([0,0,F.W,top],[0,F.H-bot,F.W,bot]);if(bot>60)used.push([0,F.H-146,128,50]);
+  const w0=F.where(t),cur=w0.q,seen=new Set,nmL=(q,on)=>{/* nafnið við lyftuhúsið sjálft áður en lagt er af stað */for(const f of q.lift&&k3&&(!on||w0.s<q.len*SM*1.6)?[0,.5,.35,.65,.22,.8]:[.5,.35,.65,.22,.8]){const p=F.at3(q,q.len*f);if(lab([p[0],p[1],p[2]+(q.lift?f?0:on?17:5:4)],q.name+(q.laps>1?" "+q.laps+"×":""),{sz:(on?14.5:13)*z,w:700,col:"#fff",pill:on?"#ff5a36":q.lift?"#26303f":CSS[q.c],ring:q.lift&&!on?"#ffcd28":"#fff",nohide:on||q.lift}))return true}return false};
+  /* hvar við erum, svo hótelið, svo aðrir liðir leiðarinnar */
+  if((!cur.walk||cur.gang)&&!/tengileið/.test(cur.name)){marker();nmL(cur,true);seen.add(cur.name)}else marker();
+  if(hk.poi&&F.K.poi&&F.K.poi[hk.poi]){const p=F.K.poi[hk.poi];lab([p[0],p[1],F.ht(p[0],p[1])+15],hk.poiName||"Staðurinn",{sz:14*z,w:750,col:"#fff",pill:"#0b7a5c",ring:"#fff",nohide:true,dot:"#0b7a5c"})}
+  if(F.hotel)lab(F.hotel,"Chalet Arlbergblick",{sz:13*z,w:750,col:"#fff",pill:"#b3286a",ring:"#fff",nohide:true,dot:"#b3286a"});
+  const chs=st==="follow";let cnt=0;for(const q of chs?RT.S.slice(RT.S.indexOf(cur)+1):RT.S){if(q.walk||/tengileið/.test(q.name)||seen.has(q.name))continue;if(nmL(q,false))seen.add(q.name);if(chs&&++cnt>=2)break}
+  /* nöfn á lyftuhúsum í nánd, í lit skiltanna */
+  if(k3&&orb.d<(chs?1500:2600)){const m=chs?w0.p:[orb.x,orb.y],L=[],ci=RT.S.indexOf(cur),NB=RT.S.filter((q,i)=>q.lift&&(!chs||i>=ci&&i<ci+4)).map(q=>q.p3[0]);F.LIFT.forEach((l,i)=>{if(!l.name||l.ty===3||l.ty===5||l.len<150)return;const p=l.p[0],d=Math.hypot(p[0]-m[0],p[1]-m[1]);if(d<(chs?430:900))L.push([d,l,i])});L.sort((a,b)=>a[0]-b[0]);let n=0;for(const[,l,i]of L){const nm=l.name,k=nm;const p=l.p[0];if([...seen].some(s=>s.includes(k))||NB.some(b=>Math.hypot(b[0]-p[0],b[1]-p[1])<60))continue;if(lab([p[0],p[1],p[2]+5],nm,{sz:11.5*z,w:700,col:"#fff",pill:"#18324f",ring:"#fff",dot:"#fff"})){seen.add(nm);if(++n>=(sm?2:3))break}}}
+  for(const v of PV)if(orb.d>1200||v[0]!=="St. Anton")lab([v[1],v[2],F.ht(v[1],v[2])+8],v[0],{sz:15*z,w:750,col:"#0b1c2e",halo:"rgba(255,255,255,.92)",dot:"#0b1c2e"});
+  const sc=orb.d;for(const l of[4,3,2,1]){if(sc>16000&&l<3||sc>9500&&l<2)continue;for(const p of F.K.peaks)if(PK[p[0]]===l)lab([p[1],p[2],Math.max(F.ht(p[1],p[2]),p[3]-12)+6],p[0]+"  "+$n(p[3])+" m",{sz:12.5*z,w:600,col:"#22364c",halo:"rgba(255,255,255,.85)",dot:"#4b617a",tri:true})}
+  if(k3)for(const p of FAR)lab([p[1],p[2],p[3]],p[0]+"  "+$n(p[3])+" m",{sz:12.5*z,w:600,col:"#22364c",halo:"rgba(255,255,255,.8)",dot:"#4b617a",tri:true});
+  /* aðrar brekkur og lyftur þegar þysjað er inn */
+  if(!chs&&orb.d<4200){for(const l of F.LIFT){if(!l.name||l.ty===3||l.len<500||seen.has(l.name))continue;lab(l.p[l.p.length>>1],l.name,{sz:11.5*z,w:600,col:"#26303f",halo:"rgba(255,255,255,.88)",nohide:true})}
+   for(const r of F.RUN)if(r.name&&r.len>450&&!seen.has(r.name)){const p=r.p[r.p.length>>1];if(lab([p[0],p[1],F.ht(p[0],p[1])+3],r.name,{sz:11.5*z,w:650,col:CSS[r.c],halo:"rgba(255,255,255,.92)"}))seen.add(r.name)}}}
+ function next(i){for(let j=i+1;j<F.route.S.length;j++)if(!F.route.S[j].walk&&!/tengileið/.test(F.route.S[j].name))return F.route.S[j];return null}
+ function hud(){const k=me.sk,q=k.q,W=F.W,yT=52,big=W>=420,s1=big?17:15.5,s2=big?13:12.5;
+  const n=next(k.i),nm=k.fin?"Chalet Arlbergblick":q.post?hk.poiName||"Að staðnum":q.gang?q.name:q.walk?(n&&!n.lift?"Að brekkunni":"Að lyftunni"):q.name,left=q.len-k.s,km=left>950?(left/1000).toFixed(1).replace(".",",")+" km":Math.max(0,Math.round(left/10)*10)+" m";font(s1,750);const tw=c.measureText(nm).width,p2=(q.walk?"":(q.lift?q.ty===3?"Toglyfta":"Lyfta":q.sk?"Skíðaleið":["Græn","Blá","Rauð","Svört"][q.c])+(q.laps>1?" · "+q.laps+" ferðir":"")+" · ")+km+" eftir",p3=k.fin?"Komin heim":q.post?"Síðasti spölurinn · "+km:p2;font(s2,600);
+  const a=$n(Math.round(F.ht(k.p[0],k.p[1])))+" m";font(s1-1,750);const al=c.measureText(a).width,w=Math.min(W-al-50,Math.max(tw,c.measureText(p3).width)+46);
+  c.fillStyle="rgba(7,18,30,.84)";rr(10,yT,w,48,12);c.fill();c.fillStyle=k.fin?"#b3286a":q.lift?"#cdd8e6":q.walk?"#ff7550":CSS[q.c];rr(19,yT+9,12,30,6);c.fill();c.strokeStyle="rgba(255,255,255,.75)";c.lineWidth=1.3;c.stroke();c.fillStyle="#fff";font(s1,750);c.fillText(nm,41,yT+21,w-41);font(s2,600);c.fillStyle="#b9c9da";c.fillText(p3,41,yT+39,w-41);
+  c.fillStyle="rgba(7,18,30,.84)";rr(W-al-30,yT,al+20,33,11);c.fill();c.fillStyle="#fff";font(s1-1,750);c.fillText(a,W-al-20,yT+22);
+  if(n&&left<650){const s="Næst: "+n.name;font(13,650);const l=c.measureText(s).width;c.fillStyle="rgba(255,117,80,.95)";rr(10,yT+54,Math.min(W-20,l+22),27,9);c.fill();c.fillStyle="#1a0a05";c.fillText(s,21,yT+72,W-42)}}
+ function draw(){if(!F||own!==me||!F.route)return;F.draw(cam(),performance.now()/1000);overlay()}
+ function size(){if(own!==me)return;const w=stage.clientWidth,h=stage.clientHeight;if(w<20||h<20)return;const fs=!!stage.closest(".rm-fs");top=fs?54:w<560?84:52;bot=fs?84:48;if(w!==F.W||h!==F.H||F.DPR!==ql){const ch=Math.abs(w-F.W)>2||Math.abs(h-F.H)>2;F.resize(w,h,ql);A=null;if(ch&&st!=="free")ease(0,true);dirty=true}}
+ /* --- tími: vélin geymir sekúndur, appið lið og hlutfall --- */
+ /* t er alltaf tími vélarinnar (skíðamaðurinn); í 3D er sama leið spiluð á eigin tímalínu, C3 */
+ const P3=()=>mode==="ski"?TL:C3.tl,TN=()=>mode==="ski"?TT:C3.T;let t3=0;const tC=()=>t3;
+ function tIn(L,i,u){const q=L.find(q=>q.ai===i&&!q.walk),f=L.find(q=>q.ai===i);if(!q)return 0;return u<.001&&f?(i?f.t0:0):q.t0+wb(q,u)*(q.t1-q.t0)}
+ const last=()=>TL[TL.length-1].t1,to3=x=>{const j=TL.findIndex(q=>x<=q.t1);if(j<0)return Math.min(C3.T,C3.tl[C3.tl.length-1].t1+(x-last()));const q=TL[j],c=C3.tl[j];return c.t0+wb(c,clamp((x-q.t0)/(q.t1-q.t0||1),0,1))*(c.t1-c.t0)},toS=x=>{const j=C3.tl.findIndex(q=>x<=q.t1);if(j<0)return Math.min(TT,last()+.01);const q=C3.tl[j],c=TL[j];return c.t0+wf(q,clamp((x-q.t0)/(q.t1-q.t0||1),0,1))*(c.t1-c.t0)};
+ const pos=()=>{const L=P3(),x=mode==="ski"?t:t3,N=TN(),q=L.find(q=>x<=q.t1)||L[L.length-1];return{i:q.ai,u:q.walk?(q.post?x<N-1e-6?.9999:1:0):wf(q,clamp((x-q.t0)/(q.t1-q.t0),0,1))*(x<N-1e-6?.9999:1),end:x>=N-1e-6}};
+ const move=x=>{if(mode==="ski"){t=clamp(x,0,TT);t3=to3(t)}else{t3=clamp(x,0,C3.T);t=clamp(toS(t3),0,TT)}dirty=true};
+ me.set=(i,u)=>{if(TL)move(tIn(P3(),i,u))};
+ me.adv=dt=>{if(!TL||own!==me)return null;move((mode==="ski"?t:t3)+dt);return pos()};
+ me.jump=(x,g)=>{if(!TL)return null;if(g&&mode!=="ski"&&st==="follow")glide();else from=null;move(x);return pos()};me.time=()=>mode==="ski"?t:t3;me.parts=()=>P3();
+ me.snap=()=>{if(own!==me||!F)return;try{draw();poster.width=cv.width;poster.height=cv.height;const x=poster.getContext("2d");x.drawImage(cv,0,0);x.drawImage(ov,0,0)}catch(e){}};
+ me.park=()=>{if(own!==me)return;me.snap();own=null;cv.remove();ov.remove();hk.parked&&hk.parked()};
+ me.attach=async(m)=>{await load();if(dead)return;R=R||build(segs,hk.poi);if(own!==me){if(own)own.park();own=me;box.insertBefore(cv,poster.nextSibling);cv.after(ov);F.setRoute(R);const S=F.route.S;for(let j=S.length-1;j>=0;j--)if(S[j].ai===undefined)S[j].ai=j+1<S.length?S[j+1].ai:segs.length-1;
+    const keep=TL?t:null;TL=S.map(q=>({ai:q.ai,walk:!!q.walk&&!q.gang,post:!!q.post,t0:q.t0,t1:q.t1}));TT=F.route.T;C3=C3||chase();if(keep==null&&hk.at){const a=hk.at();me.set(a[0],a[1])}size();A=null;if(st!=="free")ease(0,true)}me.mode=m;dirty=true;loop()};
+ Object.defineProperty(me,"mode",{get:()=>mode,set:v=>{if(v!==mode){mode=v;dirty=true}},configurable:true});
+ me.play=()=>{if(st==="free"){st="follow";off.yaw=off.pit=0;off.z=1;glide()}};me.focus=()=>{if(st!=="follow"){st="follow";off.yaw=off.pit=0;off.z=1}glide()};me.done=()=>{};me.seekTo=()=>{if(st==="free"){st="follow";off.yaw=off.pit=0;off.z=1}from=null;dirty=true};
+ /* ◎: fyrst aftur í rétta stöðu fyrir aftan, svo öll leiðin, svo aftur að elta */
+ me.fit=()=>{glide();if(st==="follow"&&(Math.abs(off.yaw)+Math.abs(off.pit)>.12||Math.abs(off.z-1)>.15)){off.yaw=off.pit=0;off.z=1}else if(st==="follow")st="all";else{st="follow";off.yaw=off.pit=0;off.z=1}};
+ me.zoom=k=>{if(st==="follow"){off.z=clamp(off.z*k,.3,7);dirty=true;return}st="free";orb.d=clamp(orb.d*k,700,32000);dirty=true};me.view=()=>st;me._cam=()=>{ease(0,true);return cam()};me._m=()=>F.where(t).p;
+ me.T=()=>C3?TN():0;me.rate=()=>mode==="ski"?3:1;me.lost=()=>{TL=null;hk.lost&&hk.lost()};me.refollow=()=>{size();dirty=true};me.dispose=()=>{dead=true;if(own===me){own=null;cv.remove();ov.remove()}ro&&ro.disconnect();io&&io.disconnect()};
+ me.tick=dt=>{if(!vis||document.hidden||mode==="kort")return;const pl=hk.isPlaying();if(mode!=="ski")ease(dt);if(dirty||pl&&mode!=="ski"){dirty=false;draw()}if(pl&&dt>0){me.ac=(me.ac||0)+dt;if((me.an=(me.an||0)+1)>=30){const m=me.ac/me.an;me.ac=me.an=0;if(m>.036&&ql>.8){ql=Math.max(.8,ql*.86);size()}}}};
+ me.dirty=()=>{dirty=true};
+ const ro="ResizeObserver"in window?new ResizeObserver(()=>size()):null;if(ro)ro.observe(stage);
+ const io="IntersectionObserver"in window?new IntersectionObserver(es=>{const v=es[es.length-1].isIntersecting;if(v&&!vis&&own!==me)hk.seen&&hk.seen();vis=v;dirty=true}):null;if(io)io.observe(stage);
+ /* --- snerting: draga, klípa, snúa. Í spjaldinu má áfram skruna síðunni lóðrétt --- */
+ const pt=new Map;let g0=null,mv=0,t0=0;const rot=()=>!!stage.closest(".rm-fs.rot"),sta=()=>{const a=[...pt.values()];return a.length>1?{x:(a[0][0]+a[1][0])/2,y:(a[0][1]+a[1][1])/2,d:Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])||1,r:Math.atan2(a[1][1]-a[0][1],a[1][0]-a[0][0]),n:2}:{x:a[0][0],y:a[0][1],d:0,r:0,n:1}};
+ box.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;if(own!==me){hk.seen&&hk.seen();return}try{box.setPointerCapture(e.pointerId)}catch(_){}if(!pt.size){mv=0;t0=e.timeStamp}pt.set(e.pointerId,[e.clientX,e.clientY]);g0=sta()});
+ const up=e=>{if(!pt.delete(e.pointerId))return;if(!pt.size&&e.type==="pointerup"&&mv<8&&e.timeStamp-t0<450)hk.tap&&hk.tap();g0=pt.size?sta():null};box.addEventListener("pointerup",up);box.addEventListener("pointercancel",up);
+ box.addEventListener("pointermove",e=>{if(!pt.has(e.pointerId)||!g0||own!==me)return;pt.set(e.pointerId,[e.clientX,e.clientY]);const n=sta();let dx=n.x-g0.x,dy=n.y-g0.y;if(rot())[dx,dy]=[dy,-dx];mv+=Math.abs(dx)+Math.abs(dy)+(n.n>1?9:0);if(mode==="ski"){g0=n;return}if(st==="follow"){if(mv>6){if(n.n>1&&g0.n>1){off.z=clamp(off.z*g0.d/n.d,.3,7);let r=n.r-g0.r;while(r>Math.PI)r-=2*Math.PI;while(r<-Math.PI)r+=2*Math.PI;off.yaw-=r}else if(n.n<2){off.yaw+=dx*.0055;off.pit=clamp(off.pit+dy*.004,-1,1.2)}dirty=true}g0=n;return}if(mv>6)st="free";
+  if(n.n>1){const k=orb.d*.0011,a=Math.cos(orb.yaw),b=Math.sin(orb.yaw);orb.x+=(dx*a-dy*b)*k;orb.y+=(-dx*b-dy*a)*k;if(g0.n>1){orb.d=clamp(orb.d*g0.d/n.d,700,32000);let r=n.r-g0.r;while(r>Math.PI)r-=2*Math.PI;while(r<-Math.PI)r+=2*Math.PI;orb.yaw-=r}}
+  else{orb.yaw+=dx*.0055;orb.pit=clamp(orb.pit+dy*.004,.08,1.5)}g0=n;dirty=true});
+ box.addEventListener("wheel",e=>{if(own!==me||mode==="ski")return;if(!e.ctrlKey&&!stage.closest(".rm-fs")&&st!=="free")return;e.preventDefault();me.zoom(Math.exp(clamp(e.deltaY*(e.deltaMode===1?16:1),-160,160)*.0022))},{passive:false});
+ return me}
+let last=0;function loop(){if(raf)return;last=0;const f=n=>{raf=0;if(!own)return;const dt=last?Math.min(.1,(n-last)/1000):0;last=n;try{own.tick(dt)}catch(e){console.error(e);const o=own;own=null;if(o)o.lost(e);return}raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+return{ok,load,view,SRC}})();
+
 var LIFTN={galzigbahn:"Galzigbahn",vallugabahni:"Vallugabahn I",schindlergratbahn:"Schindlergrat",stchristophbahn:"St. Christoph",zammermoosbahn:"Zammermoos",tanzbodenbahn:"Tanzböden",gampenbahn:"Gampenbahn",kapallbahn:"Kapall",nassereinbahn:"Nasserein",osthangbahn:"Osthang",rendlbahn:"Rendlbahn",riffelbahni:"Riffel I",riffelbahnii:"Riffel II",gampbergbahn:"Gampberg",valfagehrbahn:"Valfagehr",rauzlift:"Rauzlift",albonabahni:"Albona I",albonabahnii:"Albona II",flexenbahn:"Flexenbahn",trittkopfbahni:"Trittkopf I",trittkopfbahnii:"Trittkopf II",hexenbodenbahn:"Hexenboden",seekopfbahn:"Seekopf",zurserseebahn:"Zürsersee",madlochbahn:"Madloch",muggengratbahn:"Muggengrat",zugerbergbahn:"Zugerberg",kriegerhornbahn:"Kriegerhorn",petersbodenbahn:"Petersboden",bergbahnlechoberlech:"Oberlech",rufikopfbahn:"Rüfikopf",schuttbodenlift:"Schüttboden",trittalpbahn:"Trittalp",schlegelkopfbahn:"Schlegelkopf",auenfeldjet:"Auenfeldjet",weibermahdbahn:"Weibermahd",saloberjet:"Salober-Jet",sonnenjet:"Sonnen-Jet",hochalpbahn:"Hochalp",jageralpexpress:"Jägeralp-Express",steffisalpexpress:"Steffisalp-Express",wartherhornexpress:"Wartherhorn-Express",vallugalift:"Vallugalift",balmengratlift:"Balmengrat",arlenmahderbahn:"Arlenmähder"};
-var RUNN={"1":"Rendl – Talabfahrt","6":"Gampberg","11":"Salzböden","13":"Wasserloch","15":"Riffelkar","26":"Stock","33":"Nasserein","42":"Kandahar – Kapall","43":"Fasch","50":"Zammermoos – St. Anton","52":"Kandahar-Galzig","53":"Seichböden","55":"Steissbachtal","64":"St. Christoph","76":"Arlenmähder","78":"Ulmerhütte","85":"Valfagehrjoch","92":"Vallugagrat","100":"Valfagehr","103":"Mittelstation – Rauz","104":"Mittelstation – Passage","106":"Albona","120":"Hexenboden Standard","134":"Balmen oben","137":"Zwischenabfahrt","140":"Balmen unten","157":"Seekopf Standard","170":"Madloch – Zug","180":"Monzabonsee","185":"Schüttboden – Zürs","200":"Kriegeralpe – Oberlech","210":"Grubenalpe – Oberlech – Lech","243":"Weibermahd","258":"Auenfeld","290":"Abfahrt Warth","291":"Bremstel","294":"Hochalpe"};
+var RUNN={"1":"Rendl – Talabfahrt","6":"Gampberg","11":"Salzböden","13":"Wasserloch","15":"Riffelkar","26":"Stock","33":"Nasserein","42":"Kandahar – Kapall","43":"Fasch","50":"Zammermoos – St. Anton","52":"Kandahar-Galzig","53":"Seichböden","59":"Schwarze Wand","123":"Familienabfahrt","201":"Schlegelkopf – Rud-Alpe","284":"Stapf","55":"Steissbachtal","64":"St. Christoph","76":"Arlenmähder","78":"Ulmerhütte","85":"Valfagehrjoch","92":"Vallugagrat","100":"Valfagehr","103":"Mittelstation – Rauz","104":"Mittelstation – Passage","106":"Albona","125":"Hexenboden Direkte","14":"Riffel","31":"Stallmähder","134":"Balmen oben","137":"Zwischenabfahrt","140":"Balmen unten","157":"Seekopf Standard","170":"Madloch – Zug","180":"Monzabonsee","185":"Schüttboden – Zürs","200":"Kriegeralpe – Oberlech","210":"Grubenalpe – Oberlech – Lech","243":"Weibermahd","258":"Auenfeld","290":"Abfahrt Warth","291":"Bremstel","294":"Hochalpe"};
 var AREA_KEYS={
- valluga:{lifts:["galzigbahn","stchristophbahn","vallugabahni","vallugalift","zammermoosbahn"],runs:["64","92","85","78","55","53","50"]},
+ valluga:{lifts:["galzigbahn","stchristophbahn","vallugabahni","vallugalift","zammermoosbahn"],runs:["64","92","85","78","59","55","50"]},
  kapall:{lifts:["gampenbahn","kapallbahn","nassereinbahn"],runs:["43","42","33","26","50"]},
- rendl:{lifts:["rendlbahn","riffelbahni","gampbergbahn","galzigbahn"],runs:["11","15","13","6","1","53","50"]},
- stuben:{lifts:["galzigbahn","schindlergratbahn","albonabahnii","albonabahni","valfagehrbahn"],runs:["85","100","106","104","103","78","55"]},
- zurs:{lifts:["schindlergratbahn","flexenbahn","trittkopfbahnii","hexenbodenbahn","seekopfbahn","trittkopfbahni","valfagehrbahn"],runs:["85","100","134","140","120","157","78","55"]},
- lech:{lifts:["schindlergratbahn","flexenbahn","seekopfbahn","madlochbahn","zugerbergbahn","balmengratlift","rufikopfbahn","schuttbodenlift","trittkopfbahni","valfagehrbahn"],runs:["137","170","200","180","185","78","55"]},
- warth:{lifts:["flexenbahn","madlochbahn","zugerbergbahn","balmengratlift","petersbodenbahn","auenfeldjet","sonnenjet","jageralpexpress","hochalpbahn","rufikopfbahn","schuttbodenlift","trittkopfbahni","valfagehrbahn"],runs:["170","200","243","294","290","258","210","185"]}
+ rendl:{lifts:["rendlbahn","riffelbahni","gampbergbahn","galzigbahn","tanzbodenbahn"],runs:["11","15","13","6","1","53","59","50"]},
+ stuben:{lifts:["galzigbahn","tanzbodenbahn","schindlergratbahn","albonabahnii","albonabahni","valfagehrbahn"],runs:["85","100","106","104","103","78","55"]},
+ zurs:{lifts:["tanzbodenbahn","schindlergratbahn","flexenbahn","trittkopfbahnii","hexenbodenbahn","seekopfbahn","trittkopfbahni","valfagehrbahn"],runs:["85","100","134","140","125","157","78","55"]},
+ lech:{lifts:["tanzbodenbahn","schindlergratbahn","flexenbahn","seekopfbahn","madlochbahn","zugerbergbahn","balmengratlift","rufikopfbahn","schuttbodenlift","trittalpbahn","trittkopfbahni","valfagehrbahn"],runs:["137","170","200","180","185","123","78","55"]},
+ warth:{lifts:["flexenbahn","madlochbahn","zugerbergbahn","balmengratlift","petersbodenbahn","auenfeldjet","weibermahdbahn","sonnenjet","jageralpexpress","hochalpbahn","rufikopfbahn","schuttbodenlift","trittalpbahn","trittkopfbahni","valfagehrbahn"],runs:["170","200","243","294","284","258","201","185","123"]}
 };
 /* finnur lykil í stöðugögnum: nákvæmt, svo byrjar á / er byrjun á, svo inniheldur */
 function stKey(obj,k){if(!obj)return null;if(k in obj)return k;const ks=Object.keys(obj);
@@ -3586,7 +3632,7 @@ renderDay();renderHome();renderSuggest();renderLiftBoard();
 
 /* Niðurhal á heimleiðarkorti (downloads-capability) */
 (function(){const btn=document.getElementById("dlMap"),msg=document.getElementById("dlMapMsg");if(!btn)return;
- const URL_="kort-heim-hd.jpg";const say=t=>{if(msg)msg.textContent=t};
+ const URL_="kort-heim-hd-2.jpg";const say=t=>{if(msg)msg.textContent=t};
  btn.addEventListener("click",async()=>{
   let dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use("downloads"):null}catch(e){dl=null}
   if(!dl){openMapBox();say("Haltu fingri á kortinu og veldu „Vista“.");return}
@@ -3601,7 +3647,7 @@ renderDay();renderHome();renderSuggest();renderLiftBoard();
 })();
 
 /* Kortaskoðari: klípa/draga í síma, músarhjól/draga í tölvu */
-var openMapBox=(function(){const HD="kort-heim-hd.jpg";let box,stage,img,hint,W=0,H=0,s=1,tx=0,ty=0,minS=1,maxS=4;
+var openMapBox=(function(){const HD="kort-heim-hd-2.jpg";let box,stage,img,hint,W=0,H=0,s=1,tx=0,ty=0,minS=1,maxS=4;
  const P=new Map();let pinch=null,drag=null,lastTap=0,moved=false;
  function apply(){img.style.transform=`translate(${tx}px,${ty}px) scale(${s})`}
  function clamp(){const sw=stage.clientWidth,sh=stage.clientHeight,iw=W*s,ih=H*s;
