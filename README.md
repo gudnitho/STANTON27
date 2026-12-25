@@ -35,3 +35,6 @@ Ef gagnalind bregst er eldri gildum haldið. Ef `ai.json` er eldra en 30 klst. r
 - Eftir breytingar á `index.html` eða kortum: hækka útgáfunúmerið `C` í `sw.js` (t.d. `stanton27-v3`) svo símarnir sæki nýju útgáfuna.
 
 Kortin (`kort-*.jpg`) byggja á opinbera brekkukortinu frá Ski Arlberg (2026/27, © Ski Arlberg). Lyftur og brekkur leiðakortanna eru raktar eftir máluðu línunum á kortinu (`RPATH` í `index.html`, hnit = punktar á kortinu / 3).
+
+## Útlit
+Sex útlit eru á sömu síðunni: Heiðskírt (sjálfgefið), Púðurdagur, Skíðaskólinn 1921, Eitís ’87, Fyrsti bjórinn og Stjörnunótt. Hver sími velur sitt með hnappnum „Útlit“ efst á forsíðunni eða undir „Meira“ og valið geymist í símanum (`st27-look`). Útlitin eru CSS-breytur undir `html[data-look="…"]`; myndir (`fjall-*.webp`), letur (`letur-*.woff2`) og vélin (`utlit-1.js`) eru geymd með appinu svo allt virki án nets.
