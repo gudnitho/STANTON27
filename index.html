@@ -35,7 +35,7 @@
 <link rel="apple-touch-startup-image" media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1290x2796.png">
 <link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1206x2622.png">
 <link rel="apple-touch-startup-image" media="screen and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1320x2868.png">
-<script>(function(){var d=document.documentElement,B={"alpaglod":"#0B1C52","heidskirt":"#0A3FAE","pudur":"#56718C","skoli":"#1D3B2E","eitis":"#4B1FA8","bjor":"#4A2207","nott":"#081426"},P={"alpaglod":["fjall-alpaglod-1.webp|(max-width:619px) and (orientation:portrait)","fjall-alpaglod-b-1.webp|(min-width:620px),(orientation:landscape)","letur-sixcaps-1.woff2","letur-league-1.woff2","letur-barlow8-1.woff2"],"heidskirt":["fjall-heidskirt-1.webp","letur-anton-1.woff2","letur-archivo-1.woff2"],"pudur":["fjall-pudur-1.webp","letur-modak-1.woff2","letur-fredoka-1.woff2"],"skoli":["fjall-skoli-1.webp","letur-londrina9-1.woff2","letur-londrina4-1.woff2"],"eitis":["fjall-eitis-1.webp","letur-righteous-1.woff2","letur-rubik-1.woff2"],"bjor":["fjall-bjor-1.webp","letur-gotisch-1.woff2","letur-grenze8-1.woff2"],"nott":["fjall-nott-1.webp","letur-barlow8-1.woff2"]},k,q=/[?&]look=([a-z]+)/.exec(location.search);try{k=localStorage.getItem("st27-look")}catch(e){}if(q&&B[q[1]])k=q[1];if(!B[k])k="alpaglod";d.setAttribute("data-look",k);var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=B[k];(P[k]||[]).forEach(function(f){var l=document.createElement("link");f=f.split("|");if(f[1])l.media=f[1];f=f[0];l.rel="preload";if(/woff2$/.test(f)){l.as="font";l.type="font/woff2";l.crossOrigin="anonymous"}else{l.as="image";l.type="image/webp"}l.href=f;document.head.appendChild(l)});try{q=/[?&]splash\b/.test(location.search);if((q||((matchMedia("(display-mode: standalone)").matches||navigator.standalone===true)&&sessionStorage.getItem("st27-splash")!=="1"))&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.write('<script src="merki-1.js"><\/script>')}catch(e){}})()</script>
+<script>(function(){var d=document.documentElement,B={"alpaglod":"#0B1C52","heidskirt":"#0A3FAE","pudur":"#56718C","skoli":"#1D3B2E","eitis":"#4B1FA8","bjor":"#4A2207","nott":"#081426"},P={"alpaglod":["fjall-alpaglod-1.webp|(max-width:619px) and (orientation:portrait)","fjall-alpaglod-b-1.webp|(min-width:620px),(orientation:landscape)","letur-sixcaps-1.woff2","letur-league-1.woff2","letur-barlow8-1.woff2"],"heidskirt":["fjall-heidskirt-1.webp","letur-anton-1.woff2","letur-archivo-1.woff2"],"pudur":["fjall-pudur-1.webp","letur-modak-1.woff2","letur-fredoka-1.woff2"],"skoli":["fjall-skoli-1.webp","letur-londrina9-1.woff2","letur-londrina4-1.woff2"],"eitis":["fjall-eitis-1.webp","letur-righteous-1.woff2","letur-rubik-1.woff2"],"bjor":["fjall-bjor-1.webp","letur-gotisch-1.woff2","letur-grenze8-1.woff2"],"nott":["fjall-nott-1.webp","letur-barlow8-1.woff2"]},k,q=/[?&]look=([a-z]+)/.exec(location.search);try{k=localStorage.getItem("st27-look")}catch(e){}if(q&&B[q[1]])k=q[1];if(!B[k])k="alpaglod";d.setAttribute("data-look",k);var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=B[k];(P[k]||[]).forEach(function(f){var l=document.createElement("link");f=f.split("|");if(f[1])l.media=f[1];f=f[0];l.rel="preload";if(/woff2$/.test(f)){l.as="font";l.type="font/woff2";l.crossOrigin="anonymous"}else{l.as="image";l.type="image/webp"}l.href=f;document.head.appendChild(l)});try{q=/[?&]splash\b/.test(location.search);if((q||((matchMedia("(display-mode: standalone)").matches||navigator.standalone===true)&&sessionStorage.getItem("st27-splash")!=="1"))&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.write('<script src="merki-2.js"><\/script>')}catch(e){}})()</script>
 <script src="utlit-2.js"></script>
 <style>html{box-sizing:border-box;-webkit-text-size-adjust:100%}body{margin:0;padding:0;background:#081426}[hidden]:not([hidden=until-found i]){display:none!important}img{max-width:100%}</style>
 </head>
@@ -1459,26 +1459,29 @@ html.utl-vt::view-transition-new(root){z-index:2}
 .utl-d[aria-pressed="true"]{box-shadow:0 0 0 2px var(--surface),0 0 0 4.5px var(--accent)}
 @media (min-width:700px){.utl-l{justify-content:center;flex-wrap:wrap}.utl-k{flex-basis:calc(33.33% - 8px)}}
 /* =====================================================================
-   RÆSISKJÁR: skíðin krossast, hjálmurinn lendir á þeim, ljósrönd rennur yfir glerið og nafnið rís. MooserWirt mjög dauft á bak við.
+   RÆSISKJÁR: skíðin krossast, hjálmurinn lendir á þeim, ljósrönd rennur yfir glerið og nafnið rís. MooserWirt í rökkri á bak við (eigin þrívíddarteikning eftir ljósmynd: look2/moos), dofnað fyrir fram í myndinni.
    Hnitin (.spl-s) eru þau sömu og í merkinu sjálfu, svo lokamyndin er merkið.
    ===================================================================== */
 .spl{position:fixed;inset:0;z-index:100000;overflow:hidden;display:grid;place-items:center;transition:opacity .45s ease,transform .45s ease;
- background:radial-gradient(75% 46% at 16% 100%,rgba(36,88,206,.85),rgba(36,88,206,0)),linear-gradient(115deg,#12306F 0%,#0C1D4E 42%,#060C26 100%)}
+ background:linear-gradient(180deg,#050C2C 0%,#0C1844 22%,#131F5C 48%,#241F63 61%,#4B3A88 73%,#A5628F 87%,#F0A48B 97%)}
 .spl.out{opacity:0;transform:scale(1.05)}
 .spl-s{position:relative;width:min(100vw,62vh,520px);aspect-ratio:1;margin-top:-3vh;animation:splhn .42s .74s ease-out both}
 .spl-s>*{position:absolute;display:block}.spl-s img{max-width:none;max-height:none;border-radius:0}
-.spl-l{left:-20%;top:-22%;width:140%;height:128%;background:radial-gradient(closest-side,rgba(255,126,86,.46),rgba(168,66,150,.30) 48%,rgba(168,66,150,0));animation:spllj .9s .15s ease-out both}
-.spl-u{opacity:.19;animation:splhu .8s ease-out both}
+.spl-l{display:none}
+.spl-u{z-index:-1;animation:splhu .9s ease-out both}
 .spl-a{animation:spla .56s .06s cubic-bezier(.16,.95,.3,1) both}.spl-b{animation:splb .56s .14s cubic-bezier(.16,.95,.3,1) both}
 .spl-h{animation:splh .62s .38s cubic-bezier(.3,.1,.3,1) both}
 .spl-g{background:linear-gradient(105deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.85) 49%,rgba(255,255,255,.25) 55%,rgba(255,255,255,0) 62%) no-repeat 104% 0/260% 100%;-webkit-mask:var(--gm) center/100% 100% no-repeat;mask:var(--gm) center/100% 100% no-repeat;animation:splgl .72s .98s cubic-bezier(.4,.1,.5,1) both}
 .spl-t{left:0;top:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 .5vw .8vw rgba(3,8,30,.55));animation:spltx .5s .72s cubic-bezier(.2,.9,.2,1) both}
-.spl.ios .spl-s,.spl.ios .spl-l,.spl.ios .spl-u,.spl.ios .spl-a,.spl.ios .spl-b,.spl.ios .spl-h{animation:none}.spl.ios .spl-t{animation-delay:.12s}.spl.ios .spl-g{animation-delay:.5s}
+.spl.ios .spl-s,.spl.ios .spl-u,.spl.ios .spl-a,.spl.ios .spl-b,.spl.ios .spl-h{animation:none}.spl.ios .spl-t{animation-delay:.12s}.spl.ios .spl-g{animation-delay:.5s}
 @keyframes spla{from{transform:translate(-92%,80%) rotate(-16deg);opacity:0}}@keyframes splb{from{transform:translate(92%,80%) rotate(16deg);opacity:0}}
 @keyframes splh{0%{transform:translateY(-150%) rotate(-9deg);opacity:0}18%{opacity:1}58%{transform:translateY(2.6%) rotate(1.2deg) scale(1.015,.985)}78%{transform:translateY(-1%) rotate(-.3deg)}100%{transform:none}}
 @keyframes splhn{0%{transform:none}30%{transform:translateY(1.1%)}100%{transform:none}}
-@keyframes splhu{from{opacity:0}}@keyframes spllj{from{opacity:0;transform:scale(.6)}}
+@keyframes splhu{from{opacity:0}}
 @keyframes splgl{from{background-position:104% 0}to{background-position:-4% 0}}
+/* breiðir skjáir: sviðið deyr mýkra út til hliðanna og bakgrunnurinn fylgir litunum í því */
+@media (min-aspect-ratio:62/100){.spl-u{-webkit-mask-image:linear-gradient(90deg,transparent 3%,#000 27%,#000 73%,transparent 97%);mask-image:linear-gradient(90deg,transparent 3%,#000 27%,#000 73%,transparent 97%)}}
+@media (min-aspect-ratio:1/1){.spl{background:linear-gradient(180deg,#060E30 0%,#0C1844 24%,#131F5C 47%,#1E2A74 56%,#2C2D7C 66%,#4F3F8E 77%,#8A5897 88%,#CC7E98 98%)}.spl-s{width:min(50vh,520px);margin-top:2vh}}
 /* sólarupprásin og nafnið á forsíðunni bíða þar til opnuninni er lokið */
 html.spl-on .hero *,html.spl-on .hero *::before,html.spl-on .hero *::after{animation-play-state:paused!important}
 @keyframes spltx{from{opacity:0;transform:translateY(6%)}}
@@ -1626,7 +1629,7 @@ html[data-look="alpaglod"] .hero.trip .hero-inner{padding-bottom:14px}html[data-
 html[data-look="alpaglod"]:root:root:root:root,.utl-k[data-look="alpaglod"],.utl-d[data-look="alpaglod"]{--pk-bak:linear-gradient(180deg,rgba(11,21,61,0) 22%,rgba(84,76,156,.42) 62%,rgba(247,150,124,.62) 100%);--pk-ink:#FFD9C4;--leikur:hringur}
 html[data-look="alpaglod"] .pk-r .s{opacity:.95;stroke-width:1.8}html[data-look="alpaglod"] .sec-title{letter-spacing:.012em}
 html[data-look="alpaglod"] .bnav button{color:#C3CCF0}html[data-look="alpaglod"] .bnav button[aria-current="page"]{color:var(--accent-ink)}
-html[data-look="alpaglod"] .spl{background:linear-gradient(180deg,#0B1C52 0%,#132E80 34%,#1D2F80 56%,#3C3A8C 70%,#8A5C9E 83%,#E08FA0 93%,#FDB993 100%)}
+
 /* spjaldið og litli reiturinn í útlitsvalinu */
 .utl-k[data-look="alpaglod"] .nafn.nafn{font:400 96px/1 "Six Caps","League G",sans-serif;top:11px}
 .utl-k[data-look="alpaglod"] .nafn .lt i,.utl-k[data-look="alpaglod"] .oe::before{background:linear-gradient(180deg,#FFF6EE 11%,#FFE6D6 55%,#FFC2A2 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
