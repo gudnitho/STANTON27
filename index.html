@@ -4168,7 +4168,7 @@ try{showTab(bootTab)}catch(e){console.error(e);if(window.vtErr)vtErr(e);try{show
  const RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;if(RM)return;
  // 1) kort rísa upp þegar þau koma inn á skjáinn
  const SEL=".box,.id-next,.id-quick button,.lcard,.home-card,.daycard,.fam,.apres,.wc-g";
- const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("mv-in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -6% 0px",threshold:.08}):null;
+ const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("mv-in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -6% 0px",threshold:0}):null;
  function arm(root){if(!io||!root)return;let n=0;root.querySelectorAll(SEL).forEach(el=>{if(el.dataset.mv)return;el.dataset.mv="1";const r=el.getBoundingClientRect();if(r.top<innerHeight*0.9&&r.bottom>0){el.classList.add("mv-reveal");el.style.setProperty("--mv-d",Math.min(n++,6)*70+"ms");requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("mv-in")))}else{el.classList.add("mv-reveal");io.observe(el)}})}
  window.mvArm=arm;
  const mo=new MutationObserver(()=>{const sec=document.querySelector("section[role=tabpanel]:not([hidden])");arm(sec)});
