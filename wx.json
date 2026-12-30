@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-30T07:46:00+01:00",
- "season": "Ski Arlberg: 84 af 85 lyftum opnar og 161 af 199 brekkum og leiðum. Snjódýpt í St. Anton: 50 cm í þorpinu og 185 cm uppi.",
+ "updated": "2026-12-30T21:34:00+01:00",
+ "season": "Ski Arlberg: 85 af 85 lyftum opnar og 162 af 199 brekkum og leiðum. Snjódýpt í St. Anton: 50 cm í þorpinu og 185 cm uppi.",
  "note": "Um 19 cm af nýjum snjó spáð á toppana næstu 3 daga. Snjóflóðahætta 2/5.",
  "resorts": [
   {
@@ -120,7 +120,7 @@
      "sky": "",
      "wind": "11 km/klst SV",
      "fresh_cm": 0,
-     "depth_cm": 155
+     "depth_cm": 150
     }
    ],
    "forecast": [
@@ -268,11 +268,11 @@
      "wind": 11
     }
    ],
-   "fresh_report_cm": 5
+   "fresh_report_cm": 0
   }
  ],
  "status": {
-  "updated": "2026-12-30T07:46:00+01:00",
+  "updated": "2026-12-30T21:34:00+01:00",
   "lifts": {
    "galzigbahn": "open",
    "vallugabahni": "open",
@@ -333,7 +333,7 @@
    "superbabylift": "open",
    "ubungsliftfluhen": "open",
    "ubungsliftoberlech": "open",
-   "steinmahderbahn": "closed",
+   "steinmahderbahn": "open",
    "muggengratbahn": "open",
    "weibermahdbahn": "open",
    "auenfeldjet": "open",
@@ -443,8 +443,8 @@
    "128": "open",
    "129": "open",
    "134": "open",
-   "135": "closed",
-   "136": "closed",
+   "135": "open",
+   "136": "open",
    "137": "closed",
    "138": "open",
    "139": "closed",
@@ -639,9 +639,9 @@
    "dorfbahnwarth": "09:00-16:15"
   },
   "counts": {
-   "lifts_open": 84,
+   "lifts_open": 85,
    "lifts_total": 85,
-   "runs_open": 161,
+   "runs_open": 162,
    "runs_total": 199
   }
  },
