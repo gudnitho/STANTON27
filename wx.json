@@ -1,36 +1,36 @@
 {
- "updated": "2027-01-01T00:43:00+01:00",
+ "updated": "2027-01-01T05:29:00+01:00",
  "season": "Ski Arlberg: 46 af 85 lyftum opnar og 119 af 199 brekkum og leiðum. Snjódýpt í St. Anton: 50 cm í þorpinu og 185 cm uppi.",
- "note": "Um 20 cm af nýjum snjó spáð á toppana næstu 3 daga. Snjóflóðahætta 3/5.",
+ "note": "Um 24 cm af nýjum snjó spáð á toppana næstu 3 daga. Snjóflóðahætta 3/5.",
  "resorts": [
   {
    "id": "sa",
    "name": "St. Anton",
-   "snow_next_cm": 20,
+   "snow_next_cm": 24,
    "snow_days": 3,
    "avalanche": 2,
-   "freezing_m": 1150,
+   "freezing_m": 1200,
    "levels": [
     {
      "name": "St. Anton 1.304 m",
-     "temp_am": -5,
+     "temp_am": -4,
      "temp_pm": 2,
      "icon_am": "lettskyjad",
      "icon_pm": "skyjad",
      "sky": "",
-     "wind": "13 km/klst SV",
-     "fresh_cm": 2,
+     "wind": "12 km/klst SV",
+     "fresh_cm": 3,
      "depth_cm": 50
     },
     {
      "name": "Valluga 2.811 m",
      "temp_am": -14,
      "temp_pm": -9,
-     "icon_am": "lettskyjad",
+     "icon_am": "snjokoma",
      "icon_pm": "skyjad",
      "sky": "",
-     "wind": "31 km/klst V",
-     "fresh_cm": 7,
+     "wind": "24 km/klst V",
+     "fresh_cm": 9,
      "depth_cm": 185
     }
    ],
@@ -39,7 +39,7 @@
      "date": "2027-01-01",
      "day": "Fös",
      "icon": "snjokoma",
-     "snow_cm": 3,
+     "snow_cm": 4,
      "t_min": -5,
      "t_max": 2,
      "wind": 61
@@ -48,10 +48,10 @@
      "date": "2027-01-02",
      "day": "Lau",
      "icon": "snjokoma",
-     "snow_cm": 6,
-     "t_min": -6,
-     "t_max": -2,
-     "wind": 54
+     "snow_cm": 9,
+     "t_min": -7,
+     "t_max": -1,
+     "wind": 52
     },
     {
      "date": "2027-01-03",
@@ -60,7 +60,7 @@
      "snow_cm": 11,
      "t_min": -7,
      "t_max": -5,
-     "wind": 10
+     "wind": 11
     },
     {
      "date": "2027-01-04",
@@ -95,10 +95,10 @@
   {
    "id": "lz",
    "name": "Lech Zürs",
-   "snow_next_cm": 19,
+   "snow_next_cm": 21,
    "snow_days": 3,
    "avalanche": 2,
-   "freezing_m": 1200,
+   "freezing_m": 1250,
    "levels": [
     {
      "name": "Lech 1.450 m",
@@ -107,8 +107,8 @@
      "icon_am": "lettskyjad",
      "icon_pm": "skyjad",
      "sky": "",
-     "wind": "7 km/klst SV",
-     "fresh_cm": 5,
+     "wind": "6 km/klst S",
+     "fresh_cm": 6,
      "depth_cm": 55
     },
     {
@@ -118,8 +118,8 @@
      "icon_am": "lettskyjad",
      "icon_pm": "skyjad",
      "sky": "",
-     "wind": "23 km/klst V",
-     "fresh_cm": 7,
+     "wind": "21 km/klst V",
+     "fresh_cm": 8,
      "depth_cm": 145
     }
    ],
@@ -128,19 +128,19 @@
      "date": "2027-01-01",
      "day": "Fös",
      "icon": "snjokoma",
-     "snow_cm": 4,
+     "snow_cm": 3,
      "t_min": -5,
      "t_max": 1,
-     "wind": 63
+     "wind": 65
     },
     {
      "date": "2027-01-02",
      "day": "Lau",
      "icon": "snjokoma",
-     "snow_cm": 4,
+     "snow_cm": 6,
      "t_min": -8,
      "t_max": -2,
-     "wind": 56
+     "wind": 61
     },
     {
      "date": "2027-01-03",
@@ -149,7 +149,7 @@
      "snow_cm": 11,
      "t_min": -8,
      "t_max": -6,
-     "wind": 10
+     "wind": 11
     },
     {
      "date": "2027-01-04",
@@ -184,10 +184,10 @@
   {
    "id": "ws",
    "name": "Warth-Schröcken",
-   "snow_next_cm": 24,
+   "snow_next_cm": 26,
    "snow_days": 3,
    "avalanche": 3,
-   "freezing_m": 1100,
+   "freezing_m": 1150,
    "levels": [
     {
      "name": "Warth 1.494 m",
@@ -196,8 +196,8 @@
      "icon_am": "lettskyjad",
      "icon_pm": "skyjad",
      "sky": "",
-     "wind": "11 km/klst V",
-     "fresh_cm": 8,
+     "wind": "9 km/klst V",
+     "fresh_cm": 9,
      "depth_cm": 90
     },
     {
@@ -207,8 +207,8 @@
      "icon_am": "lettskyjad",
      "icon_pm": "skyjad",
      "sky": "",
-     "wind": "23 km/klst V",
-     "fresh_cm": 12,
+     "wind": "17 km/klst V",
+     "fresh_cm": 13,
      "depth_cm": 115
     }
    ],
@@ -226,10 +226,10 @@
      "date": "2027-01-02",
      "day": "Lau",
      "icon": "snjokoma",
-     "snow_cm": 5,
+     "snow_cm": 8,
      "t_min": -8,
-     "t_max": -3,
-     "wind": 49
+     "t_max": -2,
+     "wind": 48
     },
     {
      "date": "2027-01-03",
@@ -272,7 +272,7 @@
   }
  ],
  "status": {
-  "updated": "2027-01-01T00:43:00+01:00",
+  "updated": "2027-01-01T05:29:00+01:00",
   "lifts": {
    "galzigbahn": "open",
    "vallugabahni": "closed",
