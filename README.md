@@ -36,7 +36,7 @@ Ef gagnalind bregst er eldri gildum haldið. Ef `ai.json` er eldra en 30 klst. r
 
 Kortin (`kort-*.jpg`) byggja á opinbera brekkukortinu frá Ski Arlberg (2026/27, © Ski Arlberg). Lyftur og brekkur leiðakortanna eru raktar eftir máluðu línunum á kortinu (`TR` í `index.html`, hnit = punktar á kortinu / 3).
 
-3D-kortin: vél `kort-vel-a7.js`, gögn `kort-gogn-a7.js` (brekkur, lyftur og hús úr OpenStreetMap, ODbL; litir og númer eins og á opinbera kortinu), landslag úr hæðargögnum BEV (CC BY 4.0). Ráði sími ekki við vélina tekur sú eldri við (`kort-vel-a1.js`).
+3D-kortin: vél `kort-vel-a8.js`, gögn `kort-gogn-a7.js` (brekkur, lyftur og hús úr OpenStreetMap, ODbL; litir og númer eins og á opinbera kortinu), landslag úr hæðargögnum BEV (CC BY 4.0). Ráði sími ekki við vélina tekur sú eldri við (`kort-vel-a1.js`).
 
 ## Útlit
 Sjö útlit eru á sömu síðunni: Alpaglóð (sjálfgefið), Heiðskírt, Púðurdagur, Skíðaskólinn 1921, Eitís ’87, Fyrsti bjórinn og Stjörnunótt. Hver sími velur sitt með hnappnum „Útlit“ efst á forsíðunni eða undir „Meira“ og valið geymist í símanum (`st27-look`). Útlitin eru CSS-breytur undir `html[data-look="…"]`; myndir (`fjall-*.webp`), letur (`letur-*.woff2`) og vélin (`utlit-3.js`) eru geymd með appinu svo allt virki án nets. Merkið (hjálmur með Patteriol speglað í glerinu, krosslögð skíði og MooserWirt dauft á bak við) er í lögum í `merki-2.js` fyrir opnunina og sú skrá er aðeins sótt þegar appið er opnað af heimaskjá.

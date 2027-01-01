@@ -1,6 +1,6 @@
 /* St. Anton 2027. Vistar appið svo það opnist líka án netsambands. Nær í nýjustu útgáfu þegar net er til staðar,
    en bíður ekki lengur en í nokkrar sekúndur eftir hægu neti á fjallinu. */
-var C="stanton27-v10";
+var C="stanton27-v11";
 /* Kort, myndir og letur fara í sér geymslu sem lifir milli útgáfa, svo þau séu ekki sótt aftur við hverja uppfærslu.
    Þegar mynd eða korti er skipt út fær það nýtt skráarheiti og gamla skráin hreinsast út. */
 var K="stanton27-kort-1";
@@ -8,7 +8,7 @@ var CORE=["./","./index.html","./manifest.webmanifest","./icon-192.png","./apple
 var MAPS=["./letur-sixcaps-1.woff2","./letur-league-1.woff2","./letur-barlow8-1.woff2","./letur-inter-1.woff2","./letur-barlow5-1.woff2","./letur-barlow6-1.woff2","./letur-barlow7-1.woff2",
  "./fjall-alpaglod-1.webp","./fjall-alpaglod-b-1.webp","./sky-alpaglod-1.webp","./kort-heim-3.jpg","./kort-3d.jpg","./kort-arlberg.jpg",
  /* fjallakortin: vél, gögn, hæðir, fjarlæg fjöll, smáform landsins, þekja, tré og skíðamaður */
- "./kort-vel-a7.js","./kort-gogn-a7.js","./kort-haed-a1.png","./kort-fjaer-a1.png","./kort-form-a1.webp","./kort-thekja-a1.webp","./kort-tre-1.webp","./kort-madur-1.png",
+ "./kort-vel-a8.js","./kort-gogn-a7.js","./kort-haed-a1.png","./kort-fjaer-a1.png","./kort-form-a1.webp","./kort-thekja-a1.webp","./kort-tre-1.webp","./kort-madur-1.png",
  "./kort-arlberg-hd.jpg","./kort-heim-hd-3.jpg","./merki-2.js",
  /* hin útlitin */
  "./fjall-heidskirt-1.webp","./letur-anton-1.woff2","./letur-archivo-1.woff2","./fjall-pudur-1.webp","./letur-modak-1.woff2","./letur-fredoka-1.woff2","./fjall-skoli-1.webp","./letur-londrina9-1.woff2","./letur-londrina4-1.woff2",

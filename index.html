@@ -5549,7 +5549,7 @@ function homeSteps(k){return((typeof HOMESEGS!=="undefined"&&HOMESEGS&&HOMESEGS[
    Landslag: IGN (RGE ALTI, LiDAR HD, BD TOPO). Brekkur: © OpenStreetMap contributors.
    Vélin, gögnin og myndirnar (kort-*-1.*) eru sótt þegar fyrsta kortið birtist á skjánum. */
 var Synir=(function(){"use strict";
-const SRC={vel:"kort-vel-a7.js",gogn:"kort-gogn-a7.js",haed:"kort-haed-a1.png",fjaer:"kort-fjaer-a1.png",form:"kort-form-a1.webp",thekja:"kort-thekja-a1.webp",tre:"kort-tre-1.webp",madur:"kort-madur-1.png"};
+const SRC={vel:"kort-vel-a8.js",gogn:"kort-gogn-a7.js",haed:"kort-haed-a1.png",fjaer:"kort-fjaer-a1.png",form:"kort-form-a1.webp",thekja:"kort-thekja-a1.webp",tre:"kort-tre-1.webp",madur:"kort-madur-1.png"};
 /* ef sími ræður ekki við nýju vélina er sú eldri notuð í staðinn */
 const VARA={vel:"kort-vel-a1.js",files:["kort-haed-a1.png","kort-fjaer-a1.png","kort-snjor-a1.webp"]};
 /* birtan á kortinu fylgir útlitinu sem er valið í appinu */
@@ -5657,7 +5657,7 @@ function view(stage,box,segs,hk){
  function next(i){for(let j=i+1;j<F.route.S.length;j++)if(!F.route.S[j].walk&&!/tengileið/.test(F.route.S[j].name))return F.route.S[j];return null}
  /* upplýsingar í núspjaldið */
  me.nu=()=>{if(!TL||own!==me||!F.route)return null;const w=mode==="ski"?F.skier(t):hv(),fin=mode==="ski"?w.fin:!!F.route.fin&&t>F.route.fin,k=w,q=k.q,n=next(k.i),nm=fin?"Chalet Arlbergblick":q.post?hk.poiName||"Að staðnum":q.walk?(n&&!n.lift?"Að brekkunni":"Að lyftunni"):q.name,left=Math.max(0,q.len-k.s),km=left>950?(left/1000).toFixed(1).replace(".",",")+" km":Math.max(0,Math.round(left/10)*10)+" m",
-  p2=(q.walk?"":(q.lift?q.ty===3?"Toglyfta":"Lyfta":q.sk?"Skíðaleið":["Græn","Blá","Rauð","Svört"][q.c])+(q.laps>1?" · "+q.laps+" ferðir":"")+" · ")+km+" eftir",sn=mode==="ski"&&q.lift&&k.sn,p3=fin?"Komin heim":q.post?"Síðasti spölurinn · "+km:sn?(sn.k==="inn"?"Skíðin af og inn":sn.k==="ut"?"Út og skíðin á":sn.yfir?"Skipt um lyftu":sn.enda?"Gengið út":"Gengið inn"):p2;
+  p2=(q.walk?"":(q.lift?q.ty===3?"Toglyfta":"Lyfta":q.sk?"Skíðaleið":["Græn","Blá","Rauð","Svört"][q.c])+(q.laps>1?" · "+q.laps+" ferðir":"")+" · ")+km+" eftir",sn=mode==="ski"&&q.lift&&k.sn&&k.sn.k!=="tog"&&k.sn,p3=fin?"Komin heim":q.post?"Síðasti spölurinn · "+km:sn?(sn.k==="stoll"?sn.e?"Upp úr stólnum":"Sest í stólinn":sn.skid?sn.k==="inn"||sn.klA?"Inn í lyftuhúsið":"Út úr lyftuhúsinu":sn.k==="inn"?"Skíðin af og inn":sn.k==="ut"?"Út og skíðin á":sn.yfir?"Skipt um lyftu":sn.enda?"Gengið út":"Gengið inn"):p2;
   return{n:nm,c:fin?"#b3286a":q.lift?"#cdd8e6":q.walk?"#ff7550":CSS[q.c],s:p3+" · "+$n(Math.round(F.ht(k.p[0],k.p[1])))+" m",x:n&&left<650&&!fin?n.name:""}};
  me.alts=n=>{if(!TL||own!==me||!F.route)return null;const o=[],N=TN();for(let k=0;k<=n;k++){const x=k/n*N,p=F.where(clamp(mode==="ski"?x:toS(x),0,TT)).p;o.push(p[2])}return o};
  function draw(){if(!F||own!==me||!F.route)return;F.draw(cam(),performance.now()/1000);overlay()}
